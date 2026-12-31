@@ -47,12 +47,14 @@ const downloads={save:async({filename,data})=>{if(!window.ArchstarApp)return web
 function webSave(name,data){const file=new File([data],name,{type:'application/pdf'});
  const link=()=>{const u=URL.createObjectURL(file),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)};
  if(!navigator.canShare?.({files:[file]}))return link();
- // iPhone only opens the share sheet straight from a tap, so ask for one after the PDF is ready.
+ // Open the share sheet at once; if the tap is too old for the phone to allow it, show a button to tap.
+ navigator.share({files:[file]}).catch(e=>{if(e.name!=='AbortError')ask()});
+ function ask(){
  document.getElementById('pdfbar')?.remove();const bar=document.createElement('div');bar.id='pdfbar';
  bar.style.cssText='position:fixed;left:12px;right:12px;bottom:90px;z-index:999;display:flex;gap:8px';
- const s=document.createElement('button');s.className='p';s.style.flex='1';s.textContent='PDF Share / Save';
+ const s=document.createElement('button');s.className='p';s.style.flex='1';s.textContent='Send PDF (WhatsApp)';
  s.onclick=async()=>{try{await navigator.share({files:[file]});bar.remove()}catch(e){if(e.name!=='AbortError'){link();bar.remove()}}};
- const x=document.createElement('button');x.textContent='✕';x.onclick=()=>bar.remove();bar.append(s,x);document.body.append(bar)}
+ const x=document.createElement('button');x.textContent='✕';x.onclick=()=>bar.remove();bar.append(s,x);document.body.append(bar)}}
 
 window.claude={use:async n=>n==='db'?db:n==='downloads'?downloads:null};
 }
