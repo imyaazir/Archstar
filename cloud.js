@@ -43,6 +43,7 @@ const cloud=window.cloud={me:null,users:[],requests:[],online:true,blocked:false
  delLead:id=>write(async()=>{await rpc('delete_lead',{p_id:id});cloud.leads=cloud.leads.filter(x=>x.id!==id)}),
  order:(id,rm)=>write(async()=>took(await rpc('make_order',{p_id:id,p_rm:rm||''}))),
  job:(id,a,st,o={})=>write(async()=>{await rpc('job_action',{p_id:id,p_act:a,p_st:st,...o});await sync()}),
+  item:(id,a,items,o={})=>write(async()=>{await rpc('item_action',{p_id:id,p_act:a,p_items:items,...o});await sync()}),
  start(){if(started)return;started=true;addEventListener('storage',e=>{if(e.key!==SK)return;let n=null;try{n=JSON.parse(e.newValue||'null')}catch(x){}if(n?.id!==S?.id)location.reload();else S=n});const go=()=>{if(S&&document.visibilityState==='visible')sync().catch(()=>{})};setInterval(go,15000);document.addEventListener('visibilitychange',go);addEventListener('online',go)}};
 const downloads={save:async({filename,data})=>{if(!window.ArchstarApp)return webSave(filename,data);const b=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(data)});const e=window.ArchstarApp.savePdf(filename,b);if(e)throw new Error(e)}};
 // Browser version: share sheet on phones, normal download elsewhere.
