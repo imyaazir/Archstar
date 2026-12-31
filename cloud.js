@@ -1,0 +1,56 @@
+// Online storage for ARCHSTAR. The key below is the public one; what a person may read or change is decided on the server.
+{
+const C=window.ARCH_CLOUD||{url:'https://icrxksmfnkqcddufnwqv.supabase.co',key:'sb_publishable_T7XO0dHNQppDeBqzda5qLw_ABZJfGR_'},SK='archstar-cloud';
+for(const k of['archstar-demo-db','archstar-session','archstar-locked','archstar-me'])try{localStorage.removeItem(k)}catch(e){}
+let S=null,since=null,busy=null,again=false,ep=0,refreshing=null,started=false;try{S=JSON.parse(localStorage.getItem(SK)||'null')}catch(e){}
+const M={},rev={},L=new Set(),copy=x=>JSON.parse(JSON.stringify(x)),meta={fromCache:false};
+const keep=s=>{S=s;try{s?localStorage.setItem(SK,JSON.stringify(s)):localStorage.removeItem(SK)}catch(e){}};
+const E=(code,m)=>Object.assign(new Error(m||code),{code});
+async function http(path,body,auth,method='POST'){const h={apikey:C.key,'Content-Type':'application/json'};if(auth)h.Authorization='Bearer '+auth;let r;const c=new AbortController(),t=setTimeout(()=>c.abort(),30000);
+ try{r=await fetch(C.url+path,{method,headers:h,body:body===undefined?undefined:JSON.stringify(body),signal:c.signal})}catch(e){throw E('offline')}finally{clearTimeout(t)}
+ const x=await r.text();let j=null;try{j=x?JSON.parse(x):null}catch(e){}if(!r.ok)throw Object.assign(E(j?.message||j?.error_code||j?.error||j?.msg||'http'),{status:r.status});return j}
+const sess=j=>keep({a:j.access_token,r:j.refresh_token,x:Date.now()+(j.expires_in||3600)*1000,id:j.user?.id||S?.id});
+async function token(){if(!S)throw E('signedout');if(S.x-Date.now()>60000)return S.a;refreshing??=(async()=>{try{sess(await http('/auth/v1/token?grant_type=refresh_token',{refresh_token:S.r}))}catch(e){if(e.status>=400&&e.status<500&&e.status!==429){drop();throw E('signedout')}throw e}finally{refreshing=null}})();await refreshing;return S.a}
+const rpc=async(n,b={})=>http('/rest/v1/rpc/'+n,b,await token());
+const fire=()=>setTimeout(()=>L.forEach(f=>f()));
+function clear(){for(const k in M)delete M[k];for(const k in rev)delete rev[k];since=null;ep++;cloud.me=null;cloud.users=[];cloud.requests=[]}
+function drop(){keep(null);clear();window.onCloud?.()}
+function sync(){if(busy){again=true;return busy}return busy=(async()=>{try{do{again=false;const id=S?.id,j=await rpc('sync',{p_since:since});if(S?.id!==id)return;if(!j.me){drop();cloud.blocked=true;window.onCloud?.();return}
+ since=j.now;cloud.me=j.me;cloud.users=j.users||[];cloud.requests=j.requests||[];for(const q of j.quotes)if(!(rev[q.id]>q.rev)){M['quotes/'+q.id]=q.data;rev[q.id]=q.rev}
+ if(j.ids){const s=new Set(j.ids);for(const k in M)if(k.startsWith('quotes/')&&!s.has(k.slice(7))){delete M[k];delete rev[k.slice(7)]}}
+ for(const c of j.customers)M['customers/'+c.id]=c;for(const k in j.settings)M['settings/'+k]=j.settings[k];cloud.online=true;fire();window.onCloud?.()}while(again)}catch(e){if(e.code==='offline')cloud.online=false;window.onCloud?.();throw e}finally{busy=null}})()}
+const took=r=>{M['quotes/'+r.id]=r.data;rev[r.id]=r.rev;fire();return copy(r.data)};
+async function write(f){try{return await f()}catch(e){if(e.code==='conflict')sync().catch(()=>{});throw e}}
+const doc=p=>({exists:!!M[p],id:p.split('/').pop(),data:()=>M[p]&&copy(M[p]),metadata:meta});
+const watch=f=>{let last;const h=()=>{if(!cloud.me)return;const[k,s]=f.get();if(ep+k!==last){last=ep+k;f.cb(s)}};L.add(h);setTimeout(h);return()=>L.delete(h)};
+const db={doc:p=>({set:v=>write(async()=>{const[c,id]=p.split('/');if(c==='quotes')return took(await rpc('save_quote',{p:v,p_rev:rev[id]??null}));if(c==='customers')await rpc('save_customer',{p:v});else await rpc('save_setting',{p_id:id,p:v});M[p]=copy(v);fire()}),onSnapshot:cb=>watch({cb,get:()=>[JSON.stringify(M[p])||'none',doc(p)]})}),
+ collection:c=>({onSnapshot:cb=>watch({cb,get:()=>{const k=Object.keys(M).filter(x=>x.startsWith(c+'/'));return[JSON.stringify(k.map(x=>[x,M[x]])),{docs:k.map(doc),metadata:meta}]}})})};
+const mail=u=>u.includes('@')?u:u+'@users.archstar.app';
+const cloud=window.cloud={me:null,users:[],requests:[],online:true,blocked:false,signed:()=>!!S,sync,
+ needsSetup:()=>http('/rest/v1/rpc/needs_setup',{}),
+ async login(u,p){const j=await http('/auth/v1/token?grant_type=password',{email:mail(u),password:p});cloud.blocked=false;clear();sess(j);await sync()},
+ async check(p){const em=cloud.me.em&&cloud.me.role==='admin'?cloud.me.em:cloud.me.u;try{const j=await http('/auth/v1/token?grant_type=password',{email:mail(em),password:p}).catch(e=>{if(e.status===400&&em!==cloud.me.u)return http('/auth/v1/token?grant_type=password',{email:mail(cloud.me.u),password:p});throw e});if(j.user.id!==cloud.me.id)return false;sess(j);return true}catch(e){if(e.status===400)return false;throw e}},
+ async logout(){const a=S?.a;drop();if(a)http('/auth/v1/logout?scope=local',{},a).catch(()=>{})},
+ forgot:u=>http('/rest/v1/rpc/request_password',{p_username:u}),
+ mailCode:e=>http('/auth/v1/recover',{email:e}),
+ async mailReset(e,code,p){const j=await http('/auth/v1/verify',{type:'recovery',email:e,token:code});await http('/auth/v1/user',{password:p},j.access_token,'PUT')},
+ async user(b){const a=b.action==='setup'?null:await token();const r=await http('/functions/v1/users',b,a);if(a)await sync();return r},
+ clearRequest:async u=>{await rpc('clear_request',{p_username:u});await sync()},
+ vault:async(s,v)=>{await rpc('set_vault',{p_salt:s,p_vk:v});await sync()},
+ order:(id,rm)=>write(async()=>took(await rpc('make_order',{p_id:id,p_rm:rm||''}))),
+ job:(id,a,st,o={})=>write(async()=>{await rpc('job_action',{p_id:id,p_act:a,p_st:st,...o});await sync()}),
+ start(){if(started)return;started=true;const go=()=>{if(S&&document.visibilityState==='visible')sync().catch(()=>{})};setInterval(go,15000);document.addEventListener('visibilitychange',go);addEventListener('online',go)}};
+const downloads={save:async({filename,data})=>{if(!window.ArchstarApp)return webSave(filename,data);const b=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(data)});const e=window.ArchstarApp.savePdf(filename,b);if(e)throw new Error(e)}};
+// Browser version: share sheet on phones, normal download elsewhere.
+function webSave(name,data){const file=new File([data],name,{type:'application/pdf'});
+ const link=()=>{const u=URL.createObjectURL(file),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)};
+ if(!navigator.canShare?.({files:[file]}))return link();
+ // iPhone only opens the share sheet straight from a tap, so ask for one after the PDF is ready.
+ document.getElementById('pdfbar')?.remove();const bar=document.createElement('div');bar.id='pdfbar';
+ bar.style.cssText='position:fixed;left:12px;right:12px;bottom:90px;z-index:999;display:flex;gap:8px';
+ const s=document.createElement('button');s.className='p';s.style.flex='1';s.textContent='PDF Share / Save';
+ s.onclick=async()=>{try{await navigator.share({files:[file]});bar.remove()}catch(e){if(e.name!=='AbortError'){link();bar.remove()}}};
+ const x=document.createElement('button');x.textContent='✕';x.onclick=()=>bar.remove();bar.append(s,x);document.body.append(bar)}
+
+window.claude={use:async n=>n==='db'?db:n==='downloads'?downloads:null};
+}
