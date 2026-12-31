@@ -240,6 +240,77 @@ Active products-ന് എല്ലാം വില നൽകുക.|Give a pric
 Cloud കിട്ടിയില്ല, page അടച്ചാൽ ഈ വിലകൾ നഷ്ടപ്പെടും.|Not connected. These prices are lost if you close the page.
 ഈ ഫോണിൽ 3D ചിത്രം കിട്ടില്ല. Catalog drawing കാണിക്കുന്നു.|This phone can't show the 3D picture. Showing the catalogue drawing.
 `.trim().split('\n').map(l=>l.split('|'));
+// Other languages cover the main labels and common messages; anything else stays in English.
+const LANGS={en:'English',ml:'മലയാളം',hi:'हिन्दी',te:'తెలుగు',ta:'தமிழ்',kn:'ಕನ್ನಡ'},COL=['hi','te','ta','kn'].indexOf(lang)+1;
+const other=new Map(COL?`
+Login|लॉगिन|లాగిన్|உள்நுழைக|ಲಾಗಿನ್
+Logout|लॉगआउट|లాగౌట్|வெளியேறு|ಲಾಗೌಟ್
+Password|पासवर्ड|పాస్‌వర్డ్|கடவுச்சொல்|ಪಾಸ್‌ವರ್ಡ್
+Password again|पासवर्ड दोबारा|పాస్‌వర్డ్ మళ్లీ|கடவுச்சொல் மீண்டும்|ಪಾಸ್‌ವರ್ಡ್ ಮತ್ತೊಮ್ಮೆ
+Password (at least 8 characters)|पासवर्ड (कम से कम 8 अक्षर)|పాస్‌వర్డ్ (కనీసం 8 అక్షరాలు)|கடவுச்சொல் (குறைந்தது 8 எழுத்துகள்)|ಪಾಸ್‌ವರ್ಡ್ (ಕನಿಷ್ಠ 8 ಅಕ್ಷರಗಳು)
+Forgot password?|पासवर्ड भूल गए?|పాస్‌వర్డ్ మర్చిపోయారా?|கடவுச்சொல் மறந்துவிட்டதா?|ಪಾಸ್‌ವರ್ಡ್ ಮರೆತಿರಾ?
+Username (Admin: email)|यूज़रनेम (एडमिन: ईमेल)|యూజర్‌నేమ్ (అడ్మిన్: ఈమెయిల్)|பயனர் பெயர் (அட்மின்: மின்னஞ்சல்)|ಬಳಕೆದಾರ ಹೆಸರು (ಅಡ್ಮಿನ್: ಇಮೇಲ್)
+Create Admin login|एडमिन लॉगिन बनाएँ|అడ్మిన్ లాగిన్ సృష్టించండి|அட்மின் உள்நுழைவை உருவாக்கு|ಅಡ್ಮಿನ್ ಲಾಗಿನ್ ರಚಿಸಿ
+Setup code|सेटअप कोड|సెటప్ కోడ్|அமைவுக் குறியீடு|ಸೆಟಪ್ ಕೋಡ್
+Name|नाम|పేరు|பெயர்|ಹೆಸರು
+Email|ईमेल|ఈమెయిల్|மின்னஞ்சல்|ಇಮೇಲ್
+Mobile|मोबाइल|మొబైల్|கைபேசி|ಮೊಬೈಲ್
+Location|स्थान|ప్రదేశం|இடம்|ಸ್ಥಳ
+Home|होम|హోమ్|முகப்பு|ಮುಖಪುಟ
+Back|वापस|వెనుకకు|பின்செல்|ಹಿಂದೆ
+Save|सेव करें|సేవ్ చేయండి|சேமி|ಉಳಿಸಿ
+Cancel|रद्द करें|రద్దు చేయండి|ரத்துசெய்|ರದ್ದುಮಾಡಿ
+Edit|बदलें|మార్చండి|திருத்து|ತಿದ್ದಿ
+Delete|हटाएँ|తొలగించండి|நீக்கு|ಅಳಿಸಿ
+Add|जोड़ें|జోడించండి|சேர்|ಸೇರಿಸಿ
+All|सभी|అన్నీ|அனைத்தும்|ಎಲ್ಲಾ
+Select|चुनें|ఎంచుకోండి|தேர்ந்தெடு|ಆಯ್ಕೆಮಾಡಿ
+Today|आज|ఈరోజు|இன்று|ಇಂದು
+New|नया|కొత్త|புதியது|ಹೊಸದು
+New quotation|नया कोटेशन|కొత్త కొటేషన్|புதிய விலைப்புள்ளி|ಹೊಸ ಕೊಟೇಶನ್
+Quotations|कोटेशन|కొటేషన్లు|விலைப்புள்ளிகள்|ಕೊಟೇಶನ್‌ಗಳು
+Save quotation|कोटेशन सेव करें|కొటేషన్ సేవ్ చేయండి|விலைப்புள்ளியைச் சேமி|ಕೊಟೇಶನ್ ಉಳಿಸಿ
+Production|उत्पादन|ఉత్పత్తి|உற்பத்தி|ಉತ್ಪಾದನೆ
+Customer|ग्राहक|కస్టమర్|வாடிக்கையாளர்|ಗ್ರಾಹಕ
+Customer name|ग्राहक का नाम|కస్టమర్ పేరు|வாடிக்கையாளர் பெயர்|ಗ್ರಾಹಕರ ಹೆಸರು
+Dealer|डीलर|డీలర్|விற்பனை முகவர்|ಡೀಲರ್
+Dealers|डीलर|డీలర్లు|முகவர்கள்|ಡೀಲರ್‌ಗಳು
+Salesperson|सेल्सपर्सन|సేల్స్‌పర్సన్|விற்பனையாளர்|ಮಾರಾಟಗಾರ
+Users & access|यूज़र और अनुमति|యూజర్లు & అనుమతులు|பயனர்கள் & அனுமதி|ಬಳಕೆದಾರರು & ಅನುಮತಿ
+Options|विकल्प|ఎంపికలు|விருப்பங்கள்|ಆಯ್ಕೆಗಳು
+Product|उत्पाद|ఉత్పత్తి రకం|பொருள்|ಉತ್ಪನ್ನ
+Category|श्रेणी|వర్గం|வகை|ವರ್ಗ
+Width|चौड़ाई|వెడల్పు|அகலம்|ಅಗಲ
+Height|ऊँचाई|ఎత్తు|உயரம்|ಎತ್ತರ
+Unit|इकाई|యూనిట్|அலகு|ಘಟಕ
+Quantity|मात्रा|పరిమాణం|எண்ணிக்கை|ಪ್ರಮಾಣ
+Colour|रंग|రంగు|நிறம்|ಬಣ್ಣ
+Design|डिज़ाइन|డిజైన్|வடிவமைப்பு|ವಿನ್ಯಾಸ
+Features|विशेषताएँ|ఫీచర్లు|அம்சங்கள்|ವೈಶಿಷ್ಟ್ಯಗಳು
+Add item|आइटम जोड़ें|ఐటమ్ జోడించండి|பொருளைச் சேர்|ಐಟಂ ಸೇರಿಸಿ
+Discount|छूट|తగ్గింపు|தள்ளுபடி|ರಿಯಾಯಿತಿ
+Subtotal|उप-योग|ఉప మొత్తం|கூட்டுத்தொகை|ಉಪಮೊತ್ತ
+Total|कुल|మొత్తం|மொத்தம்|ಒಟ್ಟು
+Download PDF|PDF डाउनलोड करें|PDF డౌన్‌లోడ్ చేయండి|PDF பதிவிறக்கு|PDF ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ
+Remarks|टिप्पणी|వ్యాఖ్యలు|குறிப்புகள்|ಟಿಪ್ಪಣಿ
+Status|स्थिति|స్థితి|நிலை|ಸ್ಥಿತಿ
+Follow-up|फ़ॉलो-अप|ఫాలో-అప్|பின்தொடர்தல்|ಫಾಲೋ-ಅಪ್
+Follow-ups|फ़ॉलो-अप|ఫాలో-అప్‌లు|பின்தொடர்தல்கள்|ಫಾಲೋ-ಅಪ್‌ಗಳು
+Next follow-up|अगला फ़ॉलो-अप|తదుపరి ఫాలో-అప్|அடுத்த பின்தொடர்தல்|ಮುಂದಿನ ಫಾಲೋ-ಅಪ್
+Overdue|समय निकल गया|గడువు దాటింది|காலம் கடந்தவை|ಅವಧಿ ಮೀರಿದೆ
+Make order|ऑर्डर बनाएँ|ఆర్డర్ చేయండి|ஆர்டர் செய்|ಆರ್ಡರ್ ಮಾಡಿ
+Completed|पूरा हुआ|పూర్తయింది|முடிந்தது|ಪೂರ್ಣಗೊಂಡಿದೆ
+Hold|रोकें|నిలిపివేయండి|நிறுத்திவை|ತಡೆಹಿಡಿಯಿರಿ
+Resume|फिर शुरू करें|తిరిగి ప్రారంభించండి|மீண்டும் தொடர்|ಮುಂದುವರಿಸಿ
+Approve|मंज़ूर करें|ఆమోదించండి|அங்கீகரி|ಅನುಮೋದಿಸಿ
+Not received|प्राप्त नहीं हुआ|అందలేదు|பெறப்படவில்லை|ಸ್ವೀಕರಿಸಿಲ್ಲ
+Try again|फिर कोशिश करें|మళ్లీ ప్రయత్నించండి|மீண்டும் முயற்சி செய்|ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ
+No internet.|इंटरनेट नहीं है।|ఇంటర్నెట్ లేదు.|இணைய இணைப்பு இல்லை.|ಇಂಟರ್ನೆಟ್ ಇಲ್ಲ.
+Enter username and password.|यूज़रनेम और पासवर्ड डालें।|యూజర్‌నేమ్, పాస్‌వర్డ్ ఇవ్వండి.|பயனர் பெயர், கடவுச்சொல் உள்ளிடவும்.|ಬಳಕೆದಾರ ಹೆಸರು, ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ.
+Wrong username or password.|गलत यूज़रनेम या पासवर्ड।|యూజర్‌నేమ్ లేదా పాస్‌వర్డ్ తప్పు.|பயனர் பெயர் அல்லது கடவுச்சொல் தவறு.|ಬಳಕೆದಾರ ಹೆಸರು ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್ ತಪ್ಪಾಗಿದೆ.
+Not saved. Try again.|सेव नहीं हुआ। फिर कोशिश करें।|సేవ్ కాలేదు. మళ్లీ ప్రయత్నించండి.|சேமிக்கப்படவில்லை. மீண்டும் முயற்சிக்கவும்.|ಉಳಿಸಲಾಗಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.
+`.trim().split('\n').map(l=>{const c=l.split('|');return[c[0],c[COL]]}):[]);
+const tr=s=>{if(!COL)return en(s);const e=en(s),v=other.get(norm(e));return v===undefined?e:e.match(/^\s*/)[0]+v+e.match(/\s*$/)[0]};
 const ml=/[\u0d00-\u0d7f]/,norm=s=>s.replace(/\s+/g,' ').trim(),re=s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&');
 const exact=new Map(D.filter(([k])=>!k.includes('{}')).map(([k,v])=>[norm(k),v]));
 const pats=D.filter(([k])=>k.includes('{}')).map(([k,v])=>[new RegExp('^'+norm(k).split('{}').map(re).join('(.*?)')+'$'),v]);
@@ -250,11 +321,12 @@ function en(s){if(!ml.test(s))return s;const t=norm(s),lead=s.match(/^\s*/)[0],t
  return r===t?s:lead+r+tail}
 window.archEnglish=en;
 const ATTR=['placeholder','title','aria-label'];
-function walk(n){if(n.nodeType===3){const p=n.parentNode;if(p&&!/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)){const v=en(n.data);if(v!==n.data)n.data=v}return}
- if(n.nodeType!==1||/^(SCRIPT|STYLE)$/.test(n.nodeName))return;for(const a of ATTR){const v=n.getAttribute(a);if(v){const w=en(v);if(w!==v)n.setAttribute(a,w)}}for(const c of n.childNodes)walk(c)}
+function walk(n){if(n.nodeType===3){const p=n.parentNode;if(p&&!/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)){const v=tr(n.data);if(v!==n.data)n.data=v}return}
+ if(n.nodeType!==1||/^(SCRIPT|STYLE)$/.test(n.nodeName))return;for(const a of ATTR){const v=n.getAttribute(a);if(v){const w=tr(v);if(w!==v)n.setAttribute(a,w)}}for(const c of n.childNodes)walk(c)}
 addEventListener('DOMContentLoaded',()=>{
- for(const id of['v-login','v-home']){const box=document.getElementById(id);if(!box)continue;const b=document.createElement('button');b.type='button';b.textContent=lang==='en'?'മലയാളം':'English';b.style.cssText='display:block;margin:20px auto 0';
-  b.onclick=e=>{e.stopPropagation();try{localStorage.setItem(KEY,lang==='en'?'ml':'en')}catch(x){}location.reload()};box.append(b)}
- if(lang!=='en')return;document.documentElement.lang='en';walk(document.body);
+ for(const id of['v-login','v-home']){const box=document.getElementById(id);if(!box)continue;const b=document.createElement('select');b.setAttribute('aria-label','Language');b.style.cssText='display:block;width:auto;margin:20px auto 0';
+  for(const[k,n]of Object.entries(LANGS))b.add(new Option(n,k,false,k===lang));
+  b.onclick=e=>e.stopPropagation();b.onchange=()=>{try{localStorage.setItem(KEY,b.value)}catch(x){}location.reload()};box.append(b)}
+ if(lang==='ml')return;document.documentElement.lang=lang;walk(document.body);
  new MutationObserver(list=>{for(const m of list){if(m.type==='childList')m.addedNodes.forEach(walk);else walk(m.target)}}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTR})});
 })();
