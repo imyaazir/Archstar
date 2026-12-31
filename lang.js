@@ -4,6 +4,7 @@
 const KEY='archstar-lang';let lang='en';try{lang=localStorage.getItem(KEY)||'en'}catch(e){}
 const D=`
 Password മറന്നോ?|Forgot password?
+{} എന്ന പേരിൽ receive ചെയ്യും|Will be received as $1
 മുകളിൽ username (Admin ആണെങ്കിൽ email) എഴുതി അയക്കുക.|Enter your username above (Admin: your email), then send.
 അയക്കുക|Send
 Email-ൽ വന്ന code|Code from the email
