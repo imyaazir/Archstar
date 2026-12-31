@@ -13,12 +13,12 @@ const sess=j=>keep({a:j.access_token,r:j.refresh_token,x:Date.now()+(j.expires_i
 async function token(){if(!S)throw E('signedout');if(S.x-Date.now()>60000)return S.a;refreshing??=(async()=>{try{sess(await http('/auth/v1/token?grant_type=refresh_token',{refresh_token:S.r}))}catch(e){if(e.status>=400&&e.status<500&&e.status!==429){drop();throw E('signedout')}throw e}finally{refreshing=null}})();await refreshing;return S.a}
 const rpc=async(n,b={})=>http('/rest/v1/rpc/'+n,b,await token());
 const fire=()=>setTimeout(()=>L.forEach(f=>f()));
-function clear(){for(const k in M)delete M[k];for(const k in rev)delete rev[k];since=null;ep++;cloud.me=null;cloud.users=[];cloud.requests=[]}
-function drop(){keep(null);clear();window.onCloud?.()}
+function clear(){for(const k in M)delete M[k];for(const k in rev)delete rev[k];since=null;ep++;cloud.me=null;cloud.users=[];cloud.requests=[];cloud.leads=[]}
+function drop(){keep(null);clear();window.onCloud?.();window.onLeads?.()}
 function sync(){if(busy){again=true;return busy}return busy=(async()=>{try{do{again=false;const id=S?.id,j=await rpc('sync',{p_since:since});if(S?.id!==id)return;if(!j.me){drop();cloud.blocked=true;window.onCloud?.();return}
- since=j.now;cloud.me=j.me;cloud.users=j.users||[];cloud.requests=j.requests||[];for(const q of j.quotes)if(!(rev[q.id]>q.rev)){M['quotes/'+q.id]=q.data;rev[q.id]=q.rev}
+ since=j.now;cloud.me=j.me;cloud.users=j.users||[];cloud.requests=j.requests||[];cloud.leads=j.leads||[];for(const q of j.quotes)if(!(rev[q.id]>q.rev)){M['quotes/'+q.id]=q.data;rev[q.id]=q.rev}
  if(j.ids){const s=new Set(j.ids);for(const k in M)if(k.startsWith('quotes/')&&!s.has(k.slice(7))){delete M[k];delete rev[k.slice(7)]}}
- for(const c of j.customers)M['customers/'+c.id]=c;for(const k in j.settings)M['settings/'+k]=j.settings[k];cloud.online=true;fire();window.onCloud?.()}while(again)}catch(e){if(e.code==='offline')cloud.online=false;window.onCloud?.();throw e}finally{busy=null}})()}
+ for(const c of j.customers)M['customers/'+c.id]=c;for(const k in j.settings)M['settings/'+k]=j.settings[k];cloud.online=true;fire();window.onCloud?.();window.onLeads?.()}while(again)}catch(e){if(e.code==='offline')cloud.online=false;window.onCloud?.();throw e}finally{busy=null}})()}
 const took=r=>{M['quotes/'+r.id]=r.data;rev[r.id]=r.rev;fire();return copy(r.data)};
 async function write(f){try{return await f()}catch(e){if(e.code==='conflict')sync().catch(()=>{});throw e}}
 const doc=p=>({exists:!!M[p],id:p.split('/').pop(),data:()=>M[p]&&copy(M[p]),metadata:meta});
@@ -37,6 +37,8 @@ const cloud=window.cloud={me:null,users:[],requests:[],online:true,blocked:false
  async user(b){const a=b.action==='setup'?null:await token();const r=await http('/functions/v1/users',b,a);if(a)await sync();return r},
  clearRequest:async u=>{await rpc('clear_request',{p_username:u});await sync()},
  vault:async(s,v)=>{await rpc('set_vault',{p_salt:s,p_vk:v});await sync()},
+ saveLead:(p,ev)=>write(async()=>{const r=await rpc('save_lead',{p,p_event:ev});cloud.leads=[r,...(cloud.leads||[]).filter(x=>x.id!==r.id)];return r}),
+ delLead:id=>write(async()=>{await rpc('delete_lead',{p_id:id});cloud.leads=cloud.leads.filter(x=>x.id!==id)}),
  order:(id,rm)=>write(async()=>took(await rpc('make_order',{p_id:id,p_rm:rm||''}))),
  job:(id,a,st,o={})=>write(async()=>{await rpc('job_action',{p_id:id,p_act:a,p_st:st,...o});await sync()}),
  start(){if(started)return;started=true;const go=()=>{if(S&&document.visibilityState==='visible')sync().catch(()=>{})};setInterval(go,15000);document.addEventListener('visibilitychange',go);addEventListener('online',go)}};
