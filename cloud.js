@@ -34,14 +34,16 @@ const cloud=window.cloud={me:null,users:[],requests:[],online:true,blocked:false
  forgot:u=>http('/rest/v1/rpc/request_password',{p_username:u}),
  mailCode:e=>http('/auth/v1/recover',{email:e}),
  async mailReset(e,code,p){const j=await http('/auth/v1/verify',{type:'recovery',email:e,token:code});await http('/auth/v1/user',{password:p},j.access_token,'PUT')},
- async user(b){const a=b.action==='setup'?null:await token();const r=await http('/functions/v1/users',b,a);if(a)await sync();return r},
+ async user(b){const a=b.action==='setup'?null:await token();let r;try{r=await http('/functions/v1/users',b,a)}catch(e){
+  // the login may have been ended in another window while this one still shows as signed in
+  if(a&&e.status===403)try{await http('/auth/v1/user',undefined,a,'GET')}catch(x){if(x.status===401||x.status===403){drop();throw E('signedout')}}throw e}if(a)await sync();return r},
  clearRequest:async u=>{await rpc('clear_request',{p_username:u});await sync()},
  vault:async(s,v)=>{await rpc('set_vault',{p_salt:s,p_vk:v});await sync()},
  saveLead:(p,ev)=>write(async()=>{const r=await rpc('save_lead',{p,p_event:ev});cloud.leads=[r,...(cloud.leads||[]).filter(x=>x.id!==r.id)];return r}),
  delLead:id=>write(async()=>{await rpc('delete_lead',{p_id:id});cloud.leads=cloud.leads.filter(x=>x.id!==id)}),
  order:(id,rm)=>write(async()=>took(await rpc('make_order',{p_id:id,p_rm:rm||''}))),
  job:(id,a,st,o={})=>write(async()=>{await rpc('job_action',{p_id:id,p_act:a,p_st:st,...o});await sync()}),
- start(){if(started)return;started=true;const go=()=>{if(S&&document.visibilityState==='visible')sync().catch(()=>{})};setInterval(go,15000);document.addEventListener('visibilitychange',go);addEventListener('online',go)}};
+ start(){if(started)return;started=true;addEventListener('storage',e=>{if(e.key!==SK)return;let n=null;try{n=JSON.parse(e.newValue||'null')}catch(x){}if(n?.id!==S?.id)location.reload();else S=n});const go=()=>{if(S&&document.visibilityState==='visible')sync().catch(()=>{})};setInterval(go,15000);document.addEventListener('visibilitychange',go);addEventListener('online',go)}};
 const downloads={save:async({filename,data})=>{if(!window.ArchstarApp)return webSave(filename,data);const b=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(data)});const e=window.ArchstarApp.savePdf(filename,b);if(e)throw new Error(e)}};
 // Browser version: share sheet on phones, normal download elsewhere.
 function webSave(name,data){const file=new File([data],name,{type:'application/pdf'});
