@@ -1,6 +1,6 @@
 // Online storage for ARCHSTAR. The key below is the public one; what a person may read or change is decided on the server.
 {
-const C=window.ARCH_CLOUD||{url:'https://icrxksmfnkqcddufnwqv.supabase.co',key:'sb_publishable_T7XO0dHNQppDeBqzda5qLw_ABZJfGR_'},SK='archstar-cloud';
+const C=window.ARCH_CLOUD||{url:'https://wprwkbxsrevuoztgrykg.supabase.co',key:'sb_publishable_HOgspysTdtblSrPYFAxuNA_LuzikJKO'},SK='archstar-cloud';
 for(const k of['archstar-demo-db','archstar-session','archstar-locked','archstar-me'])try{localStorage.removeItem(k)}catch(e){}
 let S=null,since=null,busy=null,again=false,ep=0,refreshing=null,started=false;try{S=JSON.parse(localStorage.getItem(SK)||'null')}catch(e){}
 const M={},rev={},L=new Set(),copy=x=>JSON.parse(JSON.stringify(x)),meta={fromCache:false};
