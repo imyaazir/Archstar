@@ -1337,7 +1337,12 @@ const T=
 "Can choose the salesperson in a quotation":["","Quotation-ൽ salesperson-നെ തിരഞ്ഞെടുക്കാം","कोटेशन में salesperson चुन सकते हैं"],
 "Can choose the salesperson":["","Salesperson-നെ തിരഞ്ഞെടുക്കാം","salesperson चुन सकते हैं"],
 "Choose the salesperson":["","Salesperson തിരഞ്ഞെടുക്കാം","salesperson चुनना"],
-"No orders here now.":["","ഇപ്പോൾ ഇവിടെ order ഇല്ല.","अभी यहाँ कोई ऑर्डर नहीं।"]
+"No orders here now.":["","ഇപ്പോൾ ഇവിടെ order ഇല്ല.","अभी यहाँ कोई ऑर्डर नहीं।"],
+"Finish offered":["","ഏത് finish വേണം","कौन सी finish"],
+"Powder coating and wooden texture":["","Powder coating-ഉം wooden texture-ഉം","Powder coating और wooden texture"],
+"Powder coating only":["","Powder coating മാത്രം","सिर्फ़ powder coating"],
+"Wooden texture only":["","Wooden texture മാത്രം","सिर्फ़ wooden texture"],
+"Made by":["","തയ്യാറാക്കിയത്","बनाने वाले"]
 };
 const N={en:0,ml:1,hi:2}[lang],ml=/[\u0d00-\u0d7f]/,norm=s=>s.replace(/\s+/g,' ').trim(),re=s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&');
 const exact=new Map(Object.entries(T).map(([k,v])=>[k,v[N]||k]));
