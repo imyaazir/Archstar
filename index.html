@@ -248,6 +248,14 @@ html .amod.mmod.mmod{align-items:stretch;padding:0}html .amod.mmod.mmod .abox{he
 .mst.Pending{background:#e8a317;color:#1c1a08}.mst.Approved{background:#17803a;color:#fff}.mst.Rejected{background:#b3261e;color:#fff}.mst.Done{background:#1f6fc0;color:#fff}
 #tiles a[data-n]{position:relative}#tiles a[data-n]::after{content:attr(data-n);position:absolute;top:0;left:60%;background:var(--red);color:#fff;border-radius:99px;font:700 11px/18px Inter,sans-serif;min-width:18px;padding:0 5px}
 </style>
+<style id="aicss">
+#aifab{position:fixed;right:14px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:60;width:56px;height:56px;border-radius:50%!important;border:0;padding:0;margin:0;font-size:25px;background:linear-gradient(135deg,#0f8a80,#2f6fd0,#7a5bc4)!important;box-shadow:inset 0 1px 0 #ffffff66,0 10px 24px #2f6fd066;color:#fff}
+.aimod .abox{display:flex;flex-direction:column}.ailog{flex:1;overflow-y:auto;min-height:0;padding:4px 0}
+.aiex{display:block;width:100%;text-align:left;margin:0 0 8px;font-weight:400!important;border-radius:16px!important}
+.aicard{display:flex;flex-direction:column;gap:4px;border:2px solid var(--blue);border-radius:20px;padding:12px 14px;margin:8px 0}
+.aibar{display:flex;gap:6px;align-items:center;margin:8px 0 4px}.aibar input{flex:1;min-width:0;margin:0}.aibar button{margin:0;padding:10px 13px}.aibar button.on{background:#c4201a!important;color:#fff}
+.aiwait i{display:inline-block;width:8px;height:8px;margin-right:5px;border-radius:50%;background:var(--blue);animation:pop .6s infinite alternate}.aiwait i:nth-child(2){animation-delay:.2s}.aiwait i:nth-child(3){animation-delay:.4s}
+</style>
 <style id="themes">
 html[data-theme=dark]{color-scheme:dark;--bg:#0c1718;--ink:#e6f0ef;--dim:#93abac;--steel:#1f3436;--line:#2d4648;--navy:#0c1718;--tile:#152527;--blue:#25827f;--red:#ff7066;--ok:#4bcb6b}
 html[data-theme=dark] body{background:#0c1718}
@@ -406,6 +414,7 @@ window.fetch=(u,o)=>{const p=orig(u,o);if(!writes(String(u),o||{}))return p;if(!
 <script src="remind.js"></script>
 <script src="news.js"></script>
 <script src="msg.js"></script>
+<script src="ai.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -1025,7 +1034,47 @@ $('v-home').onclick=$('v-crm').onclick=e=>{const b=e.target.closest('button');if
 $('me').onchange=()=>{me=$('me').value;try{localStorage.setItem('archstar-me',me)}catch(e){}hs=hk=hp=ht=cedit='';hall=false;clr();reset();sortQ();route()};
 $('fgo').onclick=()=>{$('fg').hidden=!$('fg').hidden;$('fgm').hidden=true};$('fgs').onclick=forgot;$('rqb').onclick=()=>{location.hash='users'};$('rq').onclick=async e=>{const d=e.target.dataset;if(d.ue){eu=d.ue;uform();$('uft').scrollIntoView({block:'center'})}else if(d.ri)try{await delReq(d.ri)}catch(x){say('മാറ്റാനായില്ല.')}};$('pws').onclick=async()=>{if(shown){shown=false;return ulist()}if(!VK){$('pwf').hidden=!$('pwf').hidden;if(!$('pwf').hidden)$('pwi').focus();return}await reveal();shown=true;ulist()};
 $('pwo').onclick=async()=>{$('pwo').disabled=true;try{if(await openVK($('pwi').value)){$('pwf').hidden=true;$('pwi').value='';await reveal();shown=true;uform();ulist()}else say('Admin password തെറ്റാണ്.')}catch(e){say('തുറക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.')}$('pwo').disabled=false};
-window.MSG?.init({esc,say,admin,me:()=>ME&&!kiosk()?ME.id:'',rpc:cloud.msg});window.NEWS?.init({esc,me:()=>ME&&!kiosk()?ME.id:'',rpc:cloud.news,dep:gn,deps:()=>sgOn().slice(1)});window.RM?.init({esc,say,me:()=>ME&&!kiosk()?ME.id:'',saved:()=>SQ,rpc:cloud.remind,go:rmGo});eyes();$('lgf').onsubmit=e=>{e.preventDefault();login()};$('stf').onsubmit=e=>{e.preventDefault();firstAdmin()};$('ot-b').onclick=otpReset;$('lgr').onclick=()=>{cloud.online=true;if(cloud.signed()){gate();cloud.sync().catch(()=>{})}else gate()};$('out').onclick=logout;$('ufs').onclick=usave;$('ufc').onclick=()=>{eu=null;uform()};
+// what the assistant may do: the same checks and the same functions as the screens
+const aiSales=()=>can('crm')&&!viewOnly('sales'),aiDig=v=>String(v||'').replace(/\D/g,''),aiDay=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)},
+ aiStatus=v=>{const t=String(v||'').toLowerCase().trim(),L=STA();return L.find(k=>k.toLowerCase()===t||sl(k).toLowerCase()===t)||L.find(k=>sl(k).toLowerCase().includes(t)&&t.length>2)},
+ aiCat=v=>{const t=String(v||'').toLowerCase().trim();return CATS().filter(konOn).find(k=>k===t||String(KN[k]).toLowerCase()===t)},
+ aiLead=l=>({type:'lead',id:l.id,name:l.name,phone:l.ph,place:l.pl,status:sl(l.st),follow_up:l.fu||'',category:KN[l.kind]||l.kind,salesperson:l.sm}),
+ aiQuote=q=>({type:'quotation',id:q.id,number:q.no,name:q.name,phone:q.ph,status:sl(crm(q).st),follow_up:crm(q).fu||'',category:KN[q.kind]||q.kind,total:Math.round(calc(q).t),salesperson:q.sm}),
+ aiNo={error:'This user does not have access to that.'};
+const AIT={
+ search:{run:({query})=>{if(!can('crm')&&!canPage('saved'))return aiNo;const t=String(query||'').toLowerCase().trim(),d=aiDig(t),hit=v=>v.filter(Boolean).some(x=>String(x).toLowerCase().includes(t))||(d.length>4&&v.some(x=>aiDig(x).includes(d)));
+  const L=can('crm')?(cloud.leads||[]).filter(l=>hit([l.id,l.name,l.ph])).slice(0,6).map(aiLead):[];return{results:t?[...L,...quotes.filter(q=>hit([q.no,q.name,q.ph])).slice(0,6).map(aiQuote)]:[]}}},
+ followups:{run:({when})=>{if(!can('crm'))return aiNo;const now=aiDay(),ok=f=>f&&(when==='today'?f===now:when==='overdue'?f<now:f>now);
+  return{results:[...(cloud.leads||[]).filter(l=>ok(l.fu)&&!isDone(l.st)).map(aiLead),...quotes.filter(q=>ok(crm(q).fu)&&!isDone(crm(q).st)).map(aiQuote)].slice(0,20)}}},
+ update_lead:{plan:i=>{if(!aiSales())return aiNo;const l=(cloud.leads||[]).find(x=>x.id===i.id);if(!l)return{error:'No such lead. Use search.'};const st=i.status?aiStatus(i.status):'';
+   if(i.status&&!st)return{error:'Unknown status. Use one of: '+STA().map(sl).join(', ')};if(!st&&!i.follow_up&&!i.remark)return{error:'Nothing to change.'};
+   return{l,st,title:'Update lead '+l.id+' · '+l.name+'?',lines:[st&&'Status: '+sl(l.st)+' → '+sl(st),i.follow_up&&'Follow-up: '+i.follow_up,i.remark&&'Remark: '+i.remark].filter(Boolean)}},
+  run:async(i,{l,st})=>{await cloud.saveLead({id:l.id,name:l.name,ph:l.ph||'',pl:l.pl||'',kind:l.kind,sm:l.sm||'',cf:l.cf||[]},{st,fu:i.follow_up||(st&&isDone(st)?'':l.fu||''),rm:i.remark||''});return{done:'Lead updated.'}}},
+ add_lead:{plan:i=>{if(!aiSales())return aiNo;const k=aiCat(i.category),ph=aiDig(i.phone);if(!k||!can('k_'+k))return{error:'Category must be one the user may use: '+CATS().filter(x=>konOn(x)&&can('k_'+x)).map(x=>KN[x]).join(', ')};
+   if(!String(i.name||'').trim()||ph.length<10)return{error:'Need the name and a 10 digit mobile number.'};const old=(cloud.leads||[]).find(l=>aiDig(l.ph).endsWith(ph.slice(-10)));if(old)return{error:'This number already has lead '+old.id+' ('+old.name+').'};
+   return{k,title:'Add this lead?',lines:[i.name+' · '+i.phone,'Category: '+KN[k],i.place&&'Place: '+i.place,i.follow_up&&'Follow-up: '+i.follow_up,i.remark&&'Remark: '+i.remark].filter(Boolean)}},
+  run:async(i,{k})=>{const r=await cloud.saveLead({name:i.name.trim(),ph:i.phone,pl:i.place||'',kind:k,sm:ME.link||'',cf:[]},{st:'',fu:i.follow_up||'',rm:i.remark||''});return{done:'Lead added.',id:r.id}}},
+ update_quotation_status:{plan:i=>{if(!aiSales())return aiNo;const q=quotes.find(x=>x.id===i.id);if(!q)return{error:'No such quotation. Use search.'};const st=aiStatus(i.status);
+   if(!st)return{error:'Unknown status. Use one of: '+STA().map(sl).join(', ')};if(st===STS[7]||st===STS[9])return{error:sl(st)+' needs payment or order details. The user must do it from the quotation screen.'};
+   return{q,st,title:'Update quotation '+q.no+' · '+q.name+'?',lines:['Status: '+sl(crm(q).st)+' → '+sl(st)]}},
+  run:async(i,{q,st})=>{await put(log(q,{st,...(isDone(st)?{fu:''}:{})}));return{done:'Quotation updated.'}}},
+ price_list:{run:({category})=>{const k=aiCat(category);if(!canPage('new')||!k||!can('k_'+k))return aiNo;return{products:S.products.filter(p=>p.on&&fits(p,k)).map(p=>p.n),features:S.adds.filter(a=>!/wood/i.test(a.b)).map(a=>a.n),glass_types:(S.gt||[]).map(g=>g.n),glass_mm:mms().map(String)}}},
+ draft_quotation:{plan:i=>{const k=aiCat(i.category);if(!canPage('new')||viewOnly('sales'))return aiNo;if(!k||!can('k_'+k))return{error:'The user cannot make quotations in that category.'};if(!i.items?.length)return{error:'No items.'};
+   return Q.lines.length?{k,title:'Replace the unsaved quotation on the New screen?',lines:['The items there now will be cleared.']}:{k}},
+  run:(i,{k})=>aiDraft(i,k)}};
+function aiDraft(i,k){reset();const set=(id,v,ev='input')=>{const el=$(id);el.value=v;el.dispatchEvent(new Event(ev,{bubbles:true}))};
+ set('kind',k);if(k!=='inhouse'){if(i.customer_name)set('cn',i.customer_name);if(i.phone)set('cph',i.phone);if(i.place)set('cpl',i.place)}
+ const added=[],problems=[],same=(a,b)=>String(a).toLowerCase().replace(/\s+/g,' ').trim()===String(b).toLowerCase().replace(/\s+/g,' ').trim();
+ for(const it of i.items){const pi=S.products.findIndex(p=>p.on&&fits(p,k)&&same(p.n,it.product));if(pi<0){problems.push('No product called '+it.product);continue}
+  set('prod',pi);set('unit',it.unit,'change');set('wid',it.width);set('hei',it.height);set('qty',it.quantity);
+  for(const f of it.features||[]){const ai=S.adds.findIndex(a=>same(a.n,f)),el=$('ad'+ai);if(!el){problems.push(it.product+': no feature '+f);continue}if(!el.checked){el.checked=true;el.dispatchEvent(new Event('change',{bubbles:true}))}}
+  if($('gty')&&it.glass_type){set('gty',it.glass_type,'change');if(it.glass_mm)set('gmm',String(it.glass_mm).replace(/[^\d.]/g,''),'change')}
+  const n=Q.lines.length;$('add').onclick();if(Q.lines.length>n)added.push(it.product+' '+it.width+'×'+it.height+' '+it.unit+' × '+it.quantity);else problems.push(it.product+' not added: '+$('msg').firstElementChild.textContent)}
+ if(!added.length)return{error:'Nothing was added. '+problems.join('; ')};
+ return{opened:true,added,problems,total_with_gst:Math.round(calc(cur()).t),note:'Filled in, NOT saved. The user must open it, check and press Save.'}}
+const aiContext=()=>['User: '+(ME.n||'')+' ('+(admin()?'Admin':'Staff')+')','Today: '+aiDay(),'Access: '+[can('crm')?(viewOnly('sales')?'CRM view only':'CRM and quotations'):'no CRM',canPage('new')?'can make quotations':'cannot make quotations',canPage('production')?'production screen':'no production',can('all')?'sees everyone\'s data':'sees only own data',can('appr')?'can approve':'cannot approve'].join('; '),
+ 'Quotation categories allowed: '+CATS().filter(k=>konOn(k)&&can('k_'+k)).map(k=>KN[k]).join(', '),'Statuses: '+STA().map(sl).join(', ')].join('\n');
+window.AI?.init({esc,me:()=>ME&&!kiosk()?ME.id:'',tools:AIT,context:aiContext,chat:cloud.assistant,openDraft:()=>{location.hash='new';scrollTo(0,0)}});window.MSG?.init({esc,say,admin,me:()=>ME&&!kiosk()?ME.id:'',rpc:cloud.msg});window.NEWS?.init({esc,me:()=>ME&&!kiosk()?ME.id:'',rpc:cloud.news,dep:gn,deps:()=>sgOn().slice(1)});window.RM?.init({esc,say,me:()=>ME&&!kiosk()?ME.id:'',saved:()=>SQ,rpc:cloud.remind,go:rmGo});eyes();$('lgf').onsubmit=e=>{e.preventDefault();login()};$('stf').onsubmit=e=>{e.preventDefault();firstAdmin()};$('ot-b').onclick=otpReset;$('lgr').onclick=()=>{cloud.online=true;if(cloud.signed()){gate();cloud.sync().catch(()=>{})}else gate()};$('out').onclick=logout;$('ufs').onclick=usave;$('ufc').onclick=()=>{eu=null;uform()};
 $('grpc').onclick=grpClick;$('uf').addEventListener('change',e=>{if(e.target.id==='u-role')uform(e.target.value);if(e.target.id==='u-grp'){const o=eu&&ulistA().find(u=>u.u===eu);$('u-acc').innerHTML=grpForm(o&&o.role!=='admin'?o:null,e.target.value)}if(e.target.id==='u-link'){const v=e.target.value,st=(PE.st||[]).find(x=>x.n===v);$('u-nl').hidden=v!=='+';if(st)for(const c of $('uf').querySelectorAll('[data-dep]'))c.checked=c.dataset.dep===st.dep}});
 $('ul').onclick=async e=>{const d=e.target.dataset;if(d.ue){eu=d.ue;uform();$('uft').scrollIntoView({block:'center'})}else if(d.ud){if(udel!==d.ud){udel=d.ud;return ulist()}udel='';const u=ulistA().find(x=>x.u===d.ud);e.target.disabled=true;try{await cloud.user({action:'delete',user:{id:u.id}});if(eu===d.ud){eu=null;uform()}ulist();say(u.n+'-ന്റെ login മായ്ച്ചു. പഴയ quotation-കൾ മായില്ല.')}catch(x){ulist();say('Delete ആയില്ല.')}}else if(d.ut){const u=ulistA().find(x=>x.u===d.ut);if(u.on&&u.role==='admin'&&ulistA().filter(x=>x.role==='admin'&&x.on).length<2)return say('ഒരു Admin എങ്കിലും വേണം.');e.target.disabled=true;try{await cloud.user({user:{id:u.id,on:!u.on}});ulist()}catch(x){e.target.disabled=false;say('Save ആയില്ല.')}}};
 $('kb').onclick=e=>{const k=e.target.dataset.k;if(k&&k!==$('kind').value){$('kind').value=k;$('kind').dispatchEvent(new Event('input'))}};

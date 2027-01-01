@@ -34,6 +34,7 @@ const cloud=window.cloud={me:null,users:[],requests:[],online:true,blocked:false
  forgot:u=>http('/rest/v1/rpc/request_password',{p_username:u}),
  mailCode:e=>http('/auth/v1/recover',{email:e}),
  async mailReset(e,code,p){const j=await http('/auth/v1/verify',{type:'recovery',email:e,token:code});await http('/auth/v1/user',{password:p},j.access_token,'PUT')},
+ async assistant(b){try{return await http('/functions/v1/assistant',b,await token())}catch(e){if(/not_configured|limit/.test(e.message||e.code))e.code=/limit/.test(e.message||e.code)?'limit':'not_configured';throw e}},
  async user(b){const a=b.action==='setup'?null:await token();let r;try{r=await http('/functions/v1/users',b,a)}catch(e){
   // the login may have been ended in another window while this one still shows as signed in
   if(a&&e.status===403)try{await http('/auth/v1/user',undefined,a,'GET')}catch(x){if(x.status===401||x.status===403){drop();throw E('signedout')}}throw e}if(a)await sync();return r},
