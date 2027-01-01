@@ -97,7 +97,7 @@ const T=
 "Mobile (optional)":["","മൊബൈൽ (നിർബന്ധമില്ല)","मोबाइल (वैकल्पिक)"],
 "Section":["","സെക്ഷൻ","सेक्शन"],
 "Add staff":["","സ്റ്റാഫിനെ ചേർക്കുക","स्टाफ़ जोड़ें"],
-"Dealers":["","ഡീലർമാർ","डीलर"],
+"Dealers":["","Dealers","डीलर"],
 "New dealer":["","പുതിയ ഡീലർ","नया डीलर"],
 "Salesperson":["","സെയിൽസ്‌പേഴ്സൺ","सेल्सपर्सन"],
 "Phone":["","ഫോൺ","फ़ोन"],
@@ -1320,7 +1320,23 @@ const T=
 "Linked.":["","Link ചെയ്തു.","जोड़ दिया।"],
 "Added to HR. Set the PIN and attendance type there.":["","HR-ൽ ചേർത്തു. PIN-ഉം attendance type-ഉം അവിടെ കൊടുക്കുക.","HR में जोड़ दिया। PIN और attendance type वहाँ सेट करें।"],
 "User ID made and linked to HR.":["","User ID ഉണ്ടാക്കി HR-മായി link ചെയ്തു.","User ID बनाकर HR से जोड़ दिया।"],
-"User ID made, but not linked. Open the employee in HR and choose the App login.":["","User ID ഉണ്ടാക്കി, പക്ഷേ link ആയില്ല. HR-ൽ employee തുറന്ന് App login തിരഞ്ഞെടുക്കുക.","User ID बन गई, पर जुड़ी नहीं। HR में कर्मचारी खोलकर App login चुनें।"]
+"User ID made, but not linked. Open the employee in HR and choose the App login.":["","User ID ഉണ്ടാക്കി, പക്ഷേ link ആയില്ല. HR-ൽ employee തുറന്ന് App login തിരഞ്ഞെടുക്കുക.","User ID बन गई, पर जुड़ी नहीं। HR में कर्मचारी खोलकर App login चुनें।"],
+"Team":["","ടീം","टीम"],
+"Agents":["","Agents","एजेंट"],
+"New agent":["","പുതിയ agent","नया एजेंट"],
+"Add agent":["","Agent ചേർക്കുക","एजेंट जोड़ें"],
+"No agents yet.":["","ഇതുവരെ agent ഇല്ല.","अभी कोई एजेंट नहीं।"],
+"Delete this?":["","ഇത് delete ചെയ്യണോ?","इसे हटाएँ?"],
+"Clear this quotation?":["","ഈ quotation clear ചെയ്യണോ?","यह कोटेशन साफ़ करें?"],
+"Are you sure?":["","ഉറപ്പാണോ?","क्या आप पक्का हैं?"],
+"Nothing is removed yet.":["","ഇതുവരെ ഒന്നും പോയിട്ടില്ല.","अभी कुछ नहीं हटा है।"],
+"Last check before it is removed.":["","പോകുന്നതിന് മുമ്പുള്ള അവസാന ചോദ്യം.","हटाने से पहले आख़िरी पुष्टि।"],
+"Yes, continue":["","അതെ, തുടരുക","हाँ, आगे बढ़ें"],
+"Yes, delete":["","അതെ, delete ചെയ്യുക","हाँ, हटाएँ"],
+"General":["","പൊതുവായവ","सामान्य"],
+"Can choose the salesperson in a quotation":["","Quotation-ൽ salesperson-നെ തിരഞ്ഞെടുക്കാം","कोटेशन में salesperson चुन सकते हैं"],
+"Can choose the salesperson":["","Salesperson-നെ തിരഞ്ഞെടുക്കാം","salesperson चुन सकते हैं"],
+"Choose the salesperson":["","Salesperson തിരഞ്ഞെടുക്കാം","salesperson चुनना"]
 };
 const N={en:0,ml:1,hi:2}[lang],ml=/[\u0d00-\u0d7f]/,norm=s=>s.replace(/\s+/g,' ').trim(),re=s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&');
 const exact=new Map(Object.entries(T).map(([k,v])=>[k,v[N]||k]));

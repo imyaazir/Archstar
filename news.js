@@ -49,7 +49,7 @@ function open(){dlg=document.createElement('div');dlg.className='amod';dlg.inner
   if(d.nw){ed={title:'',body:'',icon:'📢',color:'teal',from:day(),to:day(1),target:null,done:null,aud:{all:true}};return panel()}
   if(d.ne){ed={...D.all.find(n=>n.id==d.ne)};return panel()}
   if(d.nb){ed=null;return panel()}
-  if(d.nd){if(!confirm('Delete this banner?'))return;b.disabled=true;try{await C.rpc('del',{id:+d.nd});await load(true)}catch(x){b.disabled=false}return}
+  if(d.nd){b.disabled=true;try{await C.rpc('del',{id:+d.nd});await load(true)}catch(x){b.disabled=false}return}
   if(d.ns)return save(b);
   if(d.ni||d.nc){read();if(d.ni)ed.icon=d.ni;else ed.color=d.nc;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));preview()}})}
 document.addEventListener('click',ev=>{if(ev.target.closest('[data-news]')){ev.preventDefault();open()}});
