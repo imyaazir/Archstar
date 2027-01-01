@@ -26,7 +26,7 @@ const TITLE=['Customer details','Windows and doors','Check and share'];
 function step(n,quiet){const v=$('v-new');if(!$('wzh'))return;const was=v.dataset.step;v.dataset.step=n;$('wzt').textContent=TITLE[n-1];$('wzn').textContent='Step '+n+' of 3';
  for(const b of $('wzh').querySelectorAll('[data-s]'))b.classList.toggle('on',+b.dataset.s<=n);
  $('wzb').hidden=n===3;$('wz-next').hidden=n!==1;$('wz-rev').hidden=n!==2||!C.count();$('wzs').textContent=n>1?$('cn').value.trim():'';if(!quiet&&String(n)!==was){C.redraw();scrollTo(0,0);slide(n>+was)}picker()}
-function build(){$('tiles').after($('meb'));const mh=document.createElement('h3');mh.id='moreh';mh.textContent='More';$('tiles').before(mh);const v=$('v-new'),who=v.querySelector(':scope>.card'),item=v.querySelector('.two>.card');
+function build(){const mh=document.createElement('h3');mh.id='moreh';mh.textContent='More';$('tiles').before(mh);const v=$('v-new'),who=v.querySelector(':scope>.card'),item=v.querySelector('.two>.card');
  const h=document.createElement('div');h.id='wzh';h.innerHTML=`<div class="wzr"><button type="button" id="wzk" aria-label="Back">‹</button><div class="wzn2"><h2 id="wzt"></h2><small id="wzs" translate="no"></small></div><small id="wzn"></small></div><div class="wzp">${[1,2,3].map(i=>`<button type="button" data-s="${i}" aria-label="Step ${i}"><i></i></button>`).join('')}</div>`;v.prepend(h);
  const bar=document.createElement('div');bar.id='wzb';bar.innerHTML='<button type="button" class="p" id="wz-next">Next: add items</button><button type="button" id="wz-rev">Check and share →</button>';v.append(bar);
  // design pictures instead of a list of codes
@@ -84,16 +84,16 @@ function chips(){let box=$('qch');if(!box){box=document.createElement('div');box
  const now=$('ff').value;box.innerHTML=[['','All'],['today','Today'],['over','Overdue'],['won','Sales closed'],['due','Balance pending'],['appr','Approval']].map(([k,t])=>`<button type="button" data-q="${k}" class="${k===now?'on':''}">${t}</button>`).join('')}
 function caught(yes){let c=$('caught');if(!c){c=document.createElement('div');c.id='caught';c.innerHTML='<b>🎉 All caught up!</b><small>No calls due today.</small>';$('fus').before(c)}c.hidden=!yes}
 function hello(){const h=new Date().getHours();return h<12?'Good morning':h<17?'Good afternoon':'Good evening'}
-function today(d){const box=$('hero');if(!box)return;if(!d){box.innerHTML='';return}
+function today(d){const box=$('hero');if(!box)return;const acct=$('meb');box.before(acct);if(!d){box.innerHTML='';return}
  const row=(go,cls,icon,t,s)=>`<button type="button" class="td" data-card="${go}"><span class="tdi ${cls}">${icon}</span><span class="tdt"><b>${t}</b>${s?`<small>${s}</small>`:''}</span><span class="tdg">Open</span></button>`;
  const list=[d.calls&&row(d.over?'f:over':'f:today','a',d.icon('phone'),d.calls===1?'Call 1 customer':`Call ${d.calls} customers`,d.over?`${d.over} overdue`:''),
   d.approve&&row('f:appr','b',d.icon('check'),d.approve===1?'1 quotation to approve':`${d.approve} quotations to approve`,''),
   d.jobs&&row('j:','c',d.icon('fac'),d.jobs===1?'1 piece not received':`${d.jobs} pieces not received`,'')].filter(Boolean).join('');
  const grew=!box.dataset.shown;box.dataset.shown=1;box.className=grew&&!still()?'in':'';
- box.innerHTML=`<div class="hi"><div><small>${hello()}</small><h1 translate="no">${esc(d.name)}</h1></div><button type="button" id="hav" aria-label="Account" translate="no">${esc((d.name||'?')[0].toUpperCase())}</button></div>`
+ box.innerHTML=`<div class="hi"><div><small>${hello()}</small><h1 translate="no"${String(d.name||'').length>9?' class="lg"':''}>${esc(d.name)}</h1></div></div>`
  +(d.sales==null?'':`<div class="card hsale"><small>Sales this month</small><div class="hsr"><b>${d.sales}</b>${d.target?`<small>Target ${d.target}</small>`:''}</div>${d.target?`<div class="htr"><i style="width:${d.pct}%"></i></div><small>${d.left?`${d.left} to go`:'Target reached 🎉'}</small>`:''}</div>`)
  +(d.quote?'<a class="hnew" href="#new">＋ New quotation</a>':'')
  +(list?`<h3>To do today</h3><div class="card tds">${list}</div>`:'')+'';
- $('hav').onclick=()=>$('meb').scrollIntoView({behavior:still()?'auto':'smooth',block:'center'})}
+ box.querySelector('.hi').append(acct)}
 window.UX={av,reach,chips,caught,init:c=>{C=c;build()},step,picker,shape,today,saved,won,recent:()=>{}};
 })();
