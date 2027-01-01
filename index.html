@@ -9,14 +9,14 @@
 <link rel="apple-touch-icon" href="icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ARCHSTAR">
-<meta name="color-scheme" content="only light">
+<meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#144e50">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Malayalam:wght@400;600&display=swap">
 <style>
 :root{--bg:#fff;--ink:#10292b;--dim:#4d6465;--steel:#e3eeee;--line:#b5c9c9;--red:#c4201a;--glass:#a9d3e6;--navy:#144e50;--tile:#23686a;--blue:#144e50;--ok:#12801f}
 *{box-sizing:border-box;min-width:0}
 body.lock main>section:not(#v-login),body.lock nav{display:none!important}body:not(.lock) #v-login{display:none}#out{color:var(--ink)}#v-login{max-width:420px;margin:auto}.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 12px}.ck{display:flex;gap:10px;align-items:center;min-height:44px;color:var(--ink);font-size:16px}.ck input{margin:0}.ur{border-top:1px solid var(--line);padding:14px 0}.ur p{margin:2px 0 10px}
-html{color-scheme:only light}body{margin:0;background:var(--navy);color:#fff;padding-bottom:76px;font:16px/1.5 Inter,"Noto Sans Malayalam",sans-serif;overflow-x:clip}
+html{color-scheme:only light}@media (prefers-color-scheme:dark){html:not([data-theme=dark]){color-scheme:only light}}body{margin:0;background:var(--navy);color:#fff;padding-bottom:76px;font:16px/1.5 Inter,"Noto Sans Malayalam",sans-serif;overflow-x:clip}
 h1,h2,h3,.big{font-family:"Inter Tight",Inter,"Noto Sans Malayalam",sans-serif;line-height:1.1;margin:0}
 h2{font-size:24px;margin-bottom:14px}h3{font-size:17px}
 .w{max-width:1160px;margin:auto;padding:0 16px}
@@ -392,7 +392,7 @@ html[data-theme=color] nav{background:#ffffffe8}html[data-theme=dark] nav{backgr
 // a person's own pick wins; otherwise the default chosen by the Admin in Options
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}},known=k=>T.some(t=>t[0]===k);
 if(LS('archstar-theme-own')===null){const old=LS('archstar-theme');if(old&&old!=='classic')LS('archstar-theme-own',old)}
-const def=()=>known(LS('archstar-theme-def'))?LS('archstar-theme-def'):'classic',get=()=>known(LS('archstar-theme-own'))?LS('archstar-theme-own'):def(),set=k=>{document.documentElement.dataset.theme=k;document.querySelector('meta[name=color-scheme]').content=k==='dark'?'dark':'only light';document.querySelector('meta[name=theme-color]').content=(T.find(t=>t[0]===k)||T[0])[3];LS('archstar-theme',k)};
+const def=()=>known(LS('archstar-theme-def'))?LS('archstar-theme-def'):'classic',get=()=>known(LS('archstar-theme-own'))?LS('archstar-theme-own'):def(),set=k=>{document.documentElement.dataset.theme=k;document.querySelector('meta[name=color-scheme]').content=k==='dark'?'dark':'light dark';document.querySelector('meta[name=theme-color]').content=(T.find(t=>t[0]===k)||T[0])[3];LS('archstar-theme',k)};
 set(get());
 window.thDefault=(k,mine)=>{LS('archstar-theme-def',k||'classic');if(mine)LS('archstar-theme-own',null);set(get())};
 document.addEventListener('click',e=>{if(!e.target.closest('#thbtn'))return;const m=document.createElement('div');m.className='amod';m.innerHTML=`<div class="abox"><h2 style="margin:0 0 10px">Theme</h2><div class="swatches">${T.map(([k,n,bg])=>`<button data-th="${k}" class="${k===get()?'on':''}"><i style="background:${bg}"></i>${n}</button>`).join('')}</div><div class="row" style="margin-top:12px"><button data-close="1">Done</button></div></div>`;document.body.append(m);
