@@ -1226,7 +1226,11 @@ const T=
 "Enter the amount in numbers.":["","തുക അക്കത്തിൽ നൽകുക.","रकम अंकों में लिखें।"],
 "Open chat":["","ചാറ്റ് തുറക്കുക","चैट खोलें"],
 "Default theme":["","ഡിഫോൾട്ട് തീം","डिफ़ॉल्ट थीम"],
-"Used by everyone who has not picked their own theme.":["","സ്വന്തമായി തീം തിരഞ്ഞെടുക്കാത്ത എല്ലാവർക്കും ഇത് വരും.","जिन्होंने अपनी थीम नहीं चुनी, उन सब पर यही लागू होगी।"]
+"Used by everyone who has not picked their own theme.":["","സ്വന്തമായി തീം തിരഞ്ഞെടുക്കാത്ത എല്ലാവർക്കും ഇത് വരും.","जिन्होंने अपनी थीम नहीं चुनी, उन सब पर यही लागू होगी।"],
+"Lead source and lost reason choices":["","ലീഡ് വന്ന വഴി, നഷ്ടപ്പെട്ട കാരണം: ലിസ്റ്റുകൾ","लीड स्रोत और खोने के कारण की सूची"],
+"One choice on each line. Then press Save options.":["","ഒരു വരിയിൽ ഒന്ന് വീതം എഴുതുക. പിന്നെ Save options അമർത്തുക.","हर लाइन में एक विकल्प लिखें। फिर विकल्प सेव करें।"],
+"Lead sources":["","ലീഡ് വരുന്ന വഴികൾ","लीड के स्रोत"],
+"Lost reasons":["","നഷ്ടപ്പെടാനുള്ള കാരണങ്ങൾ","खोने के कारण"]
 };
 const N={en:0,ml:1,hi:2}[lang],ml=/[\u0d00-\u0d7f]/,norm=s=>s.replace(/\s+/g,' ').trim(),re=s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&');
 const exact=new Map(Object.entries(T).map(([k,v])=>[k,v[N]||k]));

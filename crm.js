@@ -13,10 +13,12 @@ const MSG={
 let C,targets={},waLang='';
 const esc=s=>C.esc(s),rs=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 const opts=(list,v)=>'<option value="">Select</option>'+[...list,...(v&&!list.includes(v)?[v]:[])].map(x=>`<option value="${esc(x)}" ${x===v?'selected':''}>${esc(x)}</option>`).join('');
+// the Admin can change these lists in Options; an empty list falls back to the standard one
+const list=(k,d)=>{const v=(C.op()[k]||[]).map(x=>x.trim()).filter(Boolean);return v.length?[...new Set(v)]:d};
 const get=(cf,id)=>(cf||[]).find(c=>c.id===id)?.v||'';
 const put=(cf,id,n,v)=>[...(cf||[]).filter(c=>c.id!==id),...(v?[{id,n,v}]:[])];
-const sourceField=cf=>`<label class="f">Lead source<select id="ld-src">${opts(SOURCES,get(cf,'_src'))}</select></label>`;
-const lostField=(id,v,show)=>`<label class="f" id="${id}-w" ${show?'':'hidden'}>Reason for losing *<select id="${id}">${opts(REASONS,v)}</select></label>`;
+const sourceField=cf=>`<label class="f">Lead source<select id="ld-src">${opts(list('src',SOURCES),get(cf,'_src'))}</select></label>`;
+const lostField=(id,v,show)=>`<label class="f" id="${id}-w" ${show?'':'hidden'}>Reason for losing *<select id="${id}">${opts(list('lost',REASONS),v)}</select></label>`;
 function waBox(name,ph,no){const d=String(ph||'').replace(/\D/g,''),num=d.length===10?'91'+d:d.length===12&&d.startsWith('91')?d:'';if(!num)return'';
  const L=waLang||window.archLang?.()||'en',fill=t=>t.replace('{n}',name||'').replace('{s}',C.me()).replace('{c}',C.company().replace(/\.$/,'')).replace('{q}',no?' ('+no+')':'');
  return`<div class="wabox" data-n="${esc(name)}" data-p="${esc(ph)}" data-q="${esc(no||'')}"><h3 style="margin:22px 0 10px">WhatsApp messages</h3><label>Customer's language<select class="walang" data-noi18n>${[['en','English'],['ml','മലയാളം'],['hi','हिन्दी']].map(([k,n])=>`<option value="${k}" ${k===L?'selected':''}>${n}</option>`).join('')}</select></label><div class="row"><a class="b" href="https://wa.me/${num}" target="_blank" rel="noopener">Open chat</a>${Object.values(MSG).map(([t,m])=>`<a class="b" href="https://wa.me/${num}?text=${encodeURIComponent(fill(m[L]))}" target="_blank" rel="noopener">${t}</a>`).join('')}</div></div>`}
@@ -40,5 +42,5 @@ function draw(){const box=document.getElementById('crmx');if(!box)return;box.hid
 async function save(box){const n={...targets};for(const i of box.querySelectorAll('[data-tg]')){const v=Number(i.value.replace(/[,\s₹]/g,''));if(!Number.isFinite(v)||v<0){C.say('Enter the amount in numbers.');return i.focus()}if(v)n[i.dataset.tg]=v;else delete n[i.dataset.tg]}
  try{await C.saveTargets(n);targets=n;document.activeElement?.blur();draw();C.say('Targets saved.')}catch(e){C.say('Not saved. Try again.')}}
 addEventListener('click',e=>{if(e.target.closest?.('#crmx [data-tgsave]'))save(document.getElementById('crmx'))});
-window.CRMX={LOST,init:c=>{C=c},setTargets:t=>{targets=t||{};draw()},draw,sourceField,lostField,waBox,put,get};
+window.CRMX={LOST,SOURCES,REASONS,init:c=>{C=c},setTargets:t=>{targets=t||{};draw()},draw,sourceField,lostField,waBox,put,get};
 })();
