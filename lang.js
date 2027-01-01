@@ -615,7 +615,7 @@ const T=
 "Category restored.":["","വിഭാഗം തിരിച്ചെടുത്തു.","श्रेणी वापस लाई गई।"],
 "Panes":["","കള്ളികൾ","पल्ले"],
 "Default":["","ഡിഫോൾട്ട്","डिफ़ॉल्ट"],
-"Optional":["","നിർബന്ധമില്ല","वैकल्पिक"],
+"Optional":["","Optional","वैकल्पिक"],
 "Hide":["","മറയ്ക്കുക","छिपाएँ"],
 ": പേര് ഒഴിച്ചിടരുത്.":[": do not leave the name empty.","",": नाम खाली न छोड़ें।"],
 ": ഒരേ പേര് രണ്ടു തവണ,":[": same name used twice,","",": एक ही नाम दो बार,"],
@@ -1378,7 +1378,15 @@ const T=
 "Powder coating: extra ₹":["","പൗഡർ കോട്ടിംഗ്: അധികം ₹","पाउडर कोटिंग: अतिरिक्त ₹"],
 "Wooden texture: extra ₹":["","വുഡൻ ടെക്സ്ചർ: അധികം ₹","वुडन टेक्सचर: अतिरिक्त ₹"],
 "Punches from their own login. No Staff ID or PIN to type.":["","സ്വന്തം login-ൽ നിന്ന് punch ചെയ്യാം. Staff ID-യോ PIN-ഓ വേണ്ട.","अपने लॉगिन से पंच करते हैं। Staff ID या PIN नहीं चाहिए।"],
-"Added to HR. Set the attendance type there.":["","HR-ൽ ചേർത്തു. Attendance type അവിടെ സെറ്റ് ചെയ്യുക.","HR में जोड़ा गया। वहाँ हाज़िरी का प्रकार चुनें।"]
+"Added to HR. Set the attendance type there.":["","HR-ൽ ചേർത്തു. Attendance type അവിടെ സെറ്റ് ചെയ്യുക.","HR में जोड़ा गया। वहाँ हाज़िरी का प्रकार चुनें।"],
+"Finish rates (extra per sq.ft)":["","ഫിനിഷ് റേറ്റ് (sq.ft-ന് അധികം)","फ़िनिश रेट (प्रति sq.ft अतिरिक्त)"],
+"Used only for products set to Optional.":["","Optional ആക്കിയ product-കൾക്ക് മാത്രം.","सिर्फ़ Optional वाले प्रोडक्ट के लिए।"],
+"Steel PF":["","സ്റ്റീൽ PF","स्टील PF"],
+"Steel Wood":["","സ്റ്റീൽ വുഡ്","स्टील वुड"],
+"Used only for products set to Both options.":["","Both options ആക്കിയ product-കൾക്ക് മാത്രം.","सिर्फ़ Both options वाले प्रोडक्ट के लिए।"],
+"Powder finish":["","പൗഡർ ഫിനിഷ്","पाउडर फ़िनिश"],
+"Wooden finish":["","വുഡൻ ഫിനിഷ്","वुडन फ़िनिश"],
+"Both options":["","രണ്ടും","दोनों विकल्प"]
 };
 const N={en:0,ml:1,hi:2}[lang],ml=/[\u0d00-\u0d7f]/,norm=s=>s.replace(/\s+/g,' ').trim(),re=s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&');
 const exact=new Map(Object.entries(T).map(([k,v])=>[k,v[N]||k]));
