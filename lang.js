@@ -1401,7 +1401,17 @@ const T=
 "PIN for punching (4–8 digits)":["","Punch ചെയ്യാനുള്ള PIN (4–8 അക്കം)","पंच के लिए PIN (4–8 अंक)"],
 "Staff without a user ID":["","User ID ഇല്ലാത്ത staff","बिना user ID वाले स्टाफ़"],
 "On the login screen they tap “Punch with Staff ID and PIN”. Give each a PIN and a selfie point in Employees.":["","അവർ login screen-ൽ “Staff ID-യും PIN-ഉം വെച്ച് punch ചെയ്യുക” അമർത്തണം. ഓരോരുത്തർക്കും Employees-ൽ PIN-ഉം selfie point-ഉം കൊടുക്കുക.","वे लॉगिन स्क्रीन पर “Staff ID और PIN से पंच करें” दबाएँ। Employees में हर एक को PIN और selfie point दें।"],
-"You already have requests waiting":["","നിങ്ങളുടെ അപേക്ഷകൾ ഇപ്പോഴും ബാക്കിയുണ്ട്","आपके अनुरोध अभी बाकी हैं"]
+"You already have requests waiting":["","നിങ്ങളുടെ അപേക്ഷകൾ ഇപ്പോഴും ബാക്കിയുണ്ട്","आपके अनुरोध अभी बाकी हैं"],
+"Log in with Staff ID and PIN":["","Staff ID-യും PIN-ഉം ഉപയോഗിച്ച് ലോഗിൻ","Staff ID और PIN से लॉग इन करें"],
+"Staff login":["","സ്റ്റാഫ് ലോഗിൻ","स्टाफ़ लॉगिन"],
+"Login PIN (6–8 digits)":["","ലോഗിൻ PIN (6–8 അക്കം)","लॉगिन PIN (6–8 अंक)"],
+"PIN must be 6 to 8 digits":["","PIN 6 മുതൽ 8 അക്കം വേണം","PIN 6 से 8 अंकों का होना चाहिए"],
+"Wrong Staff ID or PIN":["","Staff ID അല്ലെങ്കിൽ PIN തെറ്റാണ്","Staff ID या PIN गलत है"],
+"Wrong Staff ID or PIN. After 5 wrong tries, wait 15 minutes.":["","Staff ID അല്ലെങ്കിൽ PIN തെറ്റാണ്. 5 തവണ തെറ്റിയാൽ 15 മിനിറ്റ് കാത്തിരിക്കണം.","Staff ID या PIN गलत है। 5 बार गलत होने पर 15 मिनट रुकें।"],
+"This person has a user ID. Log in with username and password.":["","ഇവർക്ക് user ID ഉണ്ട്. Username, password ഉപയോഗിച്ച് ലോഗിൻ ചെയ്യുക.","इनकी user ID है। Username और password से लॉग इन करें।"],
+"This login is stopped. Ask the Admin.":["","ഈ ലോഗിൻ നിർത്തിവെച്ചിരിക്കുന്നു. Admin-നോട് ചോദിക്കുക.","यह लॉगिन बंद है। Admin से पूछें।"],
+"Could not log in. Try again.":["","ലോഗിൻ ആയില്ല. വീണ്ടും ശ്രമിക്കുക.","लॉग इन नहीं हुआ। फिर कोशिश करें।"],
+"On the login screen they tap “Log in with Staff ID and PIN”. They see messages, news, and their own attendance, leave and OT. Give each a PIN and a selfie point in Employees.":["","ലോഗിൻ സ്ക്രീനിൽ “Log in with Staff ID and PIN” അമർത്തുക. അവർക്ക് messages, news, സ്വന്തം attendance, leave, OT എന്നിവ കാണാം. Employees-ൽ ഓരോരുത്തർക്കും PIN-ഉം selfie point-ഉം നൽകുക.","लॉगिन स्क्रीन पर वे “Log in with Staff ID and PIN” दबाएँ। वे messages, news और अपनी attendance, leave और OT देख सकते हैं। Employees में हर एक को PIN और selfie point दें।"]
 };
 const N={en:0,ml:1,hi:2}[lang],ml=/[\u0d00-\u0d7f]/,norm=s=>s.replace(/\s+/g,' ').trim(),re=s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&');
 const exact=new Map(Object.entries(T).map(([k,v])=>[k,v[N]||k]));
