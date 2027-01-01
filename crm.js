@@ -17,8 +17,8 @@ const opts=(list,v)=>'<option value="">Select</option>'+[...list,...(v&&!list.in
 const list=(k,d)=>{const v=(C.op()[k]||[]).map(x=>x.trim()).filter(Boolean);return v.length?[...new Set(v)]:d};
 const get=(cf,id)=>(cf||[]).find(c=>c.id===id)?.v||'';
 const put=(cf,id,n,v)=>[...(cf||[]).filter(c=>c.id!==id),...(v?[{id,n,v}]:[])];
-const sourceField=cf=>`<label class="f">Lead source<select id="ld-src">${opts(list('src',SOURCES),get(cf,'_src'))}</select></label>`;
-const lostField=(id,v,show)=>`<label class="f" id="${id}-w" ${show?'':'hidden'}>Reason for losing *<select id="${id}">${opts(list('lost',REASONS),v)}</select></label>`;
+const sourceField=cf=>`<label class="f">Lead source${window.CTL?.('lsrc')==='req'?' *':''}<select id="ld-src">${opts(list('src',SOURCES),get(cf,'_src'))}</select></label>`;
+const lostField=(id,v,show)=>`<label class="f" id="${id}-w" ${show?'':'hidden'}>Reason for losing${(window.CTL?.('lost','req')||'req')==='req'?' *':''}<select id="${id}">${opts(list('lost',REASONS),v)}</select></label>`;
 function waBox(name,ph,no){const d=String(ph||'').replace(/\D/g,''),num=d.length===10?'91'+d:d.length===12&&d.startsWith('91')?d:'';if(!num)return'';
  const L=waLang||window.archLang?.()||'en',fill=t=>t.replace('{n}',name||'').replace('{s}',C.me()).replace('{c}',C.company().replace(/\.$/,'')).replace('{q}',no?' ('+no+')':'');
  return`<div class="wabox" data-n="${esc(name)}" data-p="${esc(ph)}" data-q="${esc(no||'')}"><h3 style="margin:22px 0 10px">WhatsApp messages</h3><label>Customer's language<select class="walang" data-noi18n>${[['en','English'],['ml','മലയാളം'],['hi','हिन्दी']].map(([k,n])=>`<option value="${k}" ${k===L?'selected':''}>${n}</option>`).join('')}</select></label><div class="row"><a class="b" href="https://wa.me/${num}" target="_blank" rel="noopener">Open chat</a>${Object.values(MSG).map(([t,m])=>`<a class="b" href="https://wa.me/${num}?text=${encodeURIComponent(fill(m[L]))}" target="_blank" rel="noopener">${t}</a>`).join('')}</div></div>`}
