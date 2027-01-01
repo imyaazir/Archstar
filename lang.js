@@ -1450,7 +1450,8 @@ const T=
 "🎉 Job completed":["🎉 Job completed","🎉 Job പൂർത്തിയായി","🎉 जॉब पूरा"],
 "Second price in the other unit ₹ (optional)":["Second price in the other unit ₹ (optional)","മറ്റേ unit-ൽ രണ്ടാമത്തെ price ₹ (വേണമെങ്കിൽ)","दूसरी इकाई का दाम ₹ (वैकल्पिक)"],
 "Per piece":["Per piece","Per piece","प्रति पीस"],
-"Per sq.ft":["Per sq.ft","Per sq.ft","प्रति sq.ft"]
+"Per sq.ft":["Per sq.ft","Per sq.ft","प्रति sq.ft"],
+"Search name, phone or quotation":["Search name, phone or quotation","പേര്, ഫോൺ അല്ലെങ്കിൽ quotation തിരയുക","नाम, फ़ोन या कोटेशन खोजें"]
 };
 const N={en:0,ml:1,hi:2}[lang],ml=/[\u0d00-\u0d7f]/,norm=s=>s.replace(/\s+/g,' ').trim(),re=s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&');
 const exact=new Map(Object.entries(T).map(([k,v])=>[k,v[N]||k]));

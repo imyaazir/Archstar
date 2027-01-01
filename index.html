@@ -310,7 +310,7 @@ main>section:not([hidden]):not(#v-new){animation:rise .3s ease-out}
 #dpk button.on{animation:pop .25s}}
 .fql{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--dim)}.fql .qst{max-width:220px}.fql .qst button{min-height:46px}.fql input{font-size:18px;font-weight:700;color:var(--ink)}
 body:not(.lock):has(#v-saved:not([hidden]) #qall:not([hidden])) header,body:not(.lock):has(#v-crm:not([hidden])) header{display:none}body:not(.lock):has(#v-saved:not([hidden]) #qall:not([hidden])) main.w,body:not(.lock):has(#v-crm:not([hidden])) main.w{margin-top:0}
-#qall>h2,#v-crm>h2{margin:0 calc(50% - 50vw) 14px!important;padding:calc(22px + env(safe-area-inset-top)) max(18px,calc(50vw - 460px)) 24px;background:radial-gradient(120% 120% at 90% 0,#1f8079 0,#0f4d4c 45%,#072f31 100%);color:#fff;border-radius:0 0 28px 28px;font-size:27px}
+#qall>h2,#v-crm>h2:first-child{margin:0 calc(50% - 50vw) 14px!important;padding:calc(22px + env(safe-area-inset-top)) max(18px,calc(50vw - 460px)) 24px;background:radial-gradient(120% 120% at 90% 0,#1f8079 0,#0f4d4c 45%,#072f31 100%);color:#fff;border-radius:0 0 28px 28px;font-size:27px}
 #find{border-radius:16px}#qch{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;-webkit-overflow-scrolling:touch}#qch button{flex:none;border-radius:20px;min-height:38px;padding:6px 14px;font-size:14px;font-weight:600}#qch button.on{background:var(--blue)!important;color:#fff!important;border-color:transparent!important}
 .pav{width:44px;height:44px;flex:none;border-radius:15px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px}
 #list .q.qc{border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:12px;box-shadow:0 8px 20px -14px #0f262766}.qc .qh{display:flex;gap:10px;min-width:0}.qc .qh>div{min-width:0}.qc .tag,#leadbox .tag{border-radius:20px;padding:3px 10px}
@@ -447,6 +447,60 @@ html[data-theme=color] nav{background:#ffffffe8}html[data-theme=dark] nav{backgr
 
 
 
+<style id="brand">
+/* header pattern shared with the quotation PDF: bold + light italic title, logo on the right */
+:root{--head:Montserrat,Inter,"Noto Sans Malayalam",sans-serif;--teal-hero:radial-gradient(130% 160% at 92% 0,#1f8079 0,#0f4d4c 45%,#072f31 100%)}
+#hero .hi,#wzh,#v-saved #qall>h2,#v-crm>h2:first-child,#prh,#v-hr::before{background:var(--teal-hero)!important;border-radius:0 0 24px 24px!important;box-shadow:none!important}
+#v-saved #qall>h2,#v-crm>h2:first-child,#prh,#v-hr::before{background:var(--brand,linear-gradient(transparent,transparent)) no-repeat right max(18px,calc(50vw - 460px)) bottom 15px/63px 42px,var(--teal-hero)!important;padding-top:calc(20px + env(safe-area-inset-top))!important;padding-bottom:22px!important;font-family:var(--head)!important;font-weight:800!important;font-size:24px!important;letter-spacing:-.3px!important;line-height:1.25}
+html:not([lang=ml]):not([lang=hi]) #v-saved #qall>h2::after,html:not([lang=ml]):not([lang=hi]) #v-crm>h2:first-child::after,html:not([lang=ml]):not([lang=hi]) #prh::after{font-style:italic;font-weight:300}
+html:not([lang=ml]):not([lang=hi]) #v-saved #qall>h2::after{content:" & orders"}
+html:not([lang=ml]):not([lang=hi]) #v-crm>h2:first-child::after{content:" & leads"}
+html:not([lang=ml]):not([lang=hi]) #prh::after{content:" floor"}
+#v-hr{position:relative}html:not([lang=ml]):not([lang=hi]) #v-hr::after{content:"& team";position:absolute;top:calc(20px + env(safe-area-inset-top));left:44px;color:#fff;font:italic 300 24px/1.25 var(--head)}
+#hero .hi{padding-top:calc(14px + env(safe-area-inset-top))!important;padding-bottom:54px!important;row-gap:10px}
+#hero .hi::before{content:"";order:2;flex:none;width:63px;height:42px;background:var(--brand) center/contain no-repeat}
+#hero .hi>div:first-child{order:1;flex:1 1 auto}
+#hero #meb{order:3;flex:0 0 100%;justify-content:flex-end;margin:0}
+#hero #meb #men{display:none}#hero #meb button{min-height:32px;padding:4px 12px;font-size:12px;border-radius:99px}
+#hero .hi h1{font-family:var(--head);font-weight:800;font-size:23px!important;letter-spacing:-.3px}
+#hero .hi small{color:#bfe0dd!important;font:italic 300 14px var(--head)}
+#wzh{background:var(--teal-hero)!important;padding-bottom:16px!important}
+#wzh h2{font-family:var(--head);font-weight:800;font-size:19px;letter-spacing:-.2px}
+#wzh .wzr{padding-right:70px;position:relative}#wzh .wzr::after{content:"";position:absolute;right:0;top:50%;width:60px;height:40px;transform:translateY(-50%);background:var(--brand) center/contain no-repeat}
+#wzh .wzr>span,#wzh .wzr>small{font-size:11px;opacity:.75;white-space:nowrap}
+body:not(.lock) header{background:var(--teal-hero)}
+.card h2,.card>h3,#hero h3,#moreh{font-family:var(--head)}.card h2{font-weight:600;font-size:18px;letter-spacing:-.2px}
+button.p,.hnew{background-image:linear-gradient(135deg,#14716d,#0a3f41)!important;color:#fff!important}
+body.lock{background:var(--teal-hero) fixed!important;min-height:100vh}
+body.lock header{background:none!important;box-shadow:none!important;padding:calc(44px + env(safe-area-inset-top)) 0 14px!important;text-align:center!important}
+body.lock header img{height:96px!important;margin:0 auto!important}
+body.lock header::after{content:"Engineered to be the Best";display:block;margin-top:14px;text-align:center;color:#cfe8e5;font:italic 300 15px Montserrat,Inter,sans-serif}
+body.lock #lgc{max-width:420px;margin:12px auto;border-radius:24px;padding:24px 22px;box-shadow:0 24px 50px -28px #000c;background:var(--bg);color:var(--ink)}
+
+#v-saved #qall>h2,#v-crm>h2:first-child,#prh,#v-hr::before{text-transform:none!important}
+#hero .hi{flex-wrap:wrap!important}#hero .hi>div:first-child{flex:1 1 0!important;min-width:0}#hero #meb{flex:0 0 100%!important;display:flex;gap:8px;justify-content:flex-end!important}#hero #meb[hidden]{display:none}#hero #meb>*{flex:none!important}
+#hero .hi small{display:block;white-space:nowrap}
+#wzh h2{font-size:17px!important;white-space:nowrap}#wzh .wzr{padding-right:60px}#wzh .wzr::after{width:52px;height:35px}#wzk{width:34px;height:34px}
+body.lock #lgc{margin-top:30px}body.lock header{padding-bottom:0!important}body.lock header::after{line-height:22px}
+#hero #meb button{min-height:28px!important;height:28px;padding:0 12px!important;font-size:12px!important;border-radius:99px!important}#hero .hi{row-gap:6px!important;padding-bottom:50px!important}
+/* simpler and quicker */
+#uav{order:3;flex:none;width:40px;height:40px;min-height:0;padding:0;border-radius:50%;border:2px solid #ffffff55!important;background:#ffffff1f!important;color:#fff!important;font:800 16px var(--head)}
+#hero .hi{align-items:center}#hero #meb{order:4;display:none!important}#hero #meb.open{display:flex!important}
+#hf{display:flex;gap:6px;position:relative;z-index:1;margin:0 0 12px;background:var(--bg,#fff);border-radius:18px;padding:6px;box-shadow:0 12px 24px -14px #05282a66}
+#hf input{flex:1;margin:0;border:0!important;background:transparent;min-height:44px}#hf button{flex:none;min-height:44px;width:48px;padding:0;border:0;border-radius:14px;background:var(--steel)}
+#v-crm:not([hidden]){display:flex;flex-direction:column}#v-crm>h2:first-child{order:-2}#v-crm>#leadbox{order:-1}#v-crm>#crmx,#v-crm>#repbox{order:9;margin-top:14px}
+#list .q.qc .row{flex-wrap:nowrap;gap:6px}#list .q.qc .row button{flex:1 1 auto;min-width:0;padding-inline:10px;white-space:nowrap;font-size:14px}
+#v-new[data-step="1"]>p{display:none}
+#v-saved #qall>h2,#v-crm>h2:first-child,#prh,#v-hr::before{background-size:87px 58px,auto!important;background-position:right max(16px,calc(50vw - 460px)) bottom 7px,0 0!important}
+#hero .hi::before{width:87px!important;height:58px!important}
+#wzh .wzr{padding-right:80px!important}#wzh .wzr::after{width:75px!important;height:50px!important}
+/* small logo */
+#v-saved #qall>h2,#v-crm>h2:first-child,#prh,#v-hr::before{background-size:45px 30px,auto!important;background-position:right max(18px,calc(50vw - 460px)) bottom 16px,0 0!important}
+#hero .hi::before{width:45px!important;height:30px!important}
+#wzh .wzr{padding-right:50px!important}#wzh .wzr::after{width:42px!important;height:28px!important}
+body.lock header img{height:76px!important}
+html[data-theme=dark] body.lock #fgo{color:#9fe0d9!important}
+</style>
 <section id="v-prices" hidden>
 <div id="ihl"></div><div class="two"><div class="card"><h2>Dealer basic price, ₹</h2><p class="dim" style="margin:0 0 6px">✓ ഒഴിവാക്കിയാൽ quotation-ൽ വരില്ല. × അമർത്തിയാൽ പൂർണ്ണമായി പോകും.</p><label class="ck"><input type="checkbox" id="onepic">Same picture style for all products</label><div class="finr"><h3>Finish rates (extra per sq.ft)</h3><p class="dim">Used only for products set to Both options.</p><div class="g"><label>Powder finish ₹<input id="fr-p" inputmode="decimal" placeholder="0"></label><label>Wooden finish ₹<input id="fr-w" inputmode="decimal" placeholder="0"></label></div></div><div id="pp"></div><button id="newpr" style="margin-top:12px">Add product</button></div>
 <div class="card"><h2>Features, ₹</h2><div id="pa"></div><button id="newadd" style="margin:12px 0 6px">Add feature</button><p class="dim" style="margin:0 0 28px">പുതിയ feature എല്ലാ products-ലും വരും. വേണ്ടാത്ത product-ൽ നിന്ന് അതിന്റെ "Features" തുറന്ന് ഒഴിവാക്കാം.</p>
