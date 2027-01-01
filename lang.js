@@ -1411,7 +1411,9 @@ const T=
 "This person has a user ID. Log in with username and password.":["","ഇവർക്ക് user ID ഉണ്ട്. Username, password ഉപയോഗിച്ച് ലോഗിൻ ചെയ്യുക.","इनकी user ID है। Username और password से लॉग इन करें।"],
 "This login is stopped. Ask the Admin.":["","ഈ ലോഗിൻ നിർത്തിവെച്ചിരിക്കുന്നു. Admin-നോട് ചോദിക്കുക.","यह लॉगिन बंद है। Admin से पूछें।"],
 "Could not log in. Try again.":["","ലോഗിൻ ആയില്ല. വീണ്ടും ശ്രമിക്കുക.","लॉग इन नहीं हुआ। फिर कोशिश करें।"],
-"On the login screen they tap “Log in with Staff ID and PIN”. They see messages, news, and their own attendance, leave and OT. Give each a PIN and a selfie point in Employees.":["","ലോഗിൻ സ്ക്രീനിൽ “Log in with Staff ID and PIN” അമർത്തുക. അവർക്ക് messages, news, സ്വന്തം attendance, leave, OT എന്നിവ കാണാം. Employees-ൽ ഓരോരുത്തർക്കും PIN-ഉം selfie point-ഉം നൽകുക.","लॉगिन स्क्रीन पर वे “Log in with Staff ID and PIN” दबाएँ। वे messages, news और अपनी attendance, leave और OT देख सकते हैं। Employees में हर एक को PIN और selfie point दें।"]
+"On the login screen they tap “Log in with Staff ID and PIN”. They see messages, news, and their own attendance, leave and OT. Give each a PIN and a selfie point in Employees.":["","ലോഗിൻ സ്ക്രീനിൽ “Log in with Staff ID and PIN” അമർത്തുക. അവർക്ക് messages, news, സ്വന്തം attendance, leave, OT എന്നിവ കാണാം. Employees-ൽ ഓരോരുത്തർക്കും PIN-ഉം selfie point-ഉം നൽകുക.","लॉगिन स्क्रीन पर वे “Log in with Staff ID and PIN” दबाएँ। वे messages, news और अपनी attendance, leave और OT देख सकते हैं। Employees में हर एक को PIN और selfie point दें।"],
+"Quotation value":["","ക്വട്ടേഷൻ തുക","कोटेशन राशि"],
+"Sales closed":["","സെയിൽസ് ക്ലോസ് ആയത്","बिक्री पक्की"]
 };
 const N={en:0,ml:1,hi:2}[lang],ml=/[\u0d00-\u0d7f]/,norm=s=>s.replace(/\s+/g,' ').trim(),re=s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&');
 const exact=new Map(Object.entries(T).map(([k,v])=>[k,v[N]||k]));

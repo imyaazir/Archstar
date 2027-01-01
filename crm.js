@@ -24,7 +24,7 @@ function waBox(name,ph,no){const d=String(ph||'').replace(/\D/g,''),num=d.length
  return`<div class="wabox" data-n="${esc(name)}" data-p="${esc(ph)}" data-q="${esc(no||'')}"><h3 style="margin:22px 0 10px">WhatsApp messages</h3><label>Customer's language<select class="walang" data-noi18n>${[['en','English'],['ml','മലയാളം'],['hi','हिन्दी']].map(([k,n])=>`<option value="${k}" ${k===L?'selected':''}>${n}</option>`).join('')}</select></label><div class="row"><a class="b" href="https://wa.me/${num}" target="_blank" rel="noopener">Open chat</a>${Object.values(MSG).map(([t,m])=>`<a class="b" href="https://wa.me/${num}?text=${encodeURIComponent(fill(m[L]))}" target="_blank" rel="noopener">${t}</a>`).join('')}</div></div>`}
 addEventListener('change',e=>{if(!e.target.classList?.contains('walang'))return;waLang=e.target.value;const w=e.target.closest('.wabox');w.outerHTML=waBox(w.dataset.n,w.dataset.p,w.dataset.q)});
 // when was the order won: first time it reached a won status
-const wonAt=q=>C.crm(q).hist.find(h=>C.wonSt.includes(h.st))?.t||q.t||0;
+const wonAt=q=>(C.crm(q).hist||[]).find(h=>C.wonSt.includes(h.st))?.t||q.t||0;
 const thisMonth=t=>{const a=new Date(t),b=new Date();return a.getMonth()===b.getMonth()&&a.getFullYear()===b.getFullYear()};
 function count(list){const m={};for(const k of list)m[k]=(m[k]||0)+1;return Object.entries(m).sort((a,b)=>b[1]-a[1])}
 const table=(title,rows)=>`<h3 style="margin:14px 0 4px">${title}</h3>${rows.length?`<table class="utab">${rows.map(([k,n])=>`<tr><td>${esc(k)}</td><td>${n}</td></tr>`).join('')}</table>`:'<p class="dim">Nothing this month.</p>'}`;
