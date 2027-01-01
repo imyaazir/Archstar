@@ -13,7 +13,7 @@ const row=r=>`<div class="hl rmr"><span><b>${e(r.title)}</b><small class="${due(
  <div class="row"><button data-rmdone="${r.id}">Done</button>${r.mine?`<button data-rmlater="${r.id}">Tomorrow</button>`:''}${r.type?`<button data-rmopen="${r.id}">Open</button>`:''}<button data-rmcal="${r.id}">Calendar</button></div></div>`;
 function draw(){const box=$('rmbox');if(!box)return;box.hidden=!uid;if(!uid){$('rmpop')?.remove();return}
  const mine=D.items.filter(r=>r.mine),n=mine.filter(due).length,L=all?D.items:D.items.slice(0,4);
- const h=`<div class="rmh"><b>Reminders${n?` <span class="rmn">${n}</span>`:''}</b><button data-rm="own">+ Add</button></div>${L.map(row).join('')||'<p class="dim" style="margin:8px 0 0">No reminders.</p>'}${D.items.length>4?`<button data-rmall="1">${all?'Show less':'Show all ('+D.items.length+')'}</button>`:''}`;
+ const h=`<div class="rmh"><b>Reminders${n?` <span class="rmn">${n}</span>`:''}</b><button data-remind="own">+ Add</button></div>${L.map(row).join('')||'<p class="dim" style="margin:8px 0 0">No reminders.</p>'}${D.items.length>4?`<button data-rmall="1">${all?'Show less':'Show all ('+D.items.length+')'}</button>`:''}`;
  if(box.innerHTML!==h)box.innerHTML=h;
  const a=document.querySelector('#nav a[href="#home"]');if(a){if(n)a.dataset.n=n;else delete a.dataset.n}
  pop(mine.filter(r=>due(r)&&!seen.has(r.id+r.at)))}
@@ -38,9 +38,9 @@ async function save(b){const title=$('rm-t').value.trim(),v=$('rm-at').value,er=
  const r={type:cur.type,ref:cur.ref,title,note:$('rm-n').value.trim(),at:new Date(v).toISOString(),user:$('rm-u')?.value||''},cal=$('rm-cal').checked&&!r.user;
  b.disabled=true;try{await C.rpc('add',r);if(cal)ics(r);$('rmdlg').close();C.say('Reminder saved.');load(true)}catch(x){b.disabled=false;er(x.code==='offline'?'No internet.':'Could not save.')}}
 async function act(a,id,extra){try{await C.rpc(a,{id,...extra})}catch(x){C.say('Could not save.')}load(true)}
-document.addEventListener('click',ev=>{const b=ev.target.closest?.('button');if(!b||!C)return;const d=b.dataset;if(!Object.keys(d).some(k=>k.startsWith('rm')))return;ev.preventDefault();ev.stopPropagation();
+document.addEventListener('click',ev=>{const b=ev.target.closest?.('button');if(!b||!C)return;const d=b.dataset;if(!Object.keys(d).some(k=>k==='remind'||k.startsWith('rm')&&k!=='rm'))return;ev.preventDefault();ev.stopPropagation();
  const r=D.items.find(x=>x.id==(d.rmdone||d.rmlater||d.rmopen||d.rmcal));
- if(d.rm){if(!uid)return C.say('Login to set reminders.');if(d.rm==='saved'){const q=C.saved();return q?open('quote',q.id,(q.name||'Customer')+' · '+(q.no||'')):C.say('Save the quotation first.')}return d.rm==='own'?open('','',''):open(d.rm,d.ref,d.title)}
+ if(d.remind){if(!uid)return C.say('Login to set reminders.');if(d.remind==='saved'){const q=C.saved();return q?open('quote',q.id,(q.name||'Customer')+' · '+(q.no||'')):C.say('Save the quotation first.')}return d.remind==='own'?open('','',''):open(d.remind,d.ref,d.title)}
  if(d.rmq)return void($('rm-at').value=local(d.rmq==='h'?new Date(Date.now()+3600000):atTen(+d.rmq)));
  if(d.rmsave)return save(b);if(d.rmclose)return $('rmdlg').close();
  if(d.rmall){all=!all;return draw()}
