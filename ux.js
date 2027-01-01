@@ -19,15 +19,15 @@ function thumb(code){const W=52,H=44,o=[],R=(x,y,w,h,f)=>o.push(`<rect x="${x.to
  const single=code[3]==='1',w=single?20:W-4;R((W-w)/2,2,w,H-4,'#99461f');walk(winDesigns[code],(W-w)/2+2,4,w-4,H-8);
  return`<svg viewBox="0 0 ${W} ${H}" width="52" height="44" aria-hidden="true">${o.join('')}</svg>`}
 let pk='',C=null;
-function picker(){const s=$('dsg'),box=$('dpk');if(!box)return;box.hidden=$('dsl').hidden;const codes=[...s.options].map(o=>o.value),k=codes.join()+'|'+s.value;if(k===pk)return;pk=k;
+function picker(){recent();const f=$('fin'),seg=$('fseg');if(seg){seg.hidden=$('finl').hidden;for(const b of seg.children){b.classList.toggle('on',b.dataset.f===f.value);b.disabled=!!f.disabled}}const s=$('dsg'),box=$('dpk');if(!box)return;box.hidden=$('dsl').hidden;const codes=[...s.options].map(o=>o.value),k=codes.join()+'|'+s.value;if(k===pk)return;pk=k;
  box.innerHTML=codes.map(c=>`<button type="button" data-d="${esc(c)}" class="${c===s.value?'on':''}">${c?thumb(c):'<i>＋</i>'}<b translate="no">${c||'Custom'}</b></button>`).join('');
  const on=box.querySelector('.on');if(on)box.scrollLeft=on.offsetLeft-box.clientWidth/2+on.offsetWidth/2}
 const TITLE=['Customer details','Windows and doors','Check and share'];
 function step(n,quiet){const v=$('v-new');if(!$('wzh'))return;const was=v.dataset.step;v.dataset.step=n;$('wzt').textContent=TITLE[n-1];$('wzn').textContent='Step '+n+' of 3';
  for(const b of $('wzh').querySelectorAll('[data-s]'))b.classList.toggle('on',+b.dataset.s<=n);
- $('wzb').hidden=n===3;$('wz-next').hidden=n!==1;$('wz-rev').hidden=n!==2||!C.count();if(!quiet&&String(n)!==was){C.redraw();scrollTo(0,0)}}
-function build(){const v=$('v-new'),who=v.querySelector(':scope>.card'),item=v.querySelector('.two>.card');
- const h=document.createElement('div');h.id='wzh';h.innerHTML=`<div class="wzr"><h2 id="wzt"></h2><small id="wzn"></small></div><div class="wzp">${[1,2,3].map(i=>`<button type="button" data-s="${i}" aria-label="Step ${i}"><i></i></button>`).join('')}</div>`;v.prepend(h);
+ $('wzb').hidden=n===3;$('wz-next').hidden=n!==1;$('wz-rev').hidden=n!==2||!C.count();$('wzs').textContent=n>1?$('cn').value.trim():'';if(!quiet&&String(n)!==was){C.redraw();scrollTo(0,0);slide(n>+was)}picker()}
+function build(){$('tiles').after($('meb'));const mh=document.createElement('h3');mh.id='moreh';mh.textContent='More';$('tiles').before(mh);const v=$('v-new'),who=v.querySelector(':scope>.card'),item=v.querySelector('.two>.card');
+ const h=document.createElement('div');h.id='wzh';h.innerHTML=`<div class="wzr"><button type="button" id="wzk" aria-label="Back">‹</button><div class="wzn2"><h2 id="wzt"></h2><small id="wzs" translate="no"></small></div><small id="wzn"></small></div><div class="wzp">${[1,2,3].map(i=>`<button type="button" data-s="${i}" aria-label="Step ${i}"><i></i></button>`).join('')}</div>`;v.prepend(h);
  const bar=document.createElement('div');bar.id='wzb';bar.innerHTML='<button type="button" class="p" id="wz-next">Next: add items</button><button type="button" id="wz-rev">Check and share →</button>';v.append(bar);
  // design pictures instead of a list of codes
  const p=document.createElement('div');p.id='dpk';$('vw').after(p);
@@ -45,16 +45,46 @@ function build(){const v=$('v-new'),who=v.querySelector(':scope>.card'),item=v.q
  let before='',was=false;$('add').addEventListener('click',()=>{before=C.snapshot();was=C.editing()},true);$('add').addEventListener('click',()=>{if(before!==C.snapshot()||(was&&!C.editing()))step(3)});
  $('cancel').addEventListener('click',()=>step(3));
  $('items').addEventListener('click',e=>{if(e.target.dataset.e!==undefined&&C.editing()){if($('adds').querySelector('#fts input:checked'))more.open=true;step(2)}});
- step(1,true)}
+ extras(more);step(1,true)}
+const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function slide(fwd){if(still())return;const v=$('v-new');for(const c of v.querySelectorAll('.card,#wzb,#recent'))if(c.offsetParent)c.animate([{opacity:0,transform:`translateX(${fwd?28:-28}px)`},{opacity:1,transform:'none'}],{duration:300,easing:'cubic-bezier(.2,.8,.2,1)'})}
+function confetti(n){if(still())return;const box=document.createElement('div');box.className='cfti';const col=['#c99a45','#17706b','#f3d08a','#e0655a','#4d9bff','#5cc46a'];
+ for(let i=0;i<n;i++){const p=document.createElement('i');p.style.cssText=`left:${Math.random()*100}%;background:${col[i%col.length]}`;box.append(p);p.animate([{transform:'translate(0,-20px) rotate(0)',opacity:1},{transform:`translate(${(Math.random()-.5)*160}px,${innerHeight+40}px) rotate(${Math.random()*900-450}deg)`,opacity:.9}],{duration:1600+Math.random()*1400,delay:Math.random()*350,easing:'cubic-bezier(.25,.6,.5,1)',fill:'both'})}
+ (document.querySelector('dialog[open]')||document.body).append(box);setTimeout(()=>box.remove(),3600)}
+function sheet(title,sub,buttons){document.getElementById('uxs')?.remove();const d=document.createElement('dialog');d.id='uxs';
+ d.innerHTML=`<svg class="tick" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg><h2>${esc(title)}</h2><p translate="no">${esc(sub)}</p>${buttons.map(([id,t,cls])=>`<button type="button" data-a="${id}" class="${cls||''}">${t}</button>`).join('')}`;
+ document.body.append(d);d.showModal();d.addEventListener('close',()=>d.remove());
+ d.onclick=e=>{const a=e.target.dataset.a;if(!a)return;d.close();d.remove();if(a==='wa')$('wpdf').click();if(a==='new')$('clear').click()}}
+function saved(q,total){const wait=q.status==='Pending';sheet(wait?'Saved. Waiting for approval':'Quotation saved',`${q.no} · ${q.name} · ${total}`,[...(wait?[]:[['wa','Send on WhatsApp','wa']]),['new','New quotation'],['ok','Done','lnk']]);confetti(36)}
+function won(q,total){sheet('Order won! 🎉',`${q.name} · ${total}`,[['ok','Continue','p']]);confetti(110)}
+function extras(more){
+ // Powder / Wooden as two big buttons
+ const fin=$('fin'),seg=document.createElement('div');seg.id='fseg';fin.after(seg);seg.innerHTML='<button type="button" data-f="p">Powder finish</button><button type="button" data-f="w">Wooden finish</button>';
+ seg.onclick=e=>{const f=e.target.dataset.f;if(!f||fin.value===f)return;fin.value=f;fin.dispatchEvent(new Event('input',{bubbles:true}));fin.dispatchEvent(new Event('change',{bubbles:true}))};
+ // price stays in view while the item is being filled in
+ const bar=$('add').closest('.row'),lp=$('lp'),w=document.createElement('div');bar.id='addbar';w.id='lpw';w.innerHTML='<small>This item (incl. GST)</small>';lp.before(w);w.append(lp);bar.prepend(w);
+ // mobile number first; an old customer fills in by itself
+ const ph=$('cphl'),hint=document.createElement('p');hint.id='found';hint.className='f';hint.hidden=true;hint.textContent='✓ Old customer found. Name and place filled in.';$('cul').before(ph,hint);ph.classList.add('f');
+ const list=()=>[...$('cu').options].map(o=>C.customer(o.value)).filter(Boolean),use=id=>{$('cu').value=id;$('cu').dispatchEvent(new Event('input',{bubbles:true}));recent()},last=p=>String(p||'').replace(/\D/g,'').slice(-10);
+ $('cph').addEventListener('input',()=>{const n=last($('cph').value),c=n.length===10&&!$('cul').hidden&&list().find(x=>last(x.ph)===n);hint.hidden=!c;if(c&&!$('cn').value.trim()){const typed=$('cph').value;use(c.id);$('cph').value=typed}});
+ const rc=document.createElement('div');rc.id='recent';$('v-new').querySelector(':scope>.card').after(rc);
+ rc.onclick=e=>{const b=e.target.closest('[data-c]');if(b){hint.hidden=true;use(b.dataset.c)}};
+ window.UX.recent=recent=()=>{const show=$('kind').value==='customer'&&!$('cn').value.trim()&&!$('cul').hidden,L=show?list().sort((a,b)=>(b.t||0)-(a.t||0)).slice(0,3):[];const k=L.map(c=>c.id).join();if(rc.dataset.k===k)return;rc.dataset.k=k;
+  rc.innerHTML=L.length?`<h3>Recent customers</h3><div class="card">${L.map(c=>`<button type="button" class="rcu" data-c="${esc(c.id)}"><span class="av" translate="no">${esc((c.n||'?')[0].toUpperCase())}</span><span translate="no"><b>${esc(c.n)}</b><small>${esc(c.pl||c.ph||'')}</small></span><em>Use</em></button>`).join('')}</div>`:''};
+ $('v-new').addEventListener('input',()=>recent());$('kb').addEventListener('click',()=>setTimeout(recent));
+ $('wzk').onclick=()=>{const n=+$('v-new').dataset.step;if(n>1)step(n-1);else location.hash='home'}}
+let recent=()=>{};
 function hello(){const h=new Date().getHours();return h<12?'Good morning':h<17?'Good afternoon':'Good evening'}
 function today(d){const box=$('hero');if(!box)return;if(!d){box.innerHTML='';return}
  const row=(go,cls,icon,t,s)=>`<button type="button" class="td" data-card="${go}"><span class="tdi ${cls}">${icon}</span><span class="tdt"><b>${t}</b>${s?`<small>${s}</small>`:''}</span><span class="tdg">Open</span></button>`;
  const list=[d.calls&&row(d.over?'f:over':'f:today','a',d.icon('phone'),d.calls===1?'Call 1 customer':`Call ${d.calls} customers`,d.over?`${d.over} overdue`:''),
   d.approve&&row('f:appr','b',d.icon('check'),d.approve===1?'1 quotation to approve':`${d.approve} quotations to approve`,''),
   d.jobs&&row('j:','c',d.icon('fac'),d.jobs===1?'1 piece not received':`${d.jobs} pieces not received`,'')].filter(Boolean).join('');
- box.innerHTML=`<div class="hi"><small>${hello()}</small><h1 translate="no">${esc(d.name)}</h1></div>`
+ const grew=!box.dataset.shown;box.dataset.shown=1;box.className=grew&&!still()?'in':'';
+ box.innerHTML=`<div class="hi"><div><small>${hello()}</small><h1 translate="no">${esc(d.name)}</h1></div><button type="button" id="hav" aria-label="Account" translate="no">${esc((d.name||'?')[0].toUpperCase())}</button></div>`
  +(d.sales==null?'':`<div class="card hsale"><small>Sales this month</small><div class="hsr"><b>${d.sales}</b>${d.target?`<small>Target ${d.target}</small>`:''}</div>${d.target?`<div class="htr"><i style="width:${d.pct}%"></i></div><small>${d.left?`${d.left} to go`:'Target reached 🎉'}</small>`:''}</div>`)
  +(d.quote?'<a class="hnew" href="#new">＋ New quotation</a>':'')
- +(list?`<h3>To do today</h3><div class="card tds">${list}</div>`:'')}
-window.UX={init:c=>{C=c;build()},step,picker,shape,today};
+ +(list?`<h3>To do today</h3><div class="card tds">${list}</div>`:'')+'';
+ $('hav').onclick=()=>$('meb').scrollIntoView({behavior:still()?'auto':'smooth',block:'center'})}
+window.UX={init:c=>{C=c;build()},step,picker,shape,today,saved,won,recent:()=>{}};
 })();
