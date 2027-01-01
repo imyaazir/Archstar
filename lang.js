@@ -1394,7 +1394,14 @@ const T=
 "Keep":["","നിലനിർത്തുക","रहने दें"],
 "Delete request sent to Admin.":["","Admin-ന് delete അപേക്ഷ അയച്ചു.","Admin को हटाने का अनुरोध भेजा गया।"],
 "Delete request:":["","Delete അപേക്ഷ:","हटाने का अनुरोध:"],
-"User ID (login)":["","User ID (login)","User ID (लॉगिन)"]
+"User ID (login)":["","User ID (login)","User ID (लॉगिन)"],
+"Punch with Staff ID and PIN":["","Staff ID-യും PIN-ഉം വെച്ച് punch ചെയ്യുക","Staff ID और PIN से पंच करें"],
+"Back to login":["","Login-ലേക്ക് തിരികെ","लॉगिन पर वापस"],
+"Wrong ID or PIN, or too many tries. Wait and try again.":["","ID അല്ലെങ്കിൽ PIN തെറ്റ്, അല്ലെങ്കിൽ കുറേ തവണ ശ്രമിച്ചു. അല്പം കഴിഞ്ഞ് നോക്കുക.","ID या PIN गलत है, या बहुत बार कोशिश हुई। थोड़ी देर बाद करें।"],
+"PIN for punching (4–8 digits)":["","Punch ചെയ്യാനുള്ള PIN (4–8 അക്കം)","पंच के लिए PIN (4–8 अंक)"],
+"Staff without a user ID":["","User ID ഇല്ലാത്ത staff","बिना user ID वाले स्टाफ़"],
+"On the login screen they tap “Punch with Staff ID and PIN”. Give each a PIN and a selfie point in Employees.":["","അവർ login screen-ൽ “Staff ID-യും PIN-ഉം വെച്ച് punch ചെയ്യുക” അമർത്തണം. ഓരോരുത്തർക്കും Employees-ൽ PIN-ഉം selfie point-ഉം കൊടുക്കുക.","वे लॉगिन स्क्रीन पर “Staff ID और PIN से पंच करें” दबाएँ। Employees में हर एक को PIN और selfie point दें।"],
+"You already have requests waiting":["","നിങ്ങളുടെ അപേക്ഷകൾ ഇപ്പോഴും ബാക്കിയുണ്ട്","आपके अनुरोध अभी बाकी हैं"]
 };
 const N={en:0,ml:1,hi:2}[lang],ml=/[\u0d00-\u0d7f]/,norm=s=>s.replace(/\s+/g,' ').trim(),re=s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&');
 const exact=new Map(Object.entries(T).map(([k,v])=>[k,v[N]||k]));

@@ -26,7 +26,7 @@ const watch=f=>{let last;const h=()=>{if(!cloud.me)return;const[k,s]=f.get();if(
 const db={doc:p=>({set:v=>write(async()=>{const[c,id]=p.split('/');if(c==='quotes')return took(await rpc('save_quote',{p:v,p_rev:rev[id]??null}));if(c==='customers')await rpc('save_customer',{p:v});else await rpc('save_setting',{p_id:id,p:v});M[p]=copy(v);fire()}),onSnapshot:cb=>watch({cb,get:()=>[JSON.stringify(M[p])||'none',doc(p)]})}),
  collection:c=>({onSnapshot:cb=>watch({cb,get:()=>{const k=Object.keys(M).filter(x=>x.startsWith(c+'/'));return[JSON.stringify(k.map(x=>[x,M[x]])),{docs:k.map(doc),metadata:meta}]}})})};
 const mail=u=>u.includes('@')?u:u+'@users.archstar.app';
-const cloud=window.cloud={me:null,users:[],requests:[],online:true,blocked:false,signed:()=>!!S,sync,
+const cloud=window.cloud={punch:(act,p)=>http('/rest/v1/rpc/punch_id',{p_act:act,p}),me:null,users:[],requests:[],online:true,blocked:false,signed:()=>!!S,sync,
  needsSetup:()=>http('/rest/v1/rpc/needs_setup',{}),
  async login(u,p){const j=await http('/auth/v1/token?grant_type=password',{email:mail(u),password:p});cloud.blocked=false;clear();sess(j);await sync()},
  async check(p){const em=cloud.me.em&&cloud.me.role==='admin'?cloud.me.em:cloud.me.u;try{const j=await http('/auth/v1/token?grant_type=password',{email:mail(em),password:p}).catch(e=>{if(e.status===400&&em!==cloud.me.u)return http('/auth/v1/token?grant_type=password',{email:mail(cloud.me.u),password:p});throw e});if(j.user.id!==cloud.me.id)return false;sess(j);return true}catch(e){if(e.status===400)return false;throw e}},
