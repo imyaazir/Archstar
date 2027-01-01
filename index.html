@@ -166,6 +166,53 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:right;
 <style>
 .pr button{padding:0}.pr{display:grid;grid-template-columns:22px minmax(0,1fr) 84px 44px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--steel)}.pr.a{grid-template-columns:minmax(0,1fr) 92px 92px 44px}.pr.a button{padding:0}.pe{border-bottom:1px solid var(--steel);padding:8px 0}.pe .pr{border:0;padding:0}.pe summary{font-weight:500;font-size:14px;color:var(--dim)}.pe details>.g{margin-bottom:12px}.ol{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--steel)}.ol .x{display:flex;gap:6px}.ol .x button{padding:0;width:40px}.ol input[type=color]{width:48px;padding:3px;flex:none}.ol .y{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:0 16px}.gt{border-bottom:1px solid var(--steel);padding:10px 0}.gt>div:first-child{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:10px;margin-bottom:8px}.gt button{padding:0}.gt .g{grid-template-columns:repeat(auto-fit,minmax(72px,1fr))}
 </style>
+<style id="skin">
+:root{--bg:#fff;--ink:#0f2627;--dim:#647778;--steel:#eef4f3;--line:#dde6e5;--navy:#f3f6f6;--tile:#fff;--blue:#0f5c5e;--red:#c4362c}
+body{background:#f3f6f6;color:var(--ink);padding-bottom:90px}
+.w{max-width:1100px}
+header{background:linear-gradient(120deg,#0e4547,#17696b);padding:calc(10px + env(safe-area-inset-top)) 18px 14px;text-align:left;border-radius:0 0 28px 28px}
+header img{height:46px;margin:0}
+main.w{position:relative;margin-top:14px}
+body.lock header,body:has(#v-home:not([hidden])) header{padding-bottom:40px}
+body.lock main.w,body:has(#v-home:not([hidden])) main.w{margin-top:-30px}
+.card.row[style*=sticky],.card[style*=sticky]{bottom:calc(86px + env(safe-area-inset-bottom))!important}
+section{padding-top:0}
+section>h2,#v-home h2,#v-crm h2{font-size:13px;text-transform:uppercase;letter-spacing:.09em;color:var(--dim);margin:24px 4px 10px}
+.card{border-radius:20px;box-shadow:0 1px 2px #0f26270a,0 8px 24px #0f262710;padding:18px}
+button,input,select,textarea{border-radius:12px}
+button{background:#fff;border-color:var(--line)}
+button.p{background:var(--blue);border-color:var(--blue);box-shadow:0 4px 12px #0f5c5e33}
+input,select,textarea{background:#f8fbfb;border-color:var(--line)}
+.me{background:#fff;color:var(--ink);border-radius:18px;padding:10px 10px 10px 16px;box-shadow:0 8px 24px #0f262718}
+.me button{background:var(--steel);border:0}
+#tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;background:#fff;border-radius:20px;padding:14px 8px;box-shadow:0 8px 24px #0f262710}
+#tiles a,#tiles span{background:none;color:var(--ink);padding:6px 0;font-size:12px;line-height:1.25;font-weight:500}
+#tiles .i{box-sizing:content-box;width:24px;height:24px;padding:12px;border-radius:16px;background:var(--steel);color:var(--blue);margin:0 auto 6px}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stats .card{padding:14px;border-radius:18px;font-size:13px;color:var(--dim)}
+.stats .big{color:var(--ink);font-size:26px;margin-top:2px}
+.sgh{grid-column:1/-1;margin:14px 4px 0;font:600 15px Inter,sans-serif;color:var(--ink)}
+.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 14px;padding:4px 16px}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;background:#fff;color:var(--dim);border-color:var(--line);border-radius:99px;padding:8px 16px;font-size:14px}
+.chips .on{background:var(--ink);border-color:var(--ink);color:#fff}
+nav{inset:auto 10px calc(8px + env(safe-area-inset-bottom)) 10px;border:0;border-radius:22px;box-shadow:0 10px 30px #0f262726;background:#fffffff2;padding:4px}
+nav a{font-size:11px;padding:6px 0}
+nav a .i{margin:0 auto 2px;width:22px;height:22px;box-sizing:content-box;padding:3px 10px;border-radius:99px}
+nav a.on .i{background:var(--blue);color:#fff}
+.unit{border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:12px}
+.usum>div,.hbox>div{border:0;background:var(--steel);border-radius:14px}
+.ua button{flex:1}
+.ub .ua{width:100%}
+.unit details>summary.madd{border:0;background:var(--steel);border-radius:10px;font-size:13px;min-height:0;padding:8px 12px}
+.now{border-radius:16px}
+.hl{padding:12px 0}
+#later{color:var(--dim)}
+#stats.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:700px){#stats.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ub .ua button{flex:1 1 auto;padding:11px 10px;white-space:nowrap;font-size:15px}
+.ub .ua button.p{flex-basis:100%}
+</style>
 <section id="v-prices" hidden>
 <div id="ihl"></div><div class="two"><div class="card"><h2>Dealer basic price, ₹ per sq.ft</h2><p class="dim" style="margin:0 0 6px">✓ ഒഴിവാക്കിയാൽ quotation-ൽ വരില്ല. × അമർത്തിയാൽ പൂർണ്ണമായി പോകും.</p><label class="ck"><input type="checkbox" id="onepic">Same picture style for all products</label><div id="pp"></div><button id="newpr" style="margin-top:12px">Add product</button></div>
 <div class="card"><h2>Features, ₹</h2><div id="pa"></div><button id="newadd" style="margin:12px 0 6px">Add feature</button><p class="dim" style="margin:0 0 28px">പുതിയ feature എല്ലാ products-ലും വരും. വേണ്ടാത്ത product-ൽ നിന്ന് അതിന്റെ "Features" തുറന്ന് ഒഴിവാക്കാം.</p>
@@ -432,7 +479,7 @@ let hrH={id:'',at:0,L:[]};
 function hrTiles(){const id=ME?.id||'';if(!ME||kiosk()||!window.HR?.home)return[];if(hrH.id!==id)hrH={id,at:0,L:[]};
  if(Date.now()-hrH.at>60000){hrH.at=Date.now();HR.home({rpc:cloud.hr}).then(L=>{if(hrH.id!==id)return;hrH.L=L;home()}).catch(()=>{hrH.at=0})}
  return hrH.L.map(([k,t,v])=>({key:'hr:'+k,name:'HR · '+t,html:`<button class="card" onclick="location.hash='hr'">HR · ${esc(t)}<div class="big">${esc(v)}</div></button>`}))}
-function summary(items){if(!can('crm'))items=items.filter(x=>x.key.startsWith('hr:'));$('smy').hidden=!can('crm')&&!items.length;$('stats').innerHTML=items.filter(x=>sumOn(x.key)).map(x=>x.html).join('')||'<p class="dim">Nothing selected.</p>';
+function summary(items){if(!can('crm'))items=items.filter(x=>x.key.startsWith('hr:'));$('smy').hidden=!can('crm')&&!items.length;const grp=k=>k.startsWith('hr:')?'People':/^(sg:|delm|hold|active|prodv)/.test(k)?'Production':/^(got|due|adv)/.test(k)?'Money':'Sales';$('stats').innerHTML=['Sales','Money','Production','People'].map(g=>{const h=items.filter(x=>sumOn(x.key)&&grp(x.key)===g).map(x=>x.html).join('');return h?`<h3 class="sgh">${g}</h3>${h}`:''}).join('')||'<p class="dim">Nothing selected.</p>';
  const box=$('sume');box.hidden=!admin();if(box.hidden||box.contains(document.activeElement))return;
  $('suml').innerHTML=items.map(x=>`<label class="ck"><input type="checkbox" data-sum="${esc(x.key)}" ${sumOn(x.key)?'checked':''}>${x.name}</label>`).join('')}
 $('sume').addEventListener('change',async e=>{const k=e.target.dataset.sum;if(!k)return;const n={...OP,sum:{...OP.sum,[k]:e.target.checked}};try{if(db)await db.doc('settings/options').set(n);OP=n;OD=null;e.target.blur();home()}catch(x){e.target.checked=!e.target.checked;say('Save ആയില്ല. Admin permission വേണം.')}});
