@@ -24,6 +24,7 @@ const catImg = {}, catTint = {}, catReady = Promise.all(Object.entries(typeof CA
 function catKey(l) {
   const has = re => (l.ad || []).some(a => re.test(a.n)), d = l.d || '';
   if (d) return d;
+  if (l.fr) return '';
   if (l.k === 'm' && !/arch|sliding/i.test(l.n)) return (l.c || 1) > 1 ? 'ARC603' : 'ARC600';
   if (l.k !== 'w' || /sliding/i.test(l.n)) return '';
   const chk = has(/check/i), shu = has(/louver|shutter/i), par = has(/partition/i), c = l.c || 1, r = l.rw || 1;
@@ -154,8 +155,41 @@ function winFlat(X, l, W, H) {
   if (arch) { const r = Math.min(h0 * .3, w0 / 2); X.beginPath(); X.moveTo(x0, y0 + h0); X.lineTo(x0, y0 + r); X.ellipse(x0 + w0 / 2, y0 + r, w0 / 2, r, 0, Math.PI, 2 * Math.PI); X.lineTo(x0 + w0, y0 + h0); X.closePath(); X.clip(); }
   frame(x0, y0, w0, h0, f);
   const ix = x0 + f, iy = y0 + f, iw = w0 - 2 * f, ih = h0 - 2 * f;
-  if (vent) { louvre(ix, iy, iw, ih); X.strokeStyle = line; X.strokeRect(ix, iy, iw, ih); }
-  else {
+  const glassFill = (x, y, w, h) => { const g = X.createLinearGradient(x, y, x + w, y + h); g.addColorStop(0, '#e6f2f6'); g.addColorStop(1, '#b7d3dd'); box(x, y, w, h, g); };
+  const rod = '#22282a', th = Math.max(1.6, h0 * .008);
+  const grid = (x, y, w, h, cols, rows) => { X.fillStyle = rod; for (let i = 1; i < cols; i++) X.fillRect(x + w * i / cols - th / 2, y, th, h); for (let j = 1; j < rows; j++) X.fillRect(x, y + h * j / rows - th / 2, w, th); };
+  // glass squares divided by the frame itself, as on a French door
+  const lights = (x, y, w, h, s, cols, rows) => { const m = s * .45, cw = (w - (cols - 1) * m) / cols, rh = (h - (rows - 1) * m) / rows; for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) glassFill(x + i * (cw + m), y + j * (rh + m), cw, rh); };
+  const leaf = (x, y, w, h, s, cols, rows) => { frame(x, y, w, h, s); lights(x + s, y + s, w - 2 * s, h - 2 * s, s, cols, rows); };
+  const handle = (x, right, w, s) => { const hx = right ? x + w - s * .55 : x + s * .55, hy = iy + ih * .52, d = right ? -1 : 1; box(hx - 2.5, hy - s * .9, 5, s * 1.8, '#c9d1d4'); box(Math.min(hx, hx + d * s * 1.4), hy - 2, s * 1.4, 4, '#eef2f3'); };
+  if (vent) { // opening shutter with a square grill; exhaust and louvres add a column on the right
+    const fan = has(/exhaust|exaust|\bfan\b/i), lou = has(/louver|louvre/i), cw = fan || lou ? iw * .3 : 0, sw = iw - cw, s = f * 1.25;
+    frame(ix, iy, sw, ih, s); glassFill(ix + s, iy + s, sw - 2 * s, ih - 2 * s); grid(ix + s, iy + s, sw - 2 * s, ih - 2 * s, 3, 5);
+    if (cw) {
+      const x = ix + sw + f * .6, w = cw - f * .6, fh = fan ? Math.min(w, ih * .5) : 0;
+      box(ix + sw, iy, f * .6, ih, BR[0]);
+      if (fan) {
+        box(x, iy, w, fh, BR[1]);
+        const d = Math.min(w, fh) - 6, cx = x + w / 2, cy = iy + fh / 2, r = d / 2 * .82;
+        box(cx - d / 2, cy - d / 2, d, d, '#eef0ef');
+        X.beginPath(); X.arc(cx, cy, r, 0, 7); X.fillStyle = '#9aa3a6'; X.fill(); X.strokeStyle = line; X.stroke();
+        for (let i = 0; i < 7; i++) { const t = i * Math.PI * 2 / 7; X.beginPath(); X.moveTo(cx, cy); X.arc(cx, cy, r * .9, t, t + .55); X.closePath(); X.fillStyle = '#fff'; X.fill(); X.stroke(); }
+        X.beginPath(); X.arc(cx, cy, r * .3, 0, 7); X.fillStyle = '#fff'; X.fill(); X.stroke();
+      }
+      const y = iy + fh, h = ih - fh; // below the fan: louvres if chosen, else a plain panel
+      if (h > 4) lou ? louvre(x, y, w, h) : box(x, y, w, h, BR[0]);
+    }
+  } else if (l.fr && l.k === 'm') { // French door between two windows, each window in two parts
+    const side = iw * .2, mid = (iw - 2 * side) / 2, s = f * .8;
+    for (const x of [ix, ix + iw - side]) { leaf(x, iy, side, ih / 2, s, 2, 4); leaf(x, iy + ih / 2, side, ih / 2, s, 2, 4); }
+    for (let i = 0; i < 2; i++) { const x = ix + side + i * mid; leaf(x, iy, mid, ih, f, 2, 6); handle(x, !i, mid, f); }
+  } else if (l.fr) {
+    const n = Math.max(1, l.c || 2), lw = iw / n;
+    for (let i = 0; i < n; i++) { leaf(ix + i * lw, iy, lw, ih, f * 1.15, 2, 6); if (n === 1 || i < 2) handle(ix + i * lw, n === 1 || !i, lw, f * 1.15); }
+  } else if (l.k === 'g' && !l.ck && !has(/check|louver|shutter|partition/i)) { // grill door: closely spaced black bars
+    const n = Math.max(1, l.c || 1), lw = iw / n, s = f * 1.3, mm = (l.h || 1) * MM[l.u];
+    for (let i = 0; i < n; i++) { const x = ix + i * lw, gw = lw - 2 * s, gh = ih - 2 * s; frame(x, iy, lw, ih, s); glassFill(x + s, iy + s, gw, gh); grid(x + s, iy + s, gw, gh, 1, Math.max(6, Math.min(19, Math.round(mm / 110)))); if (n === 1 || i < 2) handle(x, n === 1 || !i, lw, s); }
+  } else {
     const n = Math.max(1, Math.min(6, l.c || 1)), lw = iw / n, rows = Math.max(1, Math.min(3, l.rw || 1)), s = f * (door ? 1.15 : .8);
     for (let i = 0; i < n; i++) {
       const x = ix + i * lw; frame(x, iy, lw, ih, s);
