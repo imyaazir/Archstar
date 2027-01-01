@@ -516,6 +516,12 @@ body:has(#v-setup:not([hidden]))>header{display:none}
 body::after{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:#0f4d4c;z-index:60;pointer-events:none}
 body:not(.lock)>header{padding-top:calc(14px + env(safe-area-inset-top))!important}
 #msg{top:env(safe-area-inset-top)!important}
+#ld-list .tm{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:0 0 8px;padding:12px;border:1px solid var(--line)!important;border-radius:16px;background:transparent;min-height:68px}
+.tm .tmn{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}.tm .tmn>b{font-size:16px}.tmc{display:flex;flex-wrap:wrap;gap:5px}
+.tmc em{font-style:normal;font-size:12px;padding:2px 9px;border-radius:99px;background:#7f8f8f22}.tmc em.bad{background:#c0392b22;color:#c0392b}.tmc em.tdy{background:#c8860022;color:#a86f00}.tmc em.ok{background:#1e874622;color:#1e8746}
+html[data-theme=dark] .tmc em.bad{color:#ff8a7d}html[data-theme=dark] .tmc em.tdy{color:#ffc65c}html[data-theme=dark] .tmc em.ok{color:#6fd693}
+.tm>i{font-style:normal;font-size:24px;opacity:.4}
+.tmh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}.tmh button{min-height:36px;margin:0;padding:4px 14px;border-radius:99px;font-size:13px}.tmh b{font-size:17px}
 </style>
 <section id="v-prices" hidden>
 <div id="ihl"></div><div class="two"><div class="card"><h2>Dealer basic price, ₹</h2><p class="dim" style="margin:0 0 6px">✓ ഒഴിവാക്കിയാൽ quotation-ൽ വരില്ല. × അമർത്തിയാൽ പൂർണ്ണമായി പോകും.</p><label class="ck"><input type="checkbox" id="onepic">Same picture style for all products</label><div class="finr"><h3>Finish rates (extra per sq.ft)</h3><p class="dim">Used only for products set to Both options.</p><div class="g"><label>Powder finish ₹<input id="fr-p" inputmode="decimal" placeholder="0"></label><label>Wooden finish ₹<input id="fr-w" inputmode="decimal" placeholder="0"></label></div></div><div id="pp"></div><button id="newpr" style="margin-top:12px">Add product</button></div>
@@ -1492,8 +1498,16 @@ const custom=x=>{const v=edit?.cf?.find(c=>c.id===x.id)?.v||'',a=`data-lc="${esc
  if(x.type==='list')return`<label class="f">${label}<select ${a}><option value="">Select</option>${uniqK([...String(x.opts||'').split(',').map(s=>s.trim()).filter(Boolean),...(v?[v]:[])]).map(s=>`<option ${s===v?'selected':''}>${esc(s)}</option>`).join('')}</select></label>`;
  return`<label class="f">${label}<input ${a} autocomplete="off" type="${x.type==='date'?'date':'text'}" ${x.type==='number'?'inputmode="decimal"':''} value="${esc(v)}"></label>`};
 const follow=(st,cur)=>sel('ld-st','Status',stats(cur).map(k=>[k,sl(k)]),st)+(show('fu')?inp('ld-fu','Next follow-up'+star('fu'),'','date'):'')+(show('rm')?inp('ld-rm','Feedback / remarks'+star('rm')):'');
-function list(){const L=all(),used=uniqK(L.map(x=>x.st)),f=find.toLowerCase(),M=L.filter(x=>(!filt||x.st===filt)&&[x.id,x.name,x.ph,x.pl,x.sm].join(' ').toLowerCase().includes(f));
- $('ld-list').innerHTML=(M.slice(0,more?M.length:8).map(x=>`<div class="lc"><button class="job" data-ld="open" data-id="${esc(x.id)}">${UX.av(x.name)}<span class="t"><span>${esc(x.name||'No name')}</span><span class="tag" ${solid(x.st)}>${esc(sl(x.st))}</span></span><small>${esc(x.id)}${x.ph?' · '+esc(x.ph):''}${x.sm?' · '+esc(x.sm):''}${x.q?' · Quotation '+esc(x.q.no):' · No quotation'}${x.fu?' · Follow-up '+dmy(x.fu):''}</small></button>${x.ph?`<div class="rcr">${UX.reach(x.ph)}</div>`:''}</div>`).join('')||'<p class="dim">No leads yet.</p>')+(M.length>8&&!more?`<button data-ld="more">Show all (${M.length})</button>`:'');
+// with several salespeople the list opens on their names; a name opens that person's leads
+let who=null;
+function team(L){const T=ymd(),names=uniqK(L.map(x=>x.sm||'')),open=x=>!isDone(x.st),late=x=>open(x)&&x.fu&&x.fu<T;
+ const n=(c,t,k='')=>c?`<em class="${k}"><b>${c}</b> <span>${t}</span></em>`:'';
+ return names.map(m=>{const A=L.filter(x=>(x.sm||'')===m);return{m,A,late:A.filter(late).length}}).sort((a,b)=>b.late-a.late||b.A.length-a.A.length)
+  .map(({m,A,late})=>`<button class="tm" data-ld="who" data-who="${esc(m)}">${UX.av(m||'?')}<span class="tmn"><b${m?' translate="no"':''}>${esc(m||'No salesperson')}</b><span class="tmc">${n(A.filter(open).length,'open')}${n(late,'overdue','bad')}${n(A.filter(x=>open(x)&&x.fu===T).length,'today','tdy')}${n(A.filter(x=>WON.includes(x.st)).length,'won','ok')}</span></span><i aria-hidden="true">›</i></button>`).join('')}
+function list(){const E=all(),many=every()&&uniqK(E.map(x=>x.sm||'')).length>1;if(!many)who=null;
+ const L=who===null?E:E.filter(x=>(x.sm||'')===who),used=uniqK(L.map(x=>x.st)),f=find.toLowerCase(),M=L.filter(x=>(!filt||x.st===filt)&&[x.id,x.name,x.ph,x.pl,x.sm].join(' ').toLowerCase().includes(f));
+ const groups=many&&who===null&&!find&&!filt,head=who===null?'':`<div class="tmh"><button data-ld="team">‹ <span>All salespeople</span></button><b translate="no">${esc(who||'—')}</b></div>`;
+ $('ld-list').innerHTML=groups?team(E):head+(M.slice(0,more?M.length:8).map(x=>`<div class="lc"><button class="job" data-ld="open" data-id="${esc(x.id)}">${UX.av(x.name)}<span class="t"><span>${esc(x.name||'No name')}</span><span class="tag" ${solid(x.st)}>${esc(sl(x.st))}</span></span><small>${esc(x.id)}${x.ph?' · '+esc(x.ph):''}${x.sm?' · '+esc(x.sm):''}${x.q?' · Quotation '+esc(x.q.no):' · No quotation'}${x.fu?' · Follow-up '+dmy(x.fu):''}</small></button>${x.ph?`<div class="rcr">${UX.reach(x.ph)}</div>`:''}</div>`).join('')||'<p class="dim">No leads yet.</p>')+(M.length>8&&!more?`<button data-ld="more">Show all (${M.length})</button>`:'');
  $('ld-f').innerHTML='<option value="">All</option>'+uniqK([...used,...(filt?[filt]:[])]).map(k=>`<option value="${esc(k)}" ${k===filt?'selected':''}>${esc(sl(k))} (${L.filter(x=>x.st===k).length})</option>`).join('')}
 function draw(){
  if(mode==='list'){box.innerHTML=`<div class="row" style="justify-content:space-between;align-items:center;margin:0 0 10px"><h2 style="margin:0">Leads</h2><button class="p" data-ld="add">Add lead</button></div><div class="g"><label>Search<input id="ld-q" autocomplete="off" value="${esc(find)}"></label><label>Status<select id="ld-f"></select></label></div><div id="ld-list" style="margin-top:10px"></div>`;return list()}
@@ -1513,6 +1527,8 @@ async function send(f){if(busy)return;busy=true;try{await f()}catch(e){say(e.cod
 box.addEventListener('input',e=>{if(e.target.id==='ld-q'){find=e.target.value;list()}else if(e.target.id==='ld-f'){filt=e.target.value;list()}else if(e.target.id==='ld-st'&&$('ld-lost-w'))$('ld-lost-w').hidden=e.target.value!==window.CRMX.LOST});
 box.onclick=e=>{e.stopPropagation();const b=e.target.closest('button[data-ld]');if(!b)return;const a=b.dataset.ld,l=records().find(y=>y.id===open);
  if(a==='more'){more=true;return list()}
+ if(a==='who'){who=b.dataset.who;more=false;list();return box.scrollIntoView()}
+ if(a==='team'){who=null;more=false;find='';filt='';return draw()}
  if(a==='add'){if(!kinds().length)return say('You do not have access to this quotation category.');edit=null;mode='form';return draw()}
  if(a==='list'){mode='list';edit=null;return draw()}
  if(a==='open'){const x=all().find(y=>y.id===b.dataset.id);if(x.q)return openD(x.q.id);open=x.id;mode='one';draw();return box.scrollIntoView()}

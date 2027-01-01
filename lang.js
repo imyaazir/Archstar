@@ -1477,7 +1477,13 @@ const T=
 "Enter the reference / note.":["Enter the reference / note.","Reference നൽകുക.","संदर्भ भरें।"],
 "Enter the payment reference.":["Enter the payment reference.","Payment reference നൽകുക.","भुगतान संदर्भ भरें।"],
 "Fill the required fields and press Save update.":["Fill the required fields and press Save update.","നിർബന്ധമായവ പൂരിപ്പിച്ച് Save update അമർത്തുക.","ज़रूरी जानकारी भरकर Save update दबाएँ।"],
-"Price, incentive and follow-up":["Price, incentive and follow-up","വില, incentive, follow-up","कीमत, इंसेंटिव और फ़ॉलो-अप"]
+"Price, incentive and follow-up":["Price, incentive and follow-up","വില, incentive, follow-up","कीमत, इंसेंटिव और फ़ॉलो-अप"],
+"All salespeople":["All salespeople","എല്ലാ salesperson-മാരും","सभी सेल्सपर्सन"],
+"No salesperson":["No salesperson","Salesperson ഇല്ല","कोई सेल्सपर्सन नहीं"],
+"open":["open","ഓപ്പൺ","खुले"],
+"overdue":["overdue","വൈകി","बकाया"],
+"today":["today","ഇന്ന്","आज"],
+"won":["won","ലഭിച്ചു","जीते"]
 };
 const N={en:0,ml:1,hi:2}[lang],ml=/[\u0d00-\u0d7f]/,norm=s=>s.replace(/\s+/g,' ').trim(),re=s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&');
 const exact=new Map(Object.entries(T).map(([k,v])=>[k,v[N]||k]));
