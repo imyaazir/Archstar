@@ -22,7 +22,7 @@ async function click(ev){const b=ev.target.closest('[data-sf]');if(!b||busy)retu
  try{emps=await list();const u=C.users().find(v=>v.id===id);if(!u)return;
   if(sf==='link'){const x=emps.find(v=>v.id===b.dataset.emp);if(x&&await save(full(x,{user_id:u.id}),'Linked.'))open=''}
   if(sf==='save'){const code=box.querySelector('#sf-code').value.trim();if(!code)return C.say('Enter Staff ID and name.');
-   if(await save({code,name:u.n,user_id:u.id,on:true},'Added to HR. Set the PIN and attendance type there.'))open=''}
+   if(await save({code,name:u.n,user_id:u.id,on:true},'Added to HR. Set the attendance type there.'))open=''}
  }catch(x){C.say('Not saved. Try again.')}finally{busy=false;b.disabled=false;draw()}}
 window.STAFF={init(ctx){C=ctx;box=document.getElementById('stfc');box.addEventListener('click',click)},draw:()=>draw(),
  // the login form was redrawn or cancelled: forget the employee it was opened for
