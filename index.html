@@ -785,7 +785,7 @@ let GRP=[];const grpOf=id=>GRP.find(g=>g.id===id),
  kindOf=(a,lv)=>a.kiosk||(lv.sales==='none'&&lv.prod!=='none'&&lv.prod!=='own')?'prod':lv.sales==='none'&&lv.hr==='admin'?'hr':'sales';
 const TICKN={all:'See everyone\'s data',amt:'See amounts in production',appr:'Approve prices and orders',news:'Make news banners',kiosk:'Attendance tab only'},
  tickName=k=>TICKN[k]||(k.startsWith('k_')?'Quotation: '+(KN[k.slice(2)]||k.slice(2)):JOB.find(x=>x[0]===k)?.[1]||k);
-const ovText=ov=>!ov?[]:[...Object.entries(ov.lv||{}).map(([k,v])=>{const[,t,o]=LV.find(x=>x[0]===k);return t+': '+(o.find(x=>x[0]===v)?.[1]||v)}),...Object.entries(ov.t||{}).map(([k,v])=>(v?'+ ':'− ')+tickName(k)),...(ov.add||[]).map(k=>'+ Section '+gn(k)),...(ov.rm||[]).map(k=>'− Section '+gn(k))];
+const ovText=ov=>!ov?[]:[...Object.entries(ov.lv||{}).map(([k,v])=>{const[,t,o]=LV.find(x=>x[0]===k);return t+': '+(o.find(x=>x[0]===v)?.[1]||v)}),...Object.entries(ov.t||{}).map(([k,v])=>(v?'+ ':'− ')+tickName(k)),...(ov.rm||[]).map(k=>'− Section '+gn(k))];
 function grpForm(o,gid){const g=grpOf(gid??o?.acc?.grp);if(!g)return accForm(o);
  const e=effAcc(g,o?.acc?.grp===g.id?o.acc.ov:{add:(o?.dep||[]).filter(x=>!g.dep.includes(x))});return accForm({acc:e.t,dep:e.dep,role:o?.role},e.lv)}
 const grpPick=o=>`<label class="f">Access category<select id="u-grp"><option value="">No category (set individually)</option>${GRP.map(g=>`<option value="${esc(g.id)}" ${o?.acc?.grp===g.id?'selected':''}>${esc(g.n)}</option>`).join('')}</select><small class="dim">A category fills in the access below. Anything you change here applies to this person only.</small></label>`;
