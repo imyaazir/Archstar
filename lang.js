@@ -270,7 +270,7 @@ const T=
 "{}Incentives":["","{}ഇൻസെന്റീവുകൾ","{}इंसेंटिव"],
 "Quotes":["","ക്വട്ടേഷനുകൾ","कोटेशन"],
 "Value":["","മൂല്യം","मूल्य"],
-"Orders":["","ഓർഡറുകൾ","ऑर्डर"],
+"Orders":["","Order-കൾ","ऑर्डर"],
 "Conv.":["","കൺവേർഷൻ","कन्वर्शन"],
 "ഇതുവരെ വിവരങ്ങളില്ല.":["No data yet.","","अभी तक कोई जानकारी नहीं।"],
 "Edit details":["","വിവരങ്ങൾ എഡിറ്റ് ചെയ്യുക","विवरण बदलें"],
@@ -331,7 +331,7 @@ const T=
 "Completed":["","പൂർത്തിയായി","पूरा हुआ"],
 "Pending":["","ബാക്കി","लंबित"],
 "Now in":["","ഇപ്പോൾ ഉള്ളത്","अभी कहाँ"],
-"Pieces":["","പീസുകൾ","पीस"],
+"Pieces":["","എണ്ണം","पीस"],
 "Receive selected ({})":["","തിരഞ്ഞെടുത്തവ റിസീവ് ചെയ്യുക ({})","चुने हुए रिसीव करें ({})"],
 "Sales verification":["","സെയിൽസ് വെരിഫിക്കേഷൻ","सेल्स सत्यापन"],
 "Approve ചെയ്താലേ order അടുത്ത stage-ലേക്ക് പോകൂ.":["The order moves to the next stage only after approval.","","मंज़ूरी के बाद ही ऑर्डर अगले चरण में जाएगा।"],
@@ -477,7 +477,7 @@ const T=
 "Request പിൻവലിച്ചു.":["Request withdrawn.","","अनुरोध वापस लिया।"],
 "Ready to deliver":["","ഡെലിവറിക്ക് റെഡി","डिलीवरी के लिए तैयार"],
 "Delivered this month":["","ഈ മാസം ഡെലിവർ ചെയ്തത്","इस महीने डिलीवर"],
-"On hold":["","ഹോൾഡിൽ","रुका हुआ"],
+"On hold":["","Hold-ൽ","होल्ड पर"],
 "People":["","ആളുകൾ","लोग"],
 "Money":["","പണം","पैसा"],
 "Sales":["","വിൽപ്പന","बिक्री"],
@@ -487,7 +487,7 @@ const T=
 "Team & dealers":["","ടീമും ഡീലർമാരും","टीम और डीलर"],
 "Approval / discount":["","അപ്രൂവൽ / ഡിസ്കൗണ്ട്","मंज़ूरी / छूट"],
 "Enquiries":["","അന്വേഷണങ്ങൾ","पूछताछ"],
-"Total value":["","ആകെ മൂല്യം","कुल मूल्य"],
+"Total value":["","ആകെ തുക","कुल मूल्य"],
 "Advance received":["","അഡ്വാൻസ് ലഭിച്ചു","अग्रिम प्राप्त"],
 "Confirmed orders":["","ഉറപ്പിച്ച ഓർഡറുകൾ","पक्के ऑर्डर"],
 "Conversion":["","കൺവേർഷൻ","कन्वर्शन"],
@@ -596,7 +596,7 @@ const T=
 "Undo last stage":["","അവസാന ഘട്ടം പഴയപടിയാക്കുക","पिछला चरण वापस लें"],
 "All orders":["","എല്ലാ ഓർഡറുകളും","सारे ऑर्डर"],
 "Not received (":["","റിസീവ് ചെയ്യാത്തത് (","रिसीव नहीं हुए ("],
-"All orders (view)":["","എല്ലാ ഓർഡറുകളും (കാണാൻ)","सारे ऑर्डर (देखें)"],
+"All orders (view)":["","എല്ലാ order-കളും (view)","सभी ऑर्डर (view)"],
 "CRM-ൽ \"Order കിട്ടി\" കൊടുത്താൽ job ഇവിടെ വരും.":["Mark \"Order won\" in CRM and the job appears here.","","CRM में \"ऑर्डर मिला\" देने पर जॉब यहाँ आएगा।"],
 "Feedback / remarks":["","അഭിപ്രായം / റിമാർക്സ്","फ़ीडबैक / टिप्पणी"],
 "Text":["","ടെക്സ്റ്റ്","टेक्स्ट"],
@@ -1336,7 +1336,8 @@ const T=
 "General":["","പൊതുവായവ","सामान्य"],
 "Can choose the salesperson in a quotation":["","Quotation-ൽ salesperson-നെ തിരഞ്ഞെടുക്കാം","कोटेशन में salesperson चुन सकते हैं"],
 "Can choose the salesperson":["","Salesperson-നെ തിരഞ്ഞെടുക്കാം","salesperson चुन सकते हैं"],
-"Choose the salesperson":["","Salesperson തിരഞ്ഞെടുക്കാം","salesperson चुनना"]
+"Choose the salesperson":["","Salesperson തിരഞ്ഞെടുക്കാം","salesperson चुनना"],
+"No orders here now.":["","ഇപ്പോൾ ഇവിടെ order ഇല്ല.","अभी यहाँ कोई ऑर्डर नहीं।"]
 };
 const N={en:0,ml:1,hi:2}[lang],ml=/[\u0d00-\u0d7f]/,norm=s=>s.replace(/\s+/g,' ').trim(),re=s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&');
 const exact=new Map(Object.entries(T).map(([k,v])=>[k,v[N]||k]));
