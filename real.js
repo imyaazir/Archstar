@@ -190,7 +190,7 @@ void main(){ivec2 I=ivec2(gl_FragCoord.xy),S=textureSize(A,0);vec3 c=texelFetch(
       g.p.forEach((p, i) => { const hi = p[6] === 4 ? B : p[4]; [p[0], p[1], p[2]].forEach((v, n) => a[n] = Math.min(a[n], v)); [p[3], hi, p[5]].forEach((v, n) => b[n] = Math.max(b[n], v)); data.set([p[0], p[1], p[2], p[6], p[3], p[4], p[5], p[7]], q + 12 + i * 8); });
       data.set([...a.map(v => v - 1e-3), g.x[4] || 0, ...b.map(v => v + 1e-3), g.p.length, ...g.x.slice(0, 4)], q);
     });
-    const wood = /wood/i.test(l.n) || has(/wood/i) || !!winCols.wood[l.col], C = winCols.wood[l.col] || winCols.pf[l.col] || (wood ? ['#8a4a1c', '#4a2109', '#b57036'] : ['#3b4346', '#22282a', '#666f72']);
+    const wood = l.fn ? l.fn === 'w' : /wood/i.test(l.n) || has(/wood/i) || !!winCols.wood[l.col], C = winCols.wood[l.col] || winCols.pf[l.col] || (wood ? ['#8a4a1c', '#4a2109', '#b57036'] : ['#3b4346', '#22282a', '#666f72']);
     const lin = h => [1, 3, 5].map(i => Math.pow(parseInt(h.slice(i, i + 2), 16) / 255, 2.2));
     return { data, n: out.length, WI, W, H: Hh, ext, back, xmin, yaw, lookX, pts, wood, C: C.map(lin), door };
   }
