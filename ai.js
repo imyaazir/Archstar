@@ -1,11 +1,15 @@
 // In-app assistant. It acts only through the same functions the signed-in user has; every change waits for Confirm.
 {
-let C,box=null,uid='',log=[],view=[],busy=false,ask=null,rec=null,saved=false,opened=false,lang='ml-IN';
+let C,box=null,uid='',log=[],view=[],busy=false,ask=null,rec=null,saved=false,opened=false,lang='';
 const e=s=>C.esc(s),SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const VOICE={'ml-IN':'മ','hi-IN':'हि','en-IN':'EN'},voice=()=>lang||({ml:'ml-IN',hi:'hi-IN'}[window.archLang?.()]||'en-IN');
+const EX={ml:['ഇന്നത്തെ follow-up ആരൊക്കെ?','9876543210 lead Hot ആക്കൂ','നാളെ leave apply ചെയ്യണം','Quotation എങ്ങനെ ഉണ്ടാക്കാം? പഠിപ്പിച്ചു തരൂ'],
+ hi:['आज किनका follow-up है?','9876543210 lead को Hot करें','कल की leave apply करनी है','Quotation कैसे बनाते हैं? सिखाइए'],
+ en:['Who needs a follow-up today?','Mark lead 9876543210 as Hot','Apply leave for tomorrow','Teach me how to make a quotation']};
 const reset=()=>{log=[];view=[];ask?.(false);ask=null;busy=false};
 const push=(who,text,extra)=>{view.push({who,text,...extra});paint()};
 function paint(){if(!box)return;const L=box.querySelector('.ailog');
- L.innerHTML=(view.length?'':`<p class="dim">Ask me anything about the app, or tell me what to do. For example:</p>${['ഇന്നത്തെ follow-up ആരൊക്കെ?','9876543210 lead Hot ആക്കൂ','Quotation: Rahim 9876543210, customer, sliding door 1500×1200 mm, 3 എണ്ണം','നാളെ leave apply ചെയ്യണം','നാളെ രാവിലെ 10 മണിക്ക് Rahim-നെ വിളിക്കാൻ remind ചെയ്യൂ','Quotation എങ്ങനെ ഉണ്ടാക്കാം? പഠിപ്പിച്ചു തരൂ'].map(t=>`<button class="aiex" data-aiex="${e(t)}">${e(t)}</button>`).join('')}`)
+ L.innerHTML=(view.length?'':`<p class="dim">Ask me anything about the app, or tell me what to do. For example:</p>${(EX[window.archLang?.()]||EX.en).map(t=>`<button class="aiex" data-aiex="${e(t)}">${e(t)}</button>`).join('')}`)
  +view.map((m,i)=>m.who==='ask'?`<div class="aicard"><b>${e(m.title)}</b>${m.lines.map(l=>`<span>${e(l)}</span>`).join('')}${m.done==null?'<div class="row"><button class="p" data-aiok="1">✅ Confirm</button><button data-aino="1">✖ Cancel</button></div>':`<small>${m.done?'Confirmed':'Cancelled'}</small>`}</div>`
    :m.who==='open'?`<button class="p" data-aiopen="1">Open the quotation and check ›</button>`:`<div class="mbub ${m.who==='me'?'mine':''}">${e(m.text)}</div>`).join('')+(busy&&!ask?'<p class="aiwait"><i></i><i></i><i></i></p>':'');
  L.scrollTop=L.scrollHeight}
@@ -27,13 +31,13 @@ async function send(text){if(busy||!text.trim())return;const id=uid;busy=true;sa
  while(log.length>24){const i=log.findIndex((m,k)=>k>0&&m.role==='user'&&typeof m.content==='string');if(i<0)break;log.splice(0,i)}
  if(opened)view.push({who:'open'});
  busy=false;paint()}
-function mic(b){if(rec){rec.stop();return}const inp=box.querySelector('#ai-in');rec=new SR();rec.lang=lang;rec.interimResults=true;
+function mic(b){if(rec){rec.stop();return}const inp=box.querySelector('#ai-in');rec=new SR();rec.lang=voice();rec.interimResults=true;
  rec.onresult=ev=>{inp.value=[...ev.results].map(r=>r[0].transcript).join('')};
  rec.onerror=()=>push('ai','Mic did not work here. Tap the text box and use the 🎤 on your keyboard.');
  rec.onend=()=>{rec=null;b.classList.remove('on')};b.classList.add('on');try{rec.start()}catch(x){rec=null;b.classList.remove('on')}}
 function close(){rec?.stop();box?.remove();box=null}
 function open(){if(box)return;const id=C.me();if(!id)return;if(id!==uid){reset();uid=id}
- box=document.createElement('div');box.className='amod mmod aimod';box.innerHTML=`<div class="abox"><div class="mhead"><h2>✨ Assistant</h2><div class="row" style="margin:0"><button data-ainew="1">New chat</button><button data-aix="1">Close</button></div></div><div class="ailog"></div><form class="aibar">${SR?`<button type="button" data-ailang="1">${lang==='ml-IN'?'മ':'EN'}</button><button type="button" data-aimic="1" aria-label="Speak">🎤</button>`:''}<input id="ai-in" autocomplete="off" placeholder="Type or speak…" enterkeyhint="send"><button class="p" aria-label="Send">➤</button></form><small class="dim">AI can make mistakes. Check before you confirm.</small></div>`;
+ box=document.createElement('div');box.className='amod mmod aimod';box.innerHTML=`<div class="abox"><div class="mhead"><h2>✨ Assistant</h2><div class="row" style="margin:0"><button data-ainew="1">New chat</button><button data-aix="1">Close</button></div></div><div class="ailog"></div><form class="aibar">${SR?`<button type="button" data-ailang="1" data-noi18n aria-label="Speaking language">${VOICE[voice()]}</button><button type="button" data-aimic="1" aria-label="Speak">🎤</button>`:''}<input id="ai-in" autocomplete="off" placeholder="Type or speak…" enterkeyhint="send"><button class="p" aria-label="Send">➤</button></form><small class="dim">AI can make mistakes. Check before you confirm.</small></div>`;
  document.body.append(box);paint();
  box.querySelector('form').addEventListener('submit',ev=>{ev.preventDefault();const i=box.querySelector('#ai-in'),w=i.value.trim().toLowerCase().replace(/[.!]/g,'');
   // a waiting card can also be answered by voice or typing
@@ -45,7 +49,7 @@ function open(){if(box)return;const id=C.me();if(!id)return;if(id!==uid){reset()
   if(d.aiex)return send(d.aiex);
   if(d.aiok)return ask?.(true);if(d.aino)return ask?.(false);
   if(d.aiopen){close();return C.openDraft()}
-  if(d.ailang){lang=lang==='ml-IN'?'en-IN':'ml-IN';b.textContent=lang==='ml-IN'?'മ':'EN';return}
+  if(d.ailang){const k=Object.keys(VOICE);lang=k[(k.indexOf(voice())+1)%k.length];b.textContent=VOICE[lang];rec?.stop();return}
   if(d.aimic)return mic(b)})}
 document.addEventListener('click',ev=>{if(ev.target.closest('[data-ai]')){ev.preventDefault();open()}});
 function draw(){const id=C.me();if(!id){close();reset();uid=''}

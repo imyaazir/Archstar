@@ -1,335 +1,1229 @@
-// Language option. The app is written with Malayalam messages; in English mode they are swapped as they appear on screen.
-// {} stands for a changing part (a name, a number). $1, $2 put it back in the English sentence.
+// Language option: English, Malayalam, Hindi. The app is written in a mix of English and Malayalam;
+// every string is swapped as it appears on screen. {} stands for a changing part (a name, a number).
+// Anything typed by people (names, messages, remarks, product names) is never in the table, and chat bubbles are skipped.
 (()=>{
-const KEY='archstar-lang';let lang='en';try{lang=localStorage.getItem(KEY)||'en'}catch(e){}
-const D=`
-Password മറന്നോ?|Forgot password?
-Remarks (Hold ആണെങ്കിൽ കാരണം നിർബന്ധം)|Remarks (reason required for Hold)
-receive ചെയ്തിട്ടില്ല|Not received yet
-{} എന്ന പേരിൽ receive ചെയ്യും|Will be received as $1
-മുകളിൽ username (Admin ആണെങ്കിൽ email) എഴുതി അയക്കുക.|Enter your username above (Admin: your email), then send.
-അയക്കുക|Send
-Email-ൽ വന്ന code|Code from the email
-പുതിയ password (8 അക്ഷരമെങ്കിലും)|New password (at least 8 characters)
-Password വീണ്ടും|Password again
-Password മാറ്റുക|Change password
-ആദ്യ തവണ മാത്രം: Admin login ഉണ്ടാക്കുക. Claude തന്ന setup code വേണം.|First time only: create the Admin login. You need the setup code Claude gave you.
-Password (8 അക്ഷരമെങ്കിലും)|Password (at least 8 characters)
-Admin login ഉണ്ടാക്കുക|Create Admin login
-വീണ്ടും ശ്രമിക്കുക|Try again
-Quick: CRM-ൽ ഒറ്റ അമർത്തലിൽ മാറ്റാനുള്ള ബട്ടൺ. New, Advance, Order, Closed എന്നിവ app-ന്റെ കണക്കിന് വേണ്ടതിനാൽ പേര് മാറ്റാനേ കഴിയൂ.|Quick: a one-tap button in CRM. New, Advance, Order and Closed are needed for the app's counts, so they can only be renamed.
-New quotation-ൽ വരേണ്ടവ|Shown in New quotation
-വേണ്ടാത്തതിന്റെ ✓ ഒഴിവാക്കുക. പഴയ quotation-കളിലെ വിവരങ്ങൾ മായില്ല.|Untick what you don't need. Details in old quotations are kept.
-✓ ഒഴിവാക്കിയാൽ പുതിയ quotation-ൽ വരില്ല.|Unticked items won't appear in new quotations.
-മാറ്റം പുതിയ orders-ന് മാത്രം. നടക്കുന്ന jobs പഴയ ക്രമത്തിൽ തുടരും.|Changes apply to new orders only. Running jobs keep the old order of stages.
-Receive ചെയ്യുമ്പോൾ ചോദിക്കേണ്ടവ|Questions to ask when receiving
-പേരും remarks-ഉം എപ്പോഴും ഉണ്ടാകും. കൂടുതൽ വേണ്ടത് ചേർക്കുക, ഉദാ: Machine number.|Name and remarks are always asked. Add more if needed, e.g. Machine number.
-Passwords കാണിക്കുക|Show passwords
-Passwords മറയ്ക്കുക|Hide passwords
-നിങ്ങളുടെ Admin password|Your Admin password
-തുറക്കുക|Open
-Internet ഇല്ല. പഴയ വിവരങ്ങളാണ് കാണുന്നത്.|No internet. You are seeing older data.
-ഇപ്പോഴുള്ള നിരക്കുകളും GST-യും സാമ്പിൾ മാത്രം. Prices-ൽ യഥാർത്ഥ നിരക്ക് നൽകി Save ചെയ്യുക.|The current rates and GST are samples only. Enter the real rates in Prices and Save.
-Quotation ആർക്കാണ്?|Who is this quotation for?
-മുകളിൽ ഒന്ന് തിരഞ്ഞെടുക്കുക. CRM-ൽ ഇതനുസരിച്ചാണ് വേർതിരിച്ച് വരുന്നത്.|Choose one above. CRM groups quotations by this.
-3D ചിത്രം|3D picture
-വിരൽ വശത്തേക്ക് നീക്കി ചിത്രം തിരിക്കാം.|Swipe sideways to turn the picture.
-കള്ളി (വീതിയിൽ)|Panes (across width)
-കള്ളി (ഉയരത്തിൽ)|Panes (across height)
-ഒരെണ്ണം മാത്രം തിരഞ്ഞെടുക്കാം.|Choose only one.
-Products: Dealer Pro വില, ₹ per sq.ft|Products: Dealer Pro price, ₹ per sq.ft
-✓ ഒഴിവാക്കിയാൽ quotation-ൽ വരില്ല. × അമർത്തിയാൽ പൂർണ്ണമായി പോകും.|Unticked items are left out of quotations. × removes them completely.
-പുതിയ feature എല്ലാ products-ലും വരും. വേണ്ടാത്ത product-ൽ നിന്ന് അതിന്റെ "{}" തുറന്ന് ഒഴിവാക്കാം.|A new feature is added to all products. To remove it from a product, open that product's "$1" and untick it.
-വില ഒഴിച്ചിട്ടാൽ മുകളിലെ "{}" നിരക്ക് എടുക്കും.|If the price is left empty, the "$1" rate above is used.
-Thickness (mm), comma ഇട്ട് എഴുതുക|Thickness (mm), separated by commas
-പഴയ quotation-കളിലെ വില മാറില്ല.|Prices in old quotations don't change.
-Customer markup %, ഏറ്റവും കുറവ്|Customer markup %, minimum
-Customer markup %, സാധാരണ|Customer markup %, normal
-കള്ളികളുടെ എണ്ണം|Number of panes
-Salesperson-ന് markup മാറ്റാം|Salesperson can change markup
-Salesperson-ന് discount request അയക്കാം|Salesperson can send discount requests
-Quotation ഉണ്ടാക്കാം|Create quotations
-CRM, Quotations കാണാം|See CRM and quotations
-എല്ലാവരുടെയും data കാണാം|See everyone's data
-പുതിയ dealer ചേർക്കാം|Add new dealers
-Production കാണാം|See production
-Production-ൽ തുക കാണാം|See amounts in production
-വില approve ചെയ്യാം|Approve prices
-Products, prices മാറ്റാം|Change products and prices
-Team & dealers മാറ്റാം|Change team and dealers
-തിരഞ്ഞെടുക്കുക|Select
-ഈ salesperson-ന് dealer ഇല്ല|This salesperson has no dealer
-ആദ്യം salesperson തിരഞ്ഞെടുക്കുക|Select a salesperson first
-+ പുതിയ customer|+ New customer
-{}-ന് പുതിയ dealer|New dealer for $1
-+ പുതിയ profile|+ New profile
-1 കള്ളി|1 pane
-2 കള്ളി|2 panes
-3 കള്ളി|3 panes
-4 കള്ളി|4 panes
-Custom (കള്ളി താഴെ തിരഞ്ഞെടുക്കുക)|Custom (choose panes below)
-{} ആക്കി. വില ₹{}|Changed to $1. Price ₹$2
-ഈ product Wooden Texture-ൽ മാത്രമേ ഉള്ളൂ.|This product comes only in Wooden Texture.
-Wood Finish ചേർത്തു: ₹{}|Wood Finish added: ₹$1
-Wood Finish ഒഴിവാക്കി.|Wood Finish removed.
-ഈ product-ന് Wooden Texture ഇല്ല. Products & prices-ൽ ചേർക്കാം.|This product has no Wooden Texture. Add it in Products & prices.
-{}-ൽ {} ഉണ്ട്. വില കൂട്ടാൻ താഴെ tick ചെയ്യുക.|$1 includes $2. Tick below to add the price.
-അളവ് നൽകി Add item അമർത്തുക. ഒരു quotation-ൽ പല products ചേർക്കാം.|Enter the size and tap Add item. One quotation can have many products.
-Discount കഴിഞ്ഞ് base price-നു മുകളിൽ {}%.|$1% above base price after discount.
-സാധാരണ വിലയിലും താഴെയാണ്.|This is below the normal price.
-Discount മാറ്റിയ quotation-ന് വീണ്ടും approve ചെയ്യണം. Save ചെയ്യുമ്പോൾ request ആയി Admin-ന് പോകും.|A changed discount needs approval again. It goes to Admin as a request when you save.
-Admin approval വേണം; അതുവരെ PDF കിട്ടില്ല.|Admin approval is needed. No PDF until then.
-Discount വേണമെങ്കിൽ save ചെയ്ത ശേഷം quotation-ൽ നിന്ന് request അയക്കാം.|For a discount, save first, then send a request from the quotation.
-അധിക വില ഇല്ല|No extra price
-Features, ചിത്രം|Features and picture
-ചിത്രം ഏതുപോലെ|Picture style
-ഈ product-ൽ വരേണ്ട features|Features for this product
-(പുതിയത്)|(new)
-എല്ലാം|All
-ഒന്നുമില്ല|None
-Grill ലിസ്റ്റിൽ (ഒന്നു മാത്രം തിരഞ്ഞെടുക്കാവുന്നത്)|In the Grill list (only one can be chosen)
-ഒന്നും കണ്ടെത്തിയില്ല.|Nothing found.
-Save ചെയ്യുന്ന quotation-കൾ ഇവിടെ കാണാം.|Saved quotations appear here.
-അടുത്ത update-ൽ വരും|Added at the next update
-receive ചെയ്തിട്ടില്ല|Not received
-Date and time (ഒഴിച്ചിട്ടാൽ ഇപ്പോഴത്തെ സമയം)|Date and time (empty means now)
-ഇതുവരെ update ഇല്ല.|No updates yet.
-Admin-ന്റെ തീരുമാനം കാത്തിരിക്കുന്നു. PDF-ൽ ഇപ്പോൾ discount വരില്ല.|Waiting for Admin. The PDF doesn't show the discount yet.
-Request പിൻവലിക്കുക|Withdraw request
-Discount മാറ്റുക|Change discount
-Discount നൽകുക|Give discount
-പുതിയ discount request|New discount request
-കാരണം|Reason
-Admin-ന് അയക്കുക|Send to Admin
-ഇപ്പോൾ {} → discount കഴിഞ്ഞ് {} (GST ഉൾപ്പെടെ). Base price-നു മുകളിൽ {}|Now $1 → after discount $2 (incl. GST). Above base price $3
-ഇപ്പോൾ|Now
-Discount എത്രയെന്ന് നൽകുക.|Enter the discount.
-Discount തുക കൂടുതലാണ്.|The discount is too large.
-Discount request Admin-ന് അയച്ചു.|Discount request sent to Admin.
-Discount approve ചെയ്തു.|Discount approved.
-Discount save ചെയ്തു.|Discount saved.
-Request നിരസിച്ചു.|Request rejected.
-Request പിൻവലിച്ചു.|Request withdrawn.
-Approve ചെയ്യാനുള്ളത്: {}|Waiting for approval: $1
-ഇതുവരെ വിവരങ്ങളില്ല.|No data yet.
-പേര് ചേർക്കാത്തവ ({})|Without a name ($1)
-{} ഉണ്ടാക്കിയ quotations|Quotations made by $1
-Order കിട്ടി|Order won
-Order കിട്ടിയില്ല|Order lost
-ഈ തിരഞ്ഞെടുപ്പിൽ quotation ഇല്ല.|No quotation in this selection.
-ഇതുവരെ ആരെയും ചേർത്തിട്ടില്ല.|No one added yet.
-Internet ഇല്ല. വീണ്ടും ശ്രമിക്കുക.|No internet. Try again.
-ഇത് മറ്റൊരാൾ ഇപ്പോൾ മാറ്റി. പുതിയ വിവരം നോക്കി വീണ്ടും ചെയ്യുക.|Someone else just changed this. Check the new details and try again.
-ഇതിന് നിങ്ങൾക്ക് അനുവാദമില്ല.|You don't have permission for this.
-വീണ്ടും login ചെയ്യുക.|Log in again.
-Save ആയില്ല. വീണ്ടും ശ്രമിക്കുക.|Not saved. Try again.
-Internet ഇല്ല.|No internet.
-ഈ account നിർത്തിവെച്ചിരിക്കുന്നു. Admin-നെ ബന്ധപ്പെടുക.|This account is stopped. Contact your Admin.
-Server കിട്ടിയില്ല.|Can't reach the server.
-Username-ഉം password-ഉം നൽകുക.|Enter username and password.
-കുറേ തവണ ശ്രമിച്ചു. അല്പം കഴിഞ്ഞ് നോക്കുക.|Too many tries. Wait a little.
-Username അല്ലെങ്കിൽ password തെറ്റാണ്.|Wrong username or password.
-Login ആയില്ല. വീണ്ടും ശ്രമിക്കുക.|Login failed. Try again.
-Setup code-ഉം പേരും നൽകുക.|Enter the setup code and name.
-Email ശരിയായി നൽകുക.|Enter a valid email.
-Password 8 അക്ഷരമെങ്കിലും വേണം.|Password needs at least 8 characters.
-രണ്ട് password-ഉം ഒരുപോലെയല്ല.|The two passwords don't match.
-Admin login ആയി. Users & access-ൽ മറ്റുള്ളവരെ ചേർക്കാം.|Admin login created. Add others in Users & access.
-Setup code തെറ്റാണ്.|Wrong setup code.
-ഉണ്ടാക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.|Couldn't create it. Try again.
-{}: password മറന്നു|$1: forgot password
-Username ശരിയായി നൽകുക.|Enter a valid username.
-ഈ email-ൽ Admin account ഉണ്ടെങ്കിൽ code വരും. Spam-ഉം നോക്കുക.|If this email has an Admin account, a code will arrive. Check Spam too.
-Request അയച്ചു. Admin പുതിയ password തരുന്നതുവരെ കാത്തിരിക്കുക.|Request sent. Wait for Admin to give you a new password.
-അല്പം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.|Try again after a while.
-അയക്കാനായില്ല. Internet നോക്കുക.|Couldn't send. Check the internet.
-Password മാറ്റി. ഇനി login ചെയ്യുക.|Password changed. Now log in.
-Code തെറ്റാണ് അല്ലെങ്കിൽ സമയം കഴിഞ്ഞു.|The code is wrong or expired.
-നിർത്തി|Stopped
-പഴയത് അറിയില്ല, പുതിയത് നൽകുക|Old one unknown, set a new one
-എല്ലാ access-ഉം|Full access
-{} മാറ്റുക|Edit $1
-പുതിയ user|New user
-ഇത് save ചെയ്താൽ ആപ്പ് തുറക്കാൻ login നിർബന്ധമാകും. Password എഴുതി സൂക്ഷിക്കുക.|After saving, a login is required to open the app. Write the password down.
-+ പുതിയ പേര്|+ New name
-(മാറ്റാൻ മാത്രം എഴുതുക)|(type only to change)
-(8 അക്ഷരമെങ്കിലും)|(at least 8 characters)
-Password (മാറ്റാൻ മാത്രം എഴുതുക)|Password (type only to change)
-നിങ്ങളുടെ Admin password (password മാറ്റാനും പുതിയ user-നും)|Your Admin password (to change passwords and add users)
-Name നൽകുക.|Enter a name.
-Username: 3 അക്ഷരമെങ്കിലും വേണം. English അക്ഷരം, അക്കം, . _ - മാത്രം.|Username: at least 3 characters. English letters, numbers, . _ - only.
-ഈ username നിലവിലുണ്ട്.|This username already exists.
-Password നൽകുക.|Enter a password.
-Section തിരഞ്ഞെടുക്കുക.|Select a section.
-ഒരു Admin എങ്കിലും വേണം.|At least one Admin is needed.
-നിങ്ങളുടെ Admin password ശരിയായി നൽകുക.|Enter your correct Admin password.
-{} save ചെയ്തു.|$1 saved.
-ഈ username അല്ലെങ്കിൽ email നിലവിലുണ്ട്.|This username or email already exists.
-ലിസ്റ്റ് load ആകുന്നു. അല്പം കഴിഞ്ഞ് ശ്രമിക്കുക.|The list is loading. Try again shortly.
-Save ആയില്ല. Admin permission വേണം.|Not saved. Admin permission is needed.
-{}: {}-ന്റെ കയ്യിൽ (Hold)|$1: with $2 (Hold)
-{}: {}-ന്റെ കയ്യിൽ|$1: with $2
-{}: ആരും receive ചെയ്തിട്ടില്ല (Hold)|$1: not received (Hold)
-{}: മറ്റൊരാൾക്ക് കൈമാറുക|$1: hand over to someone
-{}: ആരും receive ചെയ്തിട്ടില്ല|$1: not received
-മറ്റൊരാൾ (പുതിയ പേര്)|Someone else (new name)
-Receive ചെയ്താലേ Completed, Hold എന്നിവ വരൂ.|Completed and Hold appear after it is received.
-{}-ന് മാത്രമേ ഇത് മാറ്റാനാവൂ.|Only $1 can change this.
-Remarks (Hold ആണെങ്കിൽ കാരണം നിർബന്ധം)|Remarks (reason needed for Hold)
-ഈ തിരഞ്ഞെടുപ്പിൽ job ഇല്ല.|No job in this selection.
-CRM-ൽ "Order കിട്ടി" കൊടുത്താൽ job ഇവിടെ വരും.|Mark "Order won" in CRM and the job appears here.
-Closed ആയി കണക്കാക്കുക|Count as Closed
-നിർബന്ധം|Required
-{}: പേര് ഒഴിച്ചിടരുത്.|$1: don't leave the name empty.
-{}: ഒരേ പേര് രണ്ടു തവണ, {}|$1: same name twice, $2
-Category പേര് നൽകുക.|Enter the category name.
-ഒരു category എങ്കിലും വേണം.|At least one category is needed.
-ഒരു section എങ്കിലും വേണം.|At least one section is needed.
-Options load ആകുന്നു. അല്പം കഴിഞ്ഞ് ശ്രമിക്കുക.|Options are loading. Try again shortly.
-3D ചിത്രം തയ്യാറാക്കുന്നു: {}|Preparing 3D picture: $1
-PDF തയ്യാറാക്കുന്നു…|Preparing PDF…
-PDF ആപ്പിൽ മാത്രമേ save ചെയ്യാനാവൂ.|PDF can be saved only in the app.
-PDF save ആയില്ല. വീണ്ടും ശ്രമിക്കുക.|PDF not saved. Try again.
-ഇത് order ആയി, ഇനി മാറ്റാനാവില്ല. മാറ്റണമെങ്കിൽ job-ൽ Back to quotation അമർത്തുക.|This is now an order and can't be changed. To change it, tap Back to quotation in the job.
-Dealer, Customer, In-house ഇതിൽ ഒന്ന് തിരഞ്ഞെടുക്കുക.|Choose Dealer, Customer or In-house.
-Salesperson തിരഞ്ഞെടുക്കുക.|Select a salesperson.
-Dealer തിരഞ്ഞെടുക്കുക.|Select a dealer.
-In-house profile തിരഞ്ഞെടുക്കുക.|Select an in-house profile.
-Customer name നൽകുക.|Enter the customer name.
-Admin approval വേണം.|Admin approval is needed.
-{}: cloud കിട്ടിയില്ല, page അടച്ചാൽ ഇത് നഷ്ടപ്പെടും.|$1: not connected. This is lost if you close the page.
-Save ആയില്ല. Edit permission-ഉം internet-ഉം നോക്കുക.|Not saved. Check edit permission and internet.
-{}% മുതൽ {}% വരെ മാത്രം.|Only from $1% to $2%.
-Width, height, quantity ശരിയായി നൽകുക.|Enter a valid width, height and quantity.
-Glass type-ഉം thickness-ഉം തിരഞ്ഞെടുക്കുക.|Select glass type and thickness.
-ഈ product ഇപ്പോൾ active അല്ല.|This product is not active now.
-Advance തുക നൽകി Save update അമർത്തുക.|Enter the advance amount and tap Save update.
-Order ഉറപ്പിക്കാൻ Save update അമർത്തുക.|Tap Save update to confirm the order.
-Save ആയില്ല. Internet-ഉം permission-ഉം നോക്കുക.|Not saved. Check internet and permission.
-{} ഒഴിവാക്കി. പഴയ quotation-കൾ മായില്ല.|$1 removed. Old quotations are kept.
-Delete ആയില്ല. Internet നോക്കുക.|Not deleted. Check the internet.
-വിവരങ്ങൾ save ചെയ്തു.|Details saved.
-മാറ്റാനായില്ല.|Couldn't change it.
-Admin password തെറ്റാണ്.|Wrong Admin password.
-തുറക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.|Couldn't open. Try again.
-{}-ന്റെ login മായ്ച്ചു. പഴയ quotation-കൾ മായില്ല.|Login of $1 deleted. Old quotations are kept.
-Delete ആയില്ല.|Not deleted.
-Save ആയില്ല.|Not saved.
-{} ഇപ്പോൾ {}-ന്റെ കീഴിലുണ്ട്. Team & dealers-ൽ മാറ്റാം.|$1 is now under $2. Change it in Team & dealers.
-{} നിലവിലുണ്ട്.|$1 already exists.
-{} ചേർത്തു.|$1 added.
-Admin approval കഴിഞ്ഞേ order ആക്കാനാവൂ.|It can become an order only after Admin approval.
-Discount request തീരുമാനമായിട്ടില്ല. Admin approve ചെയ്ത ശേഷം, അല്ലെങ്കിൽ request പിൻവലിച്ച് order ആക്കുക.|The discount request is not decided. Make the order after Admin approves, or withdraw the request.
-Sales order {} ഉണ്ടാക്കി.|Sales order $1 created.
-Advance amount നൽകുക.|Enter the advance amount.
-ഇത് revise ചെയ്തതാണ്. പുതിയ quotation order ആക്കുക.|This one was revised. Make the order from the new quotation.
-Approve ആയില്ല.|Not approved.
-Restore ആയില്ല.|Not restored.
-Delete ചെയ്തു. Filters-ൽ Status: Deleted നോക്കിയാൽ തിരികെ എടുക്കാം.|Deleted. Find it under Filters, Status: Deleted to restore.
-{}-ന്റെ quotation അല്ലെങ്കിൽ dealer ഉള്ളതിനാൽ മായ്ക്കാതെ ✓ ഒഴിവാക്കി. പുതിയ quotation-ൽ ഇനി വരില്ല.|$1 has quotations or dealers, so it was unticked, not deleted. It won't appear in new quotations.
-{} ഒഴിവാക്കി.|$1 removed.
-ഈ പേര് നിലവിലുണ്ട്.|This name already exists.
-Receive ചെയ്യുന്നയാളുടെ പേര് നൽകുക.|Enter the name of the person receiving.
-Hold ആക്കുന്നതിന്റെ കാരണം Remarks-ൽ എഴുതുക.|Write the reason for Hold in Remarks.
-{} നൽകുക.|Enter $1.
-{} ഒഴിവാക്കി. ഉറപ്പിക്കാൻ Save prices അമർത്തുക.|$1 removed. Tap Save prices to confirm.
-മാറ്റങ്ങൾ ഒഴിവാക്കി.|Changes discarded.
-{} ഉപയോഗത്തിലുള്ളതിനാൽ മായ്ക്കാനാവില്ല. പകരം ✓ ഒഴിവാക്കി, ഇനി ലിസ്റ്റിൽ വരില്ല.|$1 is in use, so it can't be deleted. It was unticked and won't appear in lists.
-ഒരേ പേര് രണ്ടു തവണ: {}|Same name twice: $1
-Customer markup: സാധാരണ % കുറഞ്ഞ %-നേക്കാൾ താഴെയാകരുത്.|Customer markup: normal % can't be below minimum %.
-ഒരു product എങ്കിലും വേണം.|At least one product is needed.
-Active products-ന് എല്ലാം വില നൽകുക.|Give a price to every active product.
-വിലകൾ load ആകുന്നു. അല്പം കഴിഞ്ഞ് ശ്രമിക്കുക.|Prices are loading. Try again shortly.
-Cloud കിട്ടിയില്ല, page അടച്ചാൽ ഈ വിലകൾ നഷ്ടപ്പെടും.|Not connected. These prices are lost if you close the page.
-ഈ ഫോണിൽ 3D ചിത്രം കിട്ടില്ല. Catalog drawing കാണിക്കുന്നു.|This phone can't show the 3D picture. Showing the catalogue drawing.
-`.trim().split('\n').map(l=>l.split('|'));
-// Other languages cover the main labels and common messages; anything else stays in English.
-const LANGS={en:'English',ml:'മലയാളം',hi:'हिन्दी',te:'తెలుగు',ta:'தமிழ்',kn:'ಕನ್ನಡ'},COL=['hi','te','ta','kn'].indexOf(lang)+1;
-const other=new Map(COL?`
-Login|लॉगिन|లాగిన్|உள்நுழைக|ಲಾಗಿನ್
-Logout|लॉगआउट|లాగౌట్|வெளியேறு|ಲಾಗೌಟ್
-Password|पासवर्ड|పాస్‌వర్డ్|கடவுச்சொல்|ಪಾಸ್‌ವರ್ಡ್
-Password again|पासवर्ड दोबारा|పాస్‌వర్డ్ మళ్లీ|கடவுச்சொல் மீண்டும்|ಪಾಸ್‌ವರ್ಡ್ ಮತ್ತೊಮ್ಮೆ
-Password (at least 8 characters)|पासवर्ड (कम से कम 8 अक्षर)|పాస్‌వర్డ్ (కనీసం 8 అక్షరాలు)|கடவுச்சொல் (குறைந்தது 8 எழுத்துகள்)|ಪಾಸ್‌ವರ್ಡ್ (ಕನಿಷ್ಠ 8 ಅಕ್ಷರಗಳು)
-Forgot password?|पासवर्ड भूल गए?|పాస్‌వర్డ్ మర్చిపోయారా?|கடவுச்சொல் மறந்துவிட்டதா?|ಪಾಸ್‌ವರ್ಡ್ ಮರೆತಿರಾ?
-Username (Admin: email)|यूज़रनेम (एडमिन: ईमेल)|యూజర్‌నేమ్ (అడ్మిన్: ఈమెయిల్)|பயனர் பெயர் (அட்மின்: மின்னஞ்சல்)|ಬಳಕೆದಾರ ಹೆಸರು (ಅಡ್ಮಿನ್: ಇಮೇಲ್)
-Create Admin login|एडमिन लॉगिन बनाएँ|అడ్మిన్ లాగిన్ సృష్టించండి|அட்மின் உள்நுழைவை உருவாக்கு|ಅಡ್ಮಿನ್ ಲಾಗಿನ್ ರಚಿಸಿ
-Setup code|सेटअप कोड|సెటప్ కోడ్|அமைவுக் குறியீடு|ಸೆಟಪ್ ಕೋಡ್
-Name|नाम|పేరు|பெயர்|ಹೆಸರು
-Email|ईमेल|ఈమెయిల్|மின்னஞ்சல்|ಇಮೇಲ್
-Mobile|मोबाइल|మొబైల్|கைபேசி|ಮೊಬೈಲ್
-Location|स्थान|ప్రదేశం|இடம்|ಸ್ಥಳ
-Home|होम|హోమ్|முகப்பு|ಮುಖಪುಟ
-Back|वापस|వెనుకకు|பின்செல்|ಹಿಂದೆ
-Save|सेव करें|సేవ్ చేయండి|சேமி|ಉಳಿಸಿ
-Cancel|रद्द करें|రద్దు చేయండి|ரத்துசெய்|ರದ್ದುಮಾಡಿ
-Edit|बदलें|మార్చండి|திருத்து|ತಿದ್ದಿ
-Delete|हटाएँ|తొలగించండి|நீக்கு|ಅಳಿಸಿ
-Add|जोड़ें|జోడించండి|சேர்|ಸೇರಿಸಿ
-All|सभी|అన్నీ|அனைத்தும்|ಎಲ್ಲಾ
-Select|चुनें|ఎంచుకోండి|தேர்ந்தெடு|ಆಯ್ಕೆಮಾಡಿ
-Today|आज|ఈరోజు|இன்று|ಇಂದು
-New|नया|కొత్త|புதியது|ಹೊಸದು
-New quotation|नया कोटेशन|కొత్త కొటేషన్|புதிய விலைப்புள்ளி|ಹೊಸ ಕೊಟೇಶನ್
-Quotations|कोटेशन|కొటేషన్లు|விலைப்புள்ளிகள்|ಕೊಟೇಶನ್‌ಗಳು
-Save quotation|कोटेशन सेव करें|కొటేషన్ సేవ్ చేయండి|விலைப்புள்ளியைச் சேமி|ಕೊಟೇಶನ್ ಉಳಿಸಿ
-Production|उत्पादन|ఉత్పత్తి|உற்பத்தி|ಉತ್ಪಾದನೆ
-Customer|ग्राहक|కస్టమర్|வாடிக்கையாளர்|ಗ್ರಾಹಕ
-Customer name|ग्राहक का नाम|కస్టమర్ పేరు|வாடிக்கையாளர் பெயர்|ಗ್ರಾಹಕರ ಹೆಸರು
-Dealer|डीलर|డీలర్|விற்பனை முகவர்|ಡೀಲರ್
-Dealers|डीलर|డీలర్లు|முகவர்கள்|ಡೀಲರ್‌ಗಳು
-Salesperson|सेल्सपर्सन|సేల్స్‌పర్సన్|விற்பனையாளர்|ಮಾರಾಟಗಾರ
-Users & access|यूज़र और अनुमति|యూజర్లు & అనుమతులు|பயனர்கள் & அனுமதி|ಬಳಕೆದಾರರು & ಅನುಮತಿ
-Options|विकल्प|ఎంపికలు|விருப்பங்கள்|ಆಯ್ಕೆಗಳು
-Product|उत्पाद|ఉత్పత్తి రకం|பொருள்|ಉತ್ಪನ್ನ
-Category|श्रेणी|వర్గం|வகை|ವರ್ಗ
-Width|चौड़ाई|వెడల్పు|அகலம்|ಅಗಲ
-Height|ऊँचाई|ఎత్తు|உயரம்|ಎತ್ತರ
-Unit|इकाई|యూనిట్|அலகு|ಘಟಕ
-Quantity|मात्रा|పరిమాణం|எண்ணிக்கை|ಪ್ರಮಾಣ
-Colour|रंग|రంగు|நிறம்|ಬಣ್ಣ
-Design|डिज़ाइन|డిజైన్|வடிவமைப்பு|ವಿನ್ಯಾಸ
-Features|विशेषताएँ|ఫీచర్లు|அம்சங்கள்|ವೈಶಿಷ್ಟ್ಯಗಳು
-Add item|आइटम जोड़ें|ఐటమ్ జోడించండి|பொருளைச் சேர்|ಐಟಂ ಸೇರಿಸಿ
-Discount|छूट|తగ్గింపు|தள்ளுபடி|ರಿಯಾಯಿತಿ
-Subtotal|उप-योग|ఉప మొత్తం|கூட்டுத்தொகை|ಉಪಮೊತ್ತ
-Total|कुल|మొత్తం|மொத்தம்|ಒಟ್ಟು
-Download PDF|PDF डाउनलोड करें|PDF డౌన్‌లోడ్ చేయండి|PDF பதிவிறக்கு|PDF ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ
-Remarks|टिप्पणी|వ్యాఖ్యలు|குறிப்புகள்|ಟಿಪ್ಪಣಿ
-Status|स्थिति|స్థితి|நிலை|ಸ್ಥಿತಿ
-Follow-up|फ़ॉलो-अप|ఫాలో-అప్|பின்தொடர்தல்|ಫಾಲೋ-ಅಪ್
-Follow-ups|फ़ॉलो-अप|ఫాలో-అప్‌లు|பின்தொடர்தல்கள்|ಫಾಲೋ-ಅಪ್‌ಗಳು
-Next follow-up|अगला फ़ॉलो-अप|తదుపరి ఫాలో-అప్|அடுத்த பின்தொடர்தல்|ಮುಂದಿನ ಫಾಲೋ-ಅಪ್
-Overdue|समय निकल गया|గడువు దాటింది|காலம் கடந்தவை|ಅವಧಿ ಮೀರಿದೆ
-Make order|ऑर्डर बनाएँ|ఆర్డర్ చేయండి|ஆர்டர் செய்|ಆರ್ಡರ್ ಮಾಡಿ
-Completed|पूरा हुआ|పూర్తయింది|முடிந்தது|ಪೂರ್ಣಗೊಂಡಿದೆ
-Hold|रोकें|నిలిపివేయండి|நிறுத்திவை|ತಡೆಹಿಡಿಯಿರಿ
-Resume|फिर शुरू करें|తిరిగి ప్రారంభించండి|மீண்டும் தொடர்|ಮುಂದುವರಿಸಿ
-Approve|मंज़ूर करें|ఆమోదించండి|அங்கீகரி|ಅನುಮೋದಿಸಿ
-Not received|प्राप्त नहीं हुआ|అందలేదు|பெறப்படவில்லை|ಸ್ವೀಕರಿಸಿಲ್ಲ
-Try again|फिर कोशिश करें|మళ్లీ ప్రయత్నించండి|மீண்டும் முயற்சி செய்|ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ
-No internet.|इंटरनेट नहीं है।|ఇంటర్నెట్ లేదు.|இணைய இணைப்பு இல்லை.|ಇಂಟರ್ನೆಟ್ ಇಲ್ಲ.
-Enter username and password.|यूज़रनेम और पासवर्ड डालें।|యూజర్‌నేమ్, పాస్‌వర్డ్ ఇవ్వండి.|பயனர் பெயர், கடவுச்சொல் உள்ளிடவும்.|ಬಳಕೆದಾರ ಹೆಸರು, ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ.
-Wrong username or password.|गलत यूज़रनेम या पासवर्ड।|యూజర్‌నేమ్ లేదా పాస్‌వర్డ్ తప్పు.|பயனர் பெயர் அல்லது கடவுச்சொல் தவறு.|ಬಳಕೆದಾರ ಹೆಸರು ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್ ತಪ್ಪಾಗಿದೆ.
-Not saved. Try again.|सेव नहीं हुआ। फिर कोशिश करें।|సేవ్ కాలేదు. మళ్లీ ప్రయత్నించండి.|சேமிக்கப்படவில்லை. மீண்டும் முயற்சிக்கவும்.|ಉಳಿಸಲಾಗಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.
-`.trim().split('\n').map(l=>{const c=l.split('|');return[c[0],c[COL]]}):[]);
-const tr=s=>{if(!COL)return en(s);const e=en(s),v=other.get(norm(e));return v===undefined?e:e.match(/^\s*/)[0]+v+e.match(/\s*$/)[0]};
-const ml=/[\u0d00-\u0d7f]/,norm=s=>s.replace(/\s+/g,' ').trim(),re=s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&');
-const exact=new Map(D.filter(([k])=>!k.includes('{}')).map(([k,v])=>[norm(k),v]));
-const pats=D.filter(([k])=>k.includes('{}')).map(([k,v])=>[new RegExp('^'+norm(k).split('{}').map(re).join('(.*?)')+'$'),v]);
-const parts=[...exact].filter(([k])=>ml.test(k)&&k.length>12).sort((a,b)=>b[0].length-a[0].length);
-function en(s){if(!ml.test(s))return s;const t=norm(s),lead=s.match(/^\s*/)[0],tail=s.match(/\s*$/)[0];let r=exact.get(t);
- if(r===undefined)for(const[p,v]of pats){const m=t.match(p);if(m){r=v.replace(/\$(\d)/g,(_,i)=>en(m[i]));break}}
- if(r===undefined){r=t;for(const[k,v]of parts)if(r.includes(k))r=r.split(k).join(v)}
- return r===t?s:lead+r+tail}
-window.archEnglish=en;
-const ATTR=['placeholder','title','aria-label'];
-function walk(n){if(n.nodeType===3){const p=n.parentNode;if(p&&!/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)){const v=tr(n.data);if(v!==n.data)n.data=v}return}
- if(n.nodeType!==1||/^(SCRIPT|STYLE)$/.test(n.nodeName))return;for(const a of ATTR){const v=n.getAttribute(a);if(v){const w=tr(v);if(w!==v)n.setAttribute(a,w)}}for(const c of n.childNodes)walk(c)}
+const KEY='archstar-lang',LANGS={en:'English',ml:'മലയാളം',hi:'हिन्दी'};let lang='en';try{lang=localStorage.getItem(KEY)||'en'}catch(e){}if(!LANGS[lang])lang='en';
+// source text: [English, Malayalam, Hindi]; '' means the source itself
+const T=
+{
+"Loading…":["","ലോഡ് ചെയ്യുന്നു…","लोड हो रहा है…"],
+"Username (Admin: email)":["","യൂസർനെയിം (അഡ്മിൻ: ഇമെയിൽ)","यूज़रनेम (एडमिन: ईमेल)"],
+"Password":["","പാസ്‌വേഡ്","पासवर्ड"],
+"Login":["","ലോഗിൻ","लॉगिन"],
+"Password മറന്നോ?":["Forgot password?","","पासवर्ड भूल गए?"],
+"മുകളിൽ username (Admin ആണെങ്കിൽ email) എഴുതി അയക്കുക.":["Enter your username above (Admin: your email), then send.","","ऊपर यूज़रनेम (एडमिन हैं तो ईमेल) लिखकर भेजें।"],
+"അയക്കുക":["Send","","भेजें"],
+"Email-ൽ വന്ന code":["Code from the email","","ईमेल में आया कोड"],
+"പുതിയ password (8 അക്ഷരമെങ്കിലും)":["New password (at least 8 characters)","","नया पासवर्ड (कम से कम 8 अक्षर)"],
+"Password വീണ്ടും":["Password again","","पासवर्ड दोबारा"],
+"Password മാറ്റുക":["Change password","","पासवर्ड बदलें"],
+"ആദ്യ തവണ മാത്രം: Admin login ഉണ്ടാക്കുക. Claude തന്ന setup code വേണം.":["First time only: create the Admin login. You need the setup code Claude gave you.","","सिर्फ़ पहली बार: एडमिन लॉगिन बनाएँ। Claude का दिया सेटअप कोड चाहिए।"],
+"Setup code":["","സെറ്റപ്പ് കോഡ്","सेटअप कोड"],
+"Name":["","പേര്","नाम"],
+"Email":["","ഇമെയിൽ","ईमेल"],
+"Password (8 അക്ഷരമെങ്കിലും)":["Password (at least 8 characters)","","पासवर्ड (कम से कम 8 अक्षर)"],
+"Admin login ഉണ്ടാക്കുക":["Create Admin login","","एडमिन लॉगिन बनाएँ"],
+"വീണ്ടും ശ്രമിക്കുക":["Try again","","फिर कोशिश करें"],
+"Options":["","ഓപ്ഷനുകൾ","विकल्प"],
+"CRM status":["","CRM സ്റ്റാറ്റസ്","CRM स्थिति"],
+"Quick: CRM-ൽ ഒറ്റ അമർത്തലിൽ മാറ്റാനുള്ള ബട്ടൺ. New, Advance, Order, Closed എന്നിവ app-ന്റെ കണക്കിന് വേണ്ടതിനാൽ പേര് മാറ്റാനേ കഴിയൂ.":["Quick: a one-tap button in CRM. New, Advance, Order and Closed are needed for the app's counts, so they can only be renamed.","","क्विक: CRM में एक टैप से बदलने वाला बटन। New, Advance, Order, Closed ऐप की गिनती के लिए ज़रूरी हैं, इसलिए सिर्फ़ नाम बदल सकते हैं।"],
+"Add status":["","സ്റ്റാറ്റസ് ചേർക്കുക","स्थिति जोड़ें"],
+"New quotation-ൽ വരേണ്ടവ":["Shown in New quotation","","नए कोटेशन में दिखने वाली चीज़ें"],
+"വേണ്ടാത്തതിന്റെ ✓ ഒഴിവാക്കുക. പഴയ quotation-കളിലെ വിവരങ്ങൾ മായില്ല.":["Untick what you don't need. Details in old quotations are kept.","","जो नहीं चाहिए उसका ✓ हटाएँ। पुराने कोटेशन की जानकारी नहीं मिटेगी।"],
+"Extra quotation fields":["","അധിക ക്വട്ടേഷൻ ഫീൽഡുകൾ","कोटेशन के अतिरिक्त फ़ील्ड"],
+"Add your own fields to the quotation form. Tap Save options after changes.":["","ക്വട്ടേഷൻ ഫോമിൽ നിങ്ങളുടെ സ്വന്തം ഫീൽഡുകൾ ചേർക്കാം. മാറ്റങ്ങൾ വരുത്തിയാൽ \"ഓപ്ഷനുകൾ സേവ് ചെയ്യുക\" അമർത്തുക.","कोटेशन फ़ॉर्म में अपने फ़ील्ड जोड़ें। बदलाव के बाद \"विकल्प सेव करें\" दबाएँ।"],
+"Add quotation field":["","ക്വട്ടേഷൻ ഫീൽഡ് ചേർക്കുക","कोटेशन फ़ील्ड जोड़ें"],
+"Lead form":["","ലീഡ് ഫോം","लीड फ़ॉर्म"],
+"Choose what the lead form shows and what is required. Lead statuses are edited under CRM status.":["","ലീഡ് ഫോമിൽ എന്തൊക്കെ കാണിക്കണം, എന്തൊക്കെ നിർബന്ധം എന്ന് തിരഞ്ഞെടുക്കുക. ലീഡ് സ്റ്റാറ്റസുകൾ \"CRM സ്റ്റാറ്റസ്\" എന്നതിൽ മാറ്റാം.","लीड फ़ॉर्म में क्या दिखे और क्या ज़रूरी हो, चुनें। लीड की स्थितियाँ \"CRM स्थिति\" में बदलें।"],
+"Add lead field":["","ലീഡ് ഫീൽഡ് ചേർക്കുക","लीड फ़ील्ड जोड़ें"],
+"Quotation category":["","ക്വട്ടേഷൻ വിഭാഗം","कोटेशन श्रेणी"],
+"Add അല്ലെങ്കിൽ Delete ചെയ്യാൻ നിങ്ങളുടെ password വേണം. Delete ചെയ്താലും പഴയ quotations പോകില്ല.":["Your password is needed to add or delete. Old quotations stay even if you delete.","","जोड़ने या हटाने के लिए आपका पासवर्ड चाहिए। हटाने पर भी पुराने कोटेशन बने रहेंगे।"],
+"Fields for each category":["","ഓരോ വിഭാഗത്തിന്റെയും ഫീൽഡുകൾ","हर श्रेणी के फ़ील्ड"],
+"Category തിരഞ്ഞെടുത്ത് ഓരോ field-ഉം സെറ്റ് ചെയ്യുക. \"Default\" എന്നാൽ പൊതുവായ setting. കഴിഞ്ഞാൽ Save options അമർത്തുക.":["Choose a category and set each field. \"Default\" means the common setting. Then tap Save options.","","श्रेणी चुनकर हर फ़ील्ड सेट करें। \"Default\" यानी सामान्य सेटिंग। पूरा होने पर \"विकल्प सेव करें\" दबाएँ।"],
+"Production sections":["","പ്രൊഡക്ഷൻ സെക്ഷനുകൾ","प्रोडक्शन सेक्शन"],
+"മാറ്റം പുതിയ orders-ന് മാത്രം. നടക്കുന്ന jobs പഴയ ക്രമത്തിൽ തുടരും.":["Changes apply to new orders only. Running jobs keep the old order of stages.","","बदलाव सिर्फ़ नए ऑर्डर पर लागू होंगे। चालू जॉब पुराने क्रम में चलते रहेंगे।"],
+"Add section":["","സെക്ഷൻ ചേർക്കുക","सेक्शन जोड़ें"],
+"Receive ചെയ്യുമ്പോൾ ചോദിക്കേണ്ടവ":["Questions to ask when receiving","","रिसीव करते समय पूछे जाने वाले सवाल"],
+"പേരും remarks-ഉം എപ്പോഴും ഉണ്ടാകും. കൂടുതൽ വേണ്ടത് ചേർക്കുക, ഉദാ: Machine number.":["Name and remarks are always asked. Add more if needed, e.g. Machine number.","","नाम और टिप्पणी हमेशा रहेंगे। और चाहिए तो जोड़ें, जैसे: Machine number."],
+"Add field":["","ഫീൽഡ് ചേർക്കുക","फ़ील्ड जोड़ें"],
+"Material & consumable list":["","മെറ്റീരിയൽ, കൺസ്യൂമബിൾ ലിസ്റ്റ്","सामग्री और उपभोग्य सूची"],
+"Production staff pick from this list. Anything missing can be typed as Other.":["","പ്രൊഡക്ഷൻ സ്റ്റാഫ് ഈ ലിസ്റ്റിൽ നിന്ന് തിരഞ്ഞെടുക്കും. ഇല്ലാത്തത് \"മറ്റുള്ളവ\" എന്ന് ടൈപ്പ് ചെയ്യാം.","प्रोडक्शन स्टाफ़ इस सूची से चुनता है। जो न हो उसे \"अन्य\" में लिख सकते हैं।"],
+"Add material":["","മെറ്റീരിയൽ ചേർക്കുക","सामग्री जोड़ें"],
+"Required before Completed":["","പൂർത്തിയാക്കുന്നതിന് മുമ്പ് നിർബന്ധം","पूरा करने से पहले ज़रूरी"],
+"Nothing ticked = material data is optional everywhere. Tick a section to make it compulsory there.":["","ഒന്നും ടിക്ക് ചെയ്തില്ലെങ്കിൽ മെറ്റീരിയൽ വിവരം എവിടെയും നിർബന്ധമില്ല. നിർബന്ധമാക്കേണ്ട സെക്ഷൻ ടിക്ക് ചെയ്യുക.","कुछ टिक नहीं तो सामग्री का विवरण कहीं ज़रूरी नहीं। जिस सेक्शन में ज़रूरी हो उसे टिक करें।"],
+"Solid colours":["","സോളിഡ് നിറങ്ങൾ","सॉलिड रंग"],
+"Add colour":["","നിറം ചേർക്കുക","रंग जोड़ें"],
+"Wooden textures":["","വുഡൻ ടെക്സ്ചറുകൾ","लकड़ी के टेक्सचर"],
+"Add texture":["","ടെക്സ്ചർ ചേർക്കുക","टेक्सचर जोड़ें"],
+"Save options":["","ഓപ്ഷനുകൾ സേവ് ചെയ്യുക","विकल्प सेव करें"],
+"Cancel changes":["","മാറ്റങ്ങൾ ഒഴിവാക്കുക","बदलाव रद्द करें"],
+"Users & access":["","യൂസേഴ്സ് & ആക്സസ്","यूज़र और अनुमति"],
+"Save":["","സേവ്","सेव करें"],
+"Cancel":["","റദ്ദാക്കുക","रद्द करें"],
+"Users":["","യൂസേഴ്സ്","यूज़र"],
+"Passwords കാണിക്കുക":["Show passwords","","पासवर्ड दिखाएँ"],
+"നിങ്ങളുടെ Admin password":["Your Admin password","","आपका एडमिन पासवर्ड"],
+"തുറക്കുക":["Open","","खोलें"],
+"Internet ഇല്ല. പഴയ വിവരങ്ങളാണ് കാണുന്നത്.":["No internet. You are seeing older data.","","इंटरनेट नहीं है। पुरानी जानकारी दिख रही है।"],
+"User":["","യൂസർ","यूज़र"],
+"🎨 Theme":["","🎨 തീം","🎨 थीम"],
+"Logout":["","ലോഗൗട്ട്","लॉगआउट"],
+"Summary":["","സംഗ്രഹം","सारांश"],
+"Edit summary":["","സംഗ്രഹം മാറ്റുക","सारांश बदलें"],
+"Tick what should show in the summary.":["","സംഗ്രഹത്തിൽ കാണിക്കേണ്ടവ ടിക്ക് ചെയ്യുക.","सारांश में क्या दिखे, टिक करें।"],
+"Coming later":["","ഉടൻ വരും","जल्द आ रहा है"],
+"Reports: weekly, monthly, staff-wise":["","റിപ്പോർട്ടുകൾ: ആഴ്ച, മാസം, സ്റ്റാഫ് തിരിച്ച്","रिपोर्ट: साप्ताहिक, मासिक, स्टाफ़ अनुसार"],
+"Period":["","കാലയളവ്","अवधि"],
+"This week":["","ഈ ആഴ്ച","इस हफ़्ते"],
+"Last week":["","കഴിഞ്ഞ ആഴ്ച","पिछले हफ़्ते"],
+"This month":["","ഈ മാസം","इस महीने"],
+"Last month":["","കഴിഞ്ഞ മാസം","पिछले महीने"],
+"This year":["","ഈ വർഷം","इस साल"],
+"All time":["","എല്ലാ കാലവും","पूरा समय"],
+"Custom dates":["","തീയതി തിരഞ്ഞെടുക്കുക","तारीख़ें चुनें"],
+"Staff":["","സ്റ്റാഫ്","स्टाफ़"],
+"All staff":["","എല്ലാ സ്റ്റാഫും","सभी स्टाफ़"],
+"From":["","മുതൽ","से"],
+"To":["","വരെ","तक"],
+"Download Excel (CSV)":["","Excel (CSV) ഡൗൺലോഡ് ചെയ്യുക","Excel (CSV) डाउनलोड करें"],
+"Backup all data":["","എല്ലാ ഡാറ്റയും ബാക്കപ്പ് ചെയ്യുക","सारे डेटा का बैकअप लें"],
+"Follow-ups":["","ഫോളോ-അപ്പുകൾ","फ़ॉलो-अप"],
+"Salesperson performance":["","സെയിൽസ്‌പേഴ്സൺ പ്രകടനം","सेल्सपर्सन का प्रदर्शन"],
+"Dealer performance":["","ഡീലർ പ്രകടനം","डीलर का प्रदर्शन"],
+"Salespersons":["","സെയിൽസ്‌പേഴ്സൺമാർ","सेल्सपर्सन"],
+"Add":["","ചേർക്കുക","जोड़ें"],
+"In-house profiles":["","ഇൻ-ഹൗസ് പ്രൊഫൈലുകൾ","इन-हाउस प्रोफ़ाइल"],
+"Production staff":["","പ്രൊഡക്ഷൻ സ്റ്റാഫ്","प्रोडक्शन स्टाफ़"],
+"Mobile (optional)":["","മൊബൈൽ (നിർബന്ധമില്ല)","मोबाइल (वैकल्पिक)"],
+"Section":["","സെക്ഷൻ","सेक्शन"],
+"Add staff":["","സ്റ്റാഫിനെ ചേർക്കുക","स्टाफ़ जोड़ें"],
+"Dealers":["","ഡീലർമാർ","डीलर"],
+"New dealer":["","പുതിയ ഡീലർ","नया डीलर"],
+"Salesperson":["","സെയിൽസ്‌പേഴ്സൺ","सेल्सपर्सन"],
+"Phone":["","ഫോൺ","फ़ोन"],
+"Add dealer":["","ഡീലറെ ചേർക്കുക","डीलर जोड़ें"],
+"All prices entered here include GST.":["","ഇവിടെ നൽകുന്ന എല്ലാ വിലകളും GST ഉൾപ്പെടെയാണ്.","यहाँ डाली गई सभी कीमतें GST सहित हैं।"],
+"ഇപ്പോഴുള്ള നിരക്കുകളും GST-യും സാമ്പിൾ മാത്രം. Prices-ൽ യഥാർത്ഥ നിരക്ക് നൽകി Save ചെയ്യുക.":["The current rates and GST are samples only. Enter the real rates in Prices and Save.","","अभी की दरें और GST सिर्फ़ नमूना हैं। Prices में असली दर डालकर सेव करें।"],
+"Quotation ആർക്കാണ്?":["Who is the quotation for?","ക്വട്ടേഷൻ ആർക്കാണ്?","कोटेशन किसके लिए है?"],
+"Dealer":["","ഡീലർ","डीलर"],
+"Agent":["","ഏജന്റ്","एजेंट"],
+"Customer":["","കസ്റ്റമർ","ग्राहक"],
+"In-house":["","ഇൻ-ഹൗസ്","इन-हाउस"],
+"മുകളിൽ ഒന്ന് തിരഞ്ഞെടുക്കുക. CRM-ൽ ഇതനുസരിച്ചാണ് വേർതിരിച്ച് വരുന്നത്.":["Choose one above. CRM groups quotations by this.","","ऊपर से एक चुनें। CRM में इसी हिसाब से अलग दिखता है।"],
+"Mobile":["","മൊബൈൽ","मोबाइल"],
+"Location":["","സ്ഥലം","स्थान"],
+"GST number (optional)":["","GST നമ്പർ (നിർബന്ധമില്ല)","GST नंबर (वैकल्पिक)"],
+"Agent name":["","ഏജന്റിന്റെ പേര്","एजेंट का नाम"],
+"In-house profile":["","ഇൻ-ഹൗസ് പ്രൊഫൈൽ","इन-हाउस प्रोफ़ाइल"],
+"Customer name":["","കസ്റ്റമറുടെ പേര്","ग्राहक का नाम"],
+"Phone (optional)":["","ഫോൺ (നിർബന്ധമില്ല)","फ़ोन (वैकल्पिक)"],
+"Location / Site":["","സ്ഥലം / സൈറ്റ്","स्थान / साइट"],
+"Email (optional)":["","ഇമെയിൽ (നിർബന്ധമില്ല)","ईमेल (वैकल्पिक)"],
+"Item":["","ഐറ്റം","आइटम"],
+"Catalog drawing":["","കാറ്റലോഗ് ഡ്രോയിങ്","कैटलॉग ड्रॉइंग"],
+"3D ചിത്രം":["3D picture","","3D चित्र"],
+"വിരൽ വശത്തേക്ക് നീക്കി ചിത്രം തിരിക്കാം.":["Swipe sideways to turn the picture.","","तस्वीर घुमाने के लिए उँगली बगल में खिसकाएँ।"],
+"Product":["","പ്രൊഡക്റ്റ്","उत्पाद"],
+"Design":["","ഡിസൈൻ","डिज़ाइन"],
+"കള്ളി (വീതിയിൽ)":["Panes (across width)","","पल्ले (चौड़ाई में)"],
+"കള്ളി (ഉയരത്തിൽ)":["Panes (across height)","","पल्ले (ऊँचाई में)"],
+"Width":["","വീതി","चौड़ाई"],
+"Height":["","ഉയരം","ऊँचाई"],
+"Unit":["","യൂണിറ്റ്","इकाई"],
+"Quantity":["","എണ്ണം","मात्रा"],
+"Finish":["","ഫിനിഷ്","फ़िनिश"],
+"Solid Colour":["","സോളിഡ് നിറം","सॉलिड रंग"],
+"Wooden Texture":["","വുഡൻ ടെക്സ്ചർ","लकड़ी का टेक्सचर"],
+"Colour":["","നിറം","रंग"],
+"Check type":["","ചെക്ക് ടൈപ്പ്","चेक प्रकार"],
+"Grill":["","ഗ്രിൽ","ग्रिल"],
+"ഒരെണ്ണം മാത്രം തിരഞ്ഞെടുക്കാം.":["Choose only one.","","सिर्फ़ एक चुन सकते हैं।"],
+"Features":["","ഫീച്ചറുകൾ","विशेषताएँ"],
+"Add item":["","ഐറ്റം ചേർക്കുക","आइटम जोड़ें"],
+"Cancel edit":["","എഡിറ്റ് റദ്ദാക്കുക","बदलाव रद्द करें"],
+"New quotation":["","പുതിയ ക്വട്ടേഷൻ","नया कोटेशन"],
+"Price category":["","വില വിഭാഗം","कीमत श्रेणी"],
+"Dealer Pro (base price)":["","ഡീലർ പ്രോ (അടിസ്ഥാന വില)","डीलर प्रो (मूल कीमत)"],
+"Dealer (base + 5%)":["","ഡീലർ (അടിസ്ഥാനം + 5%)","डीलर (मूल + 5%)"],
+"Customer (base + 15% to 20%)":["","കസ്റ്റമർ (അടിസ്ഥാനം + 15% മുതൽ 20%)","ग्राहक (मूल + 15% से 20%)"],
+"Special pricing":["","പ്രത്യേക വില","विशेष कीमत"],
+"Markup %":["","മാർക്കപ്പ് %","मार्कअप %"],
+"Discount":["","ഡിസ്കൗണ്ട്","छूट"],
+"Discount type":["","ഡിസ്കൗണ്ട് തരം","छूट का प्रकार"],
+"Incentive (optional)":["","ഇൻസെന്റീവ് (നിർബന്ധമില്ല)","इंसेंटिव (वैकल्पिक)"],
+"Incentive type":["","ഇൻസെന്റീവ് തരം","इंसेंटिव का प्रकार"],
+"Next follow-up":["","അടുത്ത ഫോളോ-അപ്പ്","अगला फ़ॉलो-अप"],
+"Remarks":["","റിമാർക്സ്","टिप्पणी"],
+"Total area":["","ആകെ വിസ്തീർണ്ണം","कुल क्षेत्रफल"],
+"Subtotal (incl. GST)":["","ഉപമൊത്തം (GST ഉൾപ്പെടെ)","उप-योग (GST सहित)"],
+"Incentive":["","ഇൻസെന്റീവ്","इंसेंटिव"],
+"Taxable value":["","നികുതി ബാധകമായ തുക","कर योग्य राशि"],
+"Total":["","ആകെ","कुल"],
+"Save quotation":["","ക്വട്ടേഷൻ സേവ് ചെയ്യുക","कोटेशन सेव करें"],
+"Share PDF (WhatsApp)":["","PDF ഷെയർ ചെയ്യുക (WhatsApp)","PDF शेयर करें (WhatsApp)"],
+"Download PDF":["","PDF ഡൗൺലോഡ് ചെയ്യുക","PDF डाउनलोड करें"],
+"⏰ Reminder":["","⏰ റിമൈൻഡർ","⏰ रिमाइंडर"],
+"New":["","പുതിയത്","नया"],
+"Save the quotation first, then share or download.":["","ആദ്യം ക്വട്ടേഷൻ സേവ് ചെയ്യുക, പിന്നെ ഷെയർ അല്ലെങ്കിൽ ഡൗൺലോഡ്.","पहले कोटेशन सेव करें, फिर शेयर या डाउनलोड करें।"],
+"Quotations":["","ക്വട്ടേഷനുകൾ","कोटेशन"],
+"Filters":["","ഫിൽട്ടറുകൾ","फ़िल्टर"],
+"Category":["","വിഭാഗം","श्रेणी"],
+"All":["","എല്ലാം","सभी"],
+"Dealer / profile / customer":["","ഡീലർ / പ്രൊഫൈൽ / കസ്റ്റമർ","डीलर / प्रोफ़ाइल / ग्राहक"],
+"Status":["","സ്റ്റാറ്റസ്","स्थिति"],
+"Follow-up":["","ഫോളോ-അപ്പ്","फ़ॉलो-अप"],
+"Today":["","ഇന്ന്","आज"],
+"Overdue":["","സമയം കഴിഞ്ഞവ","समय निकल चुका"],
+"Upcoming":["","വരാനുള്ളവ","आने वाले"],
+"Pending for update":["","അപ്ഡേറ്റ് ബാക്കി","अपडेट बाकी"],
+"Long pending":["","ഏറെ നാളായി ബാക്കി","लंबे समय से बाकी"],
+"Approval / discount request":["","അപ്രൂവൽ / ഡിസ്കൗണ്ട് അപേക്ഷ","मंज़ूरी / छूट अनुरोध"],
+"Follow-up date":["","ഫോളോ-അപ്പ് തീയതി","फ़ॉलो-अप तारीख़"],
+"Quotation from":["","ക്വട്ടേഷൻ: ഈ തീയതി മുതൽ","कोटेशन: इस तारीख़ से"],
+"Quotation to":["","ക്വട്ടേഷൻ: ഈ തീയതി വരെ","कोटेशन: इस तारीख़ तक"],
+"Show all":["","എല്ലാം കാണിക്കുക","सब दिखाएँ"],
+"Dealer basic price, ₹ per sq.ft":["","ഡീലർ അടിസ്ഥാന വില, ₹ ഒരു sq.ft-ന്","डीलर मूल कीमत, ₹ प्रति sq.ft"],
+"✓ ഒഴിവാക്കിയാൽ quotation-ൽ വരില്ല. × അമർത്തിയാൽ പൂർണ്ണമായി പോകും.":["Unticked items are left out of quotations. × removes them completely.","","✓ हटाएँ तो कोटेशन में नहीं आएगा। × दबाएँ तो पूरी तरह हट जाएगा।"],
+"Same picture style for all products":["","എല്ലാ പ്രൊഡക്റ്റിനും ഒരേ ചിത്ര ശൈലി","सभी उत्पादों के लिए एक जैसी चित्र शैली"],
+"Add product":["","പ്രൊഡക്റ്റ് ചേർക്കുക","उत्पाद जोड़ें"],
+"Features, ₹":["","ഫീച്ചറുകൾ, ₹","विशेषताएँ, ₹"],
+"Add feature":["","ഫീച്ചർ ചേർക്കുക","विशेषता जोड़ें"],
+"പുതിയ feature എല്ലാ products-ലും വരും. വേണ്ടാത്ത product-ൽ നിന്ന് അതിന്റെ \"Features\" തുറന്ന് ഒഴിവാക്കാം.":["A new feature shows in all products. To remove it from one, open that product's \"Features\".","","नई विशेषता सभी उत्पादों में आएगी। जिस उत्पाद में न चाहिए, उसका \"विशेषताएँ\" खोलकर हटाएँ।"],
+"Glass, ₹ per sq.ft":["","ഗ്ലാസ്, ₹ ഒരു sq.ft-ന്","ग्लास, ₹ प्रति sq.ft"],
+"വില ഒഴിച്ചിട്ടാൽ മുകളിലെ \"Glass\" നിരക്ക് എടുക്കും.":["If the price is left empty, the \"Glass\" rate above is used.","","कीमत खाली छोड़ें तो ऊपर की \"Glass\" दर लगेगी।"],
+"Thickness (mm), comma ഇട്ട് എഴുതുക":["Thickness (mm), separated by commas","","मोटाई (mm), कॉमा लगाकर लिखें"],
+"Add glass type":["","ഗ്ലാസ് തരം ചേർക്കുക","ग्लास प्रकार जोड़ें"],
+"Quotation and PDF":["","ക്വട്ടേഷനും PDF-ഉം","कोटेशन और PDF"],
+"Save prices":["","വിലകൾ സേവ് ചെയ്യുക","कीमतें सेव करें"],
+"പഴയ quotation-കളിലെ വില മാറില്ല.":["Prices in old quotations don't change.","","पुराने कोटेशन की कीमत नहीं बदलेगी।"],
+"Theme":["","തീം","थीम"],
+"Done":["","കഴിഞ്ഞു","हो गया"],
+"+ പുതിയ customer":["+ New customer","","+ नया ग्राहक"],
+"Select":["","തിരഞ്ഞെടുക്കുക","चुनें"],
+"തിരഞ്ഞെടുക്കുക":["Select","","चुनें"],
+"Custom (കള്ളി താഴെ തിരഞ്ഞെടുക്കുക)":["Custom (choose panes below)","","कस्टम (नीचे पल्ले चुनें)"],
+"Edit":["","എഡിറ്റ്","बदलें"],
+"Remove":["","നീക്കം ചെയ്യുക","हटाएँ"],
+"അളവ് നൽകി Add item അമർത്തുക. ഒരു quotation-ൽ പല products ചേർക്കാം.":["Enter the size and tap Add item. One quotation can have many products.","","माप डालकर \"आइटम जोड़ें\" दबाएँ। एक कोटेशन में कई उत्पाद जोड़ सकते हैं।"],
+"{} – quantity (per item)":["","{} – എണ്ണം (ഓരോ ഐറ്റത്തിനും)","{} – मात्रा (प्रति आइटम)"],
+"Glass type":["","ഗ്ലാസ് തരം","ग्लास प्रकार"],
+"Thickness":["","കനം","मोटाई"],
+"Classic Model":["","ക്ലാസിക് മോഡൽ","क्लासिक मॉडल"],
+"അധിക വില ഇല്ല":["No extra price","","कोई अतिरिक्त कीमत नहीं"],
+"New category":["","പുതിയ വിഭാഗം","नई श्रेणी"],
+"Price ₹":["","വില ₹","कीमत ₹"],
+"Margin":["","മാർജിൻ","मार्जिन"],
+"Uses the Customer % range set under Dealer basic.":["","\"ഡീലർ അടിസ്ഥാനം\" എന്നതിന് താഴെ വെച്ച കസ്റ്റമർ % പരിധി ഉപയോഗിക്കും.","\"डीलर मूल\" के नीचे तय ग्राहक % सीमा लागू होती है।"],
+"% added to Dealer basic price":["","ഡീലർ അടിസ്ഥാന വിലയോട് ചേർക്കുന്ന %","डीलर मूल कीमत में जोड़ा जाने वाला %"],
+"Delete this category":["","ഈ വിഭാഗം ഡിലീറ്റ് ചെയ്യുക","यह श्रेणी हटाएँ"],
+"ഈ product വരേണ്ട categories":["Categories this product appears in","","यह उत्पाद किन श्रेणियों में दिखे"],
+"ചിത്രം ഏതുപോലെ":["Picture style","","तस्वीर कैसी हो"],
+"ഈ product-ൽ വരേണ്ട features":["Features for this product","","इस उत्पाद में कौन-सी विशेषताएँ दिखें"],
+"എല്ലാം":["All","","सब"],
+"ഒന്നുമില്ല":["None","","कोई नहीं"],
+"Grill ലിസ്റ്റിൽ (ഒന്നു മാത്രം തിരഞ്ഞെടുക്കാവുന്നത്)":["In the Grill list (only one can be chosen)","","ग्रिल सूची में (सिर्फ़ एक चुन सकते हैं)"],
+"Follow-up {}{}":["","ഫോളോ-അപ്പ് {}{}","फ़ॉलो-अप {}{}"],
+"Approval pending":["","അപ്രൂവൽ ബാക്കി","मंज़ूरी बाकी"],
+"Discount request":["","ഡിസ്കൗണ്ട് അപേക്ഷ","छूट अनुरोध"],
+"Restore":["","തിരിച്ചെടുക്കുക","वापस लाएँ"],
+"Details / Update":["","വിവരങ്ങൾ / അപ്ഡേറ്റ്","विवरण / अपडेट"],
+"Payments":["","പേയ്‌മെന്റുകൾ","भुगतान"],
+"Order amount":["","ഓർഡർ തുക","ऑर्डर राशि"],
+"Received":["","ലഭിച്ചത്","प्राप्त"],
+"Balance":["","ബാക്കി","बकाया"],
+"Extra received":["","അധികം ലഭിച്ചത്","अतिरिक्त प्राप्त"],
+"Amount ₹":["","തുക ₹","राशि ₹"],
+"Date":["","തീയതി","तारीख़"],
+"Type":["","തരം","प्रकार"],
+"Method":["","രീതി","तरीका"],
+"Reference / note":["","റഫറൻസ് / കുറിപ്പ്","संदर्भ / नोट"],
+"Add payment":["","പേയ്‌മെന്റ് ചേർക്കുക","भुगतान जोड़ें"],
+"Back":["","തിരികെ","वापस"],
+"Approve ({}%)":["","അപ്രൂവ് ചെയ്യുക ({}%)","मंज़ूर करें ({}%)"],
+"Admin approval pending":["","അഡ്മിൻ അപ്രൂവൽ ബാക്കി","एडमिन मंज़ूरी बाकी"],
+"Job {}":["","ജോബ് {}","जॉब {}"],
+"Make order":["","ഓർഡർ ആക്കുക","ऑर्डर बनाएँ"],
+"Revise":["","പുതുക്കിയ പതിപ്പ്","संशोधन करें"],
+"New for this lead":["","ഈ ലീഡിന് പുതിയത്","इस लीड के लिए नया"],
+"Same lead":["","ഇതേ ലീഡ്","इसी लीड के"],
+"Update status":["","സ്റ്റാറ്റസ് അപ്ഡേറ്റ് ചെയ്യുക","स्थिति अपडेट करें"],
+"Advance amount ₹":["","അഡ്വാൻസ് തുക ₹","अग्रिम राशि ₹"],
+"Payment date":["","പേയ്‌മെന്റ് തീയതി","भुगतान तारीख़"],
+"Payment reference":["","പേയ്‌മെന്റ് റഫറൻസ്","भुगतान संदर्भ"],
+"Date and time (ഒഴിച്ചിട്ടാൽ ഇപ്പോഴത്തെ സമയം)":["Date and time (empty means now)","","तारीख़ और समय (खाली छोड़ें तो अभी का समय)"],
+"Save update":["","അപ്ഡേറ്റ് സേവ് ചെയ്യുക","अपडेट सेव करें"],
+"By {}":["","ചെയ്തത്: {}","{} द्वारा"],
+"History":["","ഹിസ്റ്ററി","इतिहास"],
+"Advance {}, {}{}":["","അഡ്വാൻസ് {}, {}{}","अग्रिम {}, {}{}"],
+"Next follow-up {}":["","അടുത്ത ഫോളോ-അപ്പ് {}","अगला फ़ॉलो-अप {}"],
+"ഇതുവരെ update ഇല്ല.":["No updates yet.","","अभी तक कोई अपडेट नहीं।"],
+"Discount request: {}":["","ഡിസ്കൗണ്ട് അപേക്ഷ: {}","छूट अनुरोध: {}"],
+"Admin-ന്റെ തീരുമാനം കാത്തിരിക്കുന്നു. PDF-ൽ ഇപ്പോൾ discount വരില്ല.":["Waiting for Admin. The PDF doesn't show the discount yet.","","एडमिन के फ़ैसले का इंतज़ार है। PDF में अभी छूट नहीं आएगी।"],
+"കാരണം":["Reason","","कारण"],
+"Nothing selected.":["","ഒന്നും തിരഞ്ഞെടുത്തിട്ടില്ല.","कुछ नहीं चुना गया।"],
+"Quoted":["","ക്വോട്ട് ചെയ്തത്","कोट किया गया"],
+"Order won":["","ഓർഡർ ലഭിച്ചത്","ऑर्डर मिले"],
+"Incentives":["","ഇൻസെന്റീവുകൾ","इंसेंटिव"],
+"No incentive in this period.":["","ഈ കാലയളവിൽ ഇൻസെന്റീവ് ഇല്ല.","इस अवधि में कोई इंसेंटिव नहीं।"],
+"Close":["","അടയ്ക്കുക","बंद करें"],
+"Admin":["","അഡ്മിൻ","एडमिन"],
+"{}Incentives":["","{}ഇൻസെന്റീവുകൾ","{}इंसेंटिव"],
+"Quotes":["","ക്വട്ടേഷനുകൾ","कोटेशन"],
+"Value":["","മൂല്യം","मूल्य"],
+"Orders":["","ഓർഡറുകൾ","ऑर्डर"],
+"Conv.":["","കൺവേർഷൻ","कन्वर्शन"],
+"ഇതുവരെ വിവരങ്ങളില്ല.":["No data yet.","","अभी तक कोई जानकारी नहीं।"],
+"Edit details":["","വിവരങ്ങൾ എഡിറ്റ് ചെയ്യുക","विवरण बदलें"],
+"No data for this period.":["","ഈ കാലയളവിൽ വിവരങ്ങളില്ല.","इस अवधि का कोई डेटा नहीं।"],
+"Closed":["","ക്ലോസ് ചെയ്തു","बंद"],
+"Order കിട്ടി":["Order won","","ऑर्डर मिला"],
+"Order കിട്ടിയില്ല":["Order lost","","ऑर्डर नहीं मिला"],
+"Details":["","വിവരങ്ങൾ","विवरण"],
+"ഈ തിരഞ്ഞെടുപ്പിൽ quotation ഇല്ല.":["No quotation in this selection.","","इस चयन में कोई कोटेशन नहीं है।"],
+"Show all {}":["","എല്ലാം കാണിക്കുക {}","सब दिखाएँ {}"],
+"New quotation{}":["","പുതിയ ക്വട്ടേഷൻ{}","नया कोटेशन{}"],
+"Price":["","വില","कीमत"],
+"Dealer Pro":["","ഡീലർ പ്രോ","डीलर प्रो"],
+"ഇതുവരെ ആരെയും ചേർത്തിട്ടില്ല.":["No one added yet.","","अभी तक किसी को नहीं जोड़ा।"],
+"{}: password മറന്നു":["$1: forgot password","","{}: पासवर्ड भूल गए"],
+"New password":["","പുതിയ പാസ്‌വേഡ്","नया पासवर्ड"],
+"Ignore":["","അവഗണിക്കുക","अनदेखा करें"],
+"Password:":["","പാസ്‌വേഡ്:","पासवर्ड:"],
+"Can approve':'')}":["","അപ്രൂവ് ചെയ്യാം","मंज़ूरी दे सकता है"],
+"Super Admin":["","സൂപ്പർ അഡ്മിൻ","सुपर एडमिन"],
+"Only this person: {}":["","ഈ വ്യക്തിക്ക് മാത്രം: {}","सिर्फ़ इस व्यक्ति के लिए: {}"],
+"Edit / password":["","എഡിറ്റ് / പാസ്‌വേഡ്","बदलें / पासवर्ड"],
+"Access category":["","ആക്സസ് വിഭാഗം","अनुमति श्रेणी"],
+"No category (set individually)":["","വിഭാഗമില്ല (വ്യക്തിഗതമായി സെറ്റ് ചെയ്യുക)","कोई श्रेणी नहीं (अलग से सेट करें)"],
+"A category fills in the access below. Anything you change here applies to this person only.":["","വിഭാഗം തിരഞ്ഞെടുത്താൽ താഴെയുള്ള ആക്സസ് പൂരിപ്പിക്കും. ഇവിടെ വരുത്തുന്ന മാറ്റം ഈ വ്യക്തിക്ക് മാത്രം.","श्रेणी चुनने पर नीचे की अनुमति भर जाती है। यहाँ किया बदलाव सिर्फ़ इस व्यक्ति पर लागू होगा।"],
+"Access categories":["","ആക്സസ് വിഭാഗങ്ങൾ","अनुमति श्रेणियाँ"],
+"Set access once (Manager, Labour…), then add people to it.":["","ആക്സസ് ഒരിക്കൽ സെറ്റ് ചെയ്യുക (Manager, Labour…), പിന്നെ ആളുകളെ ചേർക്കുക.","अनुमति एक बार सेट करें (Manager, Labour…), फिर लोग जोड़ें।"],
+"Edit / add people":["","എഡിറ്റ് / ആളുകളെ ചേർക്കുക","बदलें / लोग जोड़ें"],
+"Delete":["","ഡിലീറ്റ്","हटाएँ"],
+"+ New category":["","+ പുതിയ വിഭാഗം","+ नई श्रेणी"],
+"Category name":["","വിഭാഗത്തിന്റെ പേര്","श्रेणी का नाम"],
+"People in this category":["","ഈ വിഭാഗത്തിലെ ആളുകൾ","इस श्रेणी के लोग"],
+"(now {})":["","(ഇപ്പോൾ {})","(अभी {})"],
+"No staff users yet.":["","സ്റ്റാഫ് യൂസേഴ്സ് ഇതുവരെ ഇല്ല.","अभी कोई स्टाफ़ यूज़र नहीं।"],
+"Save category":["","വിഭാഗം സേവ് ചെയ്യുക","श्रेणी सेव करें"],
+"+ പുതിയ പേര്":["+ New name","","+ नया नाम"],
+"New name":["","പുതിയ പേര്","नया नाम"],
+"Email{}":["","ഇമെയിൽ{}","ईमेल{}"],
+"Username":["","യൂസർനെയിം","यूज़रनेम"],
+"Password{}":["","പാസ്‌വേഡ്{}","पासवर्ड{}"],
+"നിങ്ങളുടെ Admin password (password മാറ്റാനും പുതിയ user-നും)":["Your Admin password (to change passwords and add users)","","आपका एडमिन पासवर्ड (पासवर्ड बदलने और नए यूज़र के लिए)"],
+"Assigned to:":["","ചുമതല:","ज़िम्मेदार:"],
+"Stages":["","ഘട്ടങ്ങൾ","चरण"],
+"Drawing & details":["","ഡ്രോയിങ്ങും വിവരങ്ങളും","ड्रॉइंग और विवरण"],
+"Material":["","മെറ്റീരിയൽ","सामग्री"],
+"Used":["","ഉപയോഗിച്ചത്","इस्तेमाल"],
+"Waste":["","വേസ്റ്റ്","बर्बादी"],
+"Other":["","മറ്റുള്ളവ","अन्य"],
+"Consumable":["","കൺസ്യൂമബിൾ","उपभोग्य"],
+"Used qty":["","ഉപയോഗിച്ച അളവ്","इस्तेमाल मात्रा"],
+"Waste qty":["","വേസ്റ്റ് അളവ്","बर्बाद मात्रा"],
+"Total used for this order":["","ഈ ഓർഡറിന് ആകെ ഉപയോഗിച്ചത്","इस ऑर्डर में कुल इस्तेमाल"],
+"Download material data":["","മെറ്റീരിയൽ ഡാറ്റ ഡൗൺലോഡ് ചെയ്യുക","सामग्री डेटा डाउनलोड करें"],
+"മറ്റൊരാൾ (പുതിയ പേര്)":["Someone else (new name)","","कोई और (नया नाम)"],
+"Received by":["","റിസീവ് ചെയ്തത്","किसने रिसीव किया"],
+"Mobile number (optional)":["","മൊബൈൽ നമ്പർ (നിർബന്ധമില്ല)","मोबाइल नंबर (वैकल्पिक)"],
+"Order details":["","ഓർഡർ വിവരങ്ങൾ","ऑर्डर का विवरण"],
+"Completed":["","പൂർത്തിയായി","पूरा हुआ"],
+"Pending":["","ബാക്കി","लंबित"],
+"Now in":["","ഇപ്പോൾ ഉള്ളത്","अभी कहाँ"],
+"Pieces":["","പീസുകൾ","पीस"],
+"Receive selected ({})":["","തിരഞ്ഞെടുത്തവ റിസീവ് ചെയ്യുക ({})","चुने हुए रिसीव करें ({})"],
+"Sales verification":["","സെയിൽസ് വെരിഫിക്കേഷൻ","सेल्स सत्यापन"],
+"Approve ചെയ്താലേ order അടുത്ത stage-ലേക്ക് പോകൂ.":["The order moves to the next stage only after approval.","","मंज़ूरी के बाद ही ऑर्डर अगले चरण में जाएगा।"],
+"Remarks (തിരിച്ചയക്കുമ്പോൾ നിർബന്ധം)":["Remarks (required when sending back)","","टिप्पणी (वापस भेजते समय ज़रूरी)"],
+"Approve":["","അപ്രൂവ് ചെയ്യുക","मंज़ूर करें"],
+"Send back":["","തിരിച്ചയക്കുക","वापस भेजें"],
+"Approval കാത്തിരിക്കുന്നു.":["Waiting for approval.","","मंज़ूरी का इंतज़ार है।"],
+"Quotation":["","ക്വട്ടേഷൻ","कोटेशन"],
+"Work order PDF":["","വർക്ക് ഓർഡർ PDF","वर्क ऑर्डर PDF"],
+"Quotation PDF":["","ക്വട്ടേഷൻ PDF","कोटेशन PDF"],
+"Delivery date":["","ഡെലിവറി തീയതി","डिलीवरी तारीख़"],
+"approval pending":["","അപ്രൂവൽ ബാക്കി","मंज़ूरी बाकी"],
+"Not received: '+nr+'":["","റിസീവ് ചെയ്യാത്തത്: '+nr+'","रिसीव नहीं हुए: '+nr+'"],
+"Download all material data":["","എല്ലാ മെറ്റീരിയൽ ഡാറ്റയും ഡൗൺലോഡ് ചെയ്യുക","सारा सामग्री डेटा डाउनलोड करें"],
+"Department summary":["","ഡിപ്പാർട്ട്മെന്റ് സംഗ്രഹം","विभाग सारांश"],
+"Not received: {}":["","റിസീവ് ചെയ്യാത്തത്: {}","रिसीव नहीं हुए: {}"],
+"Quick":["","ക്വിക്ക്","क्विक"],
+"Closed ആയി കണക്കാക്കുക":["Count as Closed","","बंद माना जाए"],
+"Approval only (Receive ഇല്ല)":["Approval only (no Receive)","","सिर्फ़ मंज़ूरी (रिसीव नहीं)"],
+"നിർബന്ധം":["Required","","ज़रूरी"],
+"Required":["","നിർബന്ധം","ज़रूरी"],
+"Field name":["","ഫീൽഡിന്റെ പേര്","फ़ील्ड का नाम"],
+"Choices (only for Choice list, separated by commas)":["","ചോയ്സുകൾ (Choice list-ന് മാത്രം, കോമ ഇട്ട്)","विकल्प (सिर्फ़ Choice list के लिए, कॉमा से अलग)"],
+"Your password":["","നിങ്ങളുടെ പാസ്‌വേഡ്","आपका पासवर्ड"],
+"Confirm":["","സ്ഥിരീകരിക്കുക","पुष्टि करें"],
+"Add category":["","വിഭാഗം ചേർക്കുക","श्रेणी जोड़ें"],
+"Confirm order":["","ഓർഡർ ഉറപ്പിക്കുക","ऑर्डर पक्का करें"],
+"Already received: {}":["","ഇതിനകം ലഭിച്ചത്: {}","पहले से प्राप्त: {}"],
+"{} ₹ (if any)":["","{} ₹ (ഉണ്ടെങ്കിൽ)","{} ₹ (अगर हो)"],
+"Paid by":["","പണം നൽകിയ രീതി","भुगतान का तरीका"],
+"Expected delivery date *":["","പ്രതീക്ഷിക്കുന്ന ഡെലിവറി തീയതി *","अनुमानित डिलीवरी तारीख़ *"],
+"No leads yet.":["","ഇതുവരെ ലീഡുകൾ ഇല്ല.","अभी कोई लीड नहीं।"],
+"Show all ({})":["","എല്ലാം കാണിക്കുക ({})","सब दिखाएँ ({})"],
+"Leads":["","ലീഡുകൾ","लीड"],
+"Add lead":["","ലീഡ് ചേർക്കുക","लीड जोड़ें"],
+"Search":["","തിരയുക","खोजें"],
+"Save lead":["","ലീഡ് സേവ് ചെയ്യുക","लीड सेव करें"],
+"Create quotation":["","ക്വട്ടേഷൻ ഉണ്ടാക്കുക","कोटेशन बनाएँ"],
+"New salesperson":["","പുതിയ സെയിൽസ്‌പേഴ്സൺ","नया सेल्सपर्सन"],
+"New profile":["","പുതിയ പ്രൊഫൈൽ","नया प्रोफ़ाइल"],
+"Name, mobile, quotation or lead number":["","പേര്, മൊബൈൽ, ക്വട്ടേഷൻ അല്ലെങ്കിൽ ലീഡ് നമ്പർ","नाम, मोबाइल, कोटेशन या लीड नंबर"],
+"{} price type":["","{} വില തരം","{} कीमत का प्रकार"],
+"Active":["","സജീവം","सक्रिय"],
+"Product name":["","പ്രൊഡക്റ്റിന്റെ പേര്","उत्पाद का नाम"],
+"Remove {}":["","{} നീക്കം ചെയ്യുക","{} हटाएँ"],
+"Feature name":["","ഫീച്ചറിന്റെ പേര്","विशेषता का नाम"],
+"Rate":["","നിരക്ക്","दर"],
+"Charged per":["","ഈടാക്കുന്ന അടിസ്ഥാനം","किस हिसाब से"],
+"Remove feature":["","ഫീച്ചർ നീക്കം ചെയ്യുക","विशेषता हटाएँ"],
+"Remove glass type":["","ഗ്ലാസ് തരം നീക്കം ചെയ്യുക","ग्लास प्रकार हटाएँ"],
+"Status of {}":["","{} സ്റ്റാറ്റസ്","{} की स्थिति"],
+"kg, m, nos":["","kg, m, nos","kg, m, nos"],
+"Move up":["","മുകളിലേക്ക്","ऊपर करें"],
+"Move down":["","താഴേക്ക്","नीचे करें"],
+"Status name":["","സ്റ്റാറ്റസ് പേര്","स्थिति का नाम"],
+"Section name":["","സെക്ഷൻ പേര്","सेक्शन का नाम"],
+"Material name":["","മെറ്റീരിയൽ പേര്","सामग्री का नाम"],
+"Colour name":["","നിറത്തിന്റെ പേര്","रंग का नाम"],
+"New category name":["","പുതിയ വിഭാഗത്തിന്റെ പേര്","नई श्रेणी का नाम"],
+"Classic":["","ക്ലാസിക്","क्लासिक"],
+"Colourful":["","വർണ്ണാഭം","रंगीन"],
+"Colourful Dark":["","വർണ്ണാഭം ഡാർക്ക്","रंगीन डार्क"],
+"Saving…":["","സേവ് ചെയ്യുന്നു…","सेव हो रहा है…"],
+"Not saved":["","സേവ് ആയില്ല","सेव नहीं हुआ"],
+"Saved":["","സേവ് ആയി","सेव हो गया"],
+"Phone is required for Customers":["","കസ്റ്റമർക്ക് ഫോൺ നിർബന്ധം","ग्राहक के लिए फ़ोन ज़रूरी"],
+"Phone is required when adding a Dealer":["","ഡീലറെ ചേർക്കുമ്പോൾ ഫോൺ നിർബന്ധം","डीलर जोड़ते समय फ़ोन ज़रूरी"],
+"Fill salesperson from the login (do not ask)":["","സെയിൽസ്‌പേഴ്സൺ ലോഗിനിൽ നിന്ന് പൂരിപ്പിക്കുക (ചോദിക്കേണ്ട)","सेल्सपर्सन लॉगिन से भरें (न पूछें)"],
+"കള്ളികളുടെ എണ്ണം":["Number of panes","","पल्लों की संख्या"],
+"Salesperson-ന് markup മാറ്റാം":["Salesperson can change markup","","सेल्सपर्सन मार्कअप बदल सकता है"],
+"Salesperson-ന് discount request അയക്കാം":["Salesperson can send discount requests","","सेल्सपर्सन छूट अनुरोध भेज सकता है"],
+"Quotation ഉണ്ടാക്കാം":["Create quotations","","कोटेशन बना सकता है"],
+"CRM, Quotations കാണാം":["See CRM and quotations","","CRM, कोटेशन देख सकता है"],
+"എല്ലാവരുടെയും data കാണാം":["See everyone's data","","सबका डेटा देख सकता है"],
+"പുതിയ dealer ചേർക്കാം":["Add new dealers","","नया डीलर जोड़ सकता है"],
+"Production കാണാം":["See production","","प्रोडक्शन देख सकता है"],
+"Production-ൽ തുക കാണാം":["See amounts in production","","प्रोडक्शन में राशि देख सकता है"],
+"വില approve ചെയ്യാം":["Approve prices","","कीमत मंज़ूर कर सकता है"],
+"Products, prices മാറ്റാം":["Change products and prices","","उत्पाद, कीमत बदल सकता है"],
+"Team & dealers മാറ്റാം":["Change team and dealers","","Team & dealers बदल सकता है"],
+"HR: attendance, leave, employees":["","HR: അറ്റൻഡൻസ്, ലീവ്, ജീവനക്കാർ","HR: हाज़िरी, छुट्टी, कर्मचारी"],
+"Attendance tab (punch screen only)":["","അറ്റൻഡൻസ് ടാബ് (പഞ്ച് സ്ക്രീൻ മാത്രം)","हाज़िरी टैब (सिर्फ़ पंच स्क्रीन)"],
+"Make news banners":["","ന്യൂസ് ബാനർ ഉണ്ടാക്കാം","न्यूज़ बैनर बना सकता है"],
+"Production":["","പ്രൊഡക്ഷൻ","प्रोडक्शन"],
+"HR Admin":["","HR അഡ്മിൻ","HR एडमिन"],
+"Receive jobs":["","ജോബ് റിസീവ് ചെയ്യുക","जॉब रिसीव करें"],
+"Mark stage Completed":["","ഘട്ടം പൂർത്തിയായി മാർക്ക് ചെയ്യുക","चरण पूरा चिह्नित करें"],
+"Hold and Resume":["","ഹോൾഡും പുനരാരംഭവും","रोकना और फिर शुरू करना"],
+"Hand over":["","കൈമാറുക","सौंपें"],
+"ഈ salesperson-ന് dealer ഇല്ല":["This salesperson has no dealer","","इस सेल्सपर्सन का कोई डीलर नहीं"],
+"ആദ്യം salesperson തിരഞ്ഞെടുക്കുക":["Select a salesperson first","","पहले सेल्सपर्सन चुनें"],
+"+ New agent":["","+ പുതിയ ഏജന്റ്","+ नया एजेंट"],
+"+ New dealer":["","+ പുതിയ ഡീലർ","+ नया डीलर"],
+"+ New profile":["","+ പുതിയ പ്രൊഫൈൽ","+ नया प्रोफ़ाइल"],
+"ആക്കി. വില ₹":["done. Price ₹","","किया। कीमत ₹"],
+"ഈ product Wooden Texture-ൽ മാത്രമേ ഉള്ളൂ.":["This product comes only in Wooden Texture.","","यह उत्पाद सिर्फ़ Wooden Texture में है।"],
+"Wood Finish ചേർത്തു: ₹":["Wood Finish added: ₹","","Wood Finish जोड़ा: ₹"],
+"Wood Finish ഒഴിവാക്കി.":["Wood Finish removed.","","Wood Finish हटाया।"],
+"ഈ product-ന് Wooden Texture ഇല്ല. Products & prices-ൽ ചേർക്കാം.":["This product has no Wooden Texture. Add it in Products & prices.","","इस उत्पाद में Wooden Texture नहीं है। Products & prices में जोड़ सकते हैं।"],
+"Revision of":["","{} പതിപ്പ്","{} का संशोधन"],
+"+Q.lead:":["","ലീഡ്","लीड"],
+"Approved":["","അപ്രൂവ് ചെയ്തു","मंज़ूर"],
+"Discount വേണമെങ്കിൽ save ചെയ്ത ശേഷം quotation-ൽ നിന്ന് request അയക്കാം.":["For a discount, save first, then send a request from the quotation.","","छूट चाहिए तो सेव के बाद कोटेशन से अनुरोध भेज सकते हैं।"],
+"Dealer basic":["","ഡീലർ അടിസ്ഥാനം","डीलर मूल"],
+"+ Add":["","+ ചേർക്കുക","+ जोड़ें"],
+"Dealer basic + %":["","ഡീലർ അടിസ്ഥാനം + %","डीलर मूल + %"],
+"Separate price list":["","പ്രത്യേക വില ലിസ്റ്റ്","अलग कीमत सूची"],
+"Same as":["","ഇതുപോലെ:","इसके जैसा"],
+"Categories, features, ചിത്രം":["Categories, features, picture","","श्रेणियाँ, विशेषताएँ, चित्र"],
+"Deleted":["","ഡിലീറ്റ് ചെയ്തവ","हटाए गए"],
+"No name":["","പേരില്ല","बिना नाम"],
+"Save ചെയ്യുന്ന quotation-കൾ ഇവിടെ കാണാം.":["Saved quotations appear here.","","सेव किए गए कोटेशन यहाँ दिखेंगे।"],
+"Customer:":["","കസ്റ്റമർ:","ग्राहक:"],
+"Advance":["","അഡ്വാൻസ്","अग्रिम"],
+"Fully paid":["","മുഴുവൻ അടച്ചു","पूरा भुगतान"],
+"Part paid":["","ഭാഗികമായി അടച്ചു","आंशिक भुगतान"],
+"Not paid":["","അടച്ചിട്ടില്ല","भुगतान नहीं"],
+"Part payment":["","ഭാഗിക പേയ്‌മെന്റ്","आंशिक भुगतान"],
+"Bank transfer":["","ബാങ്ക് ട്രാൻസ്ഫർ","बैंक ट्रांसफ़र"],
+"Cheque":["","ചെക്ക്","चेक"],
+"Card":["","കാർഡ്","कार्ड"],
+"Enter the amount received.":["","ലഭിച്ച തുക നൽകുക.","प्राप्त राशि डालें।"],
+"Payment received:":["","പേയ്‌മെന്റ് ലഭിച്ചു:","भुगतान मिला:"],
+"Payment entry removed":["","പേയ്‌മെന്റ് എൻട്രി നീക്കി","भुगतान प्रविष्टि हटाई"],
+"Payment saved.":["","പേയ്‌മെന്റ് സേവ് ചെയ്തു.","भुगतान सेव हुआ।"],
+"Save ആയില്ല. Internet-ഉം permission-ഉം നോക്കുക.":["Not saved. Check internet and permission.","","सेव नहीं हुआ। इंटरनेट और अनुमति जाँचें।"],
+"Request പിൻവലിക്കുക":["Withdraw request","","अनुरोध वापस लें"],
+"Discount മാറ്റുക":["Change discount","","छूट बदलें"],
+"Discount നൽകുക":["Give discount","","छूट दें"],
+"പുതിയ discount request":["New discount request","","नया छूट अनुरोध"],
+"Discount request:":["","ഡിസ്കൗണ്ട് അപേക്ഷ:","छूट अनुरोध:"],
+"Save discount":["","ഡിസ്കൗണ്ട് സേവ് ചെയ്യുക","छूट सेव करें"],
+"Reject":["","നിരസിക്കുക","अस्वीकार करें"],
+"Admin-ന് അയക്കുക":["Send to Admin","","एडमिन को भेजें"],
+"ഇപ്പോൾ":["Now","","अभी"],
+"→ discount കഴിഞ്ഞ്":["→ after discount","","→ छूट के बाद"],
+"(GST ഉൾപ്പെടെ)":["(incl. GST)","","(GST सहित)"],
+"Discount എത്രയെന്ന് നൽകുക.":["Enter the discount.","","छूट कितनी है, डालें।"],
+"Discount approved:":["","ഡിസ്കൗണ്ട് അപ്രൂവ് ചെയ്തു:","छूट मंज़ूर:"],
+"Discount:":["","ഡിസ്കൗണ്ട്:","छूट:"],
+"Discount save ചെയ്തു.":["Discount saved.","","छूट सेव हुई।"],
+"Request നിരസിച്ചു.":["Request rejected.","","अनुरोध अस्वीकार किया।"],
+"Request പിൻവലിച്ചു.":["Request withdrawn.","","अनुरोध वापस लिया।"],
+"Ready to deliver":["","ഡെലിവറിക്ക് റെഡി","डिलीवरी के लिए तैयार"],
+"Delivered this month":["","ഈ മാസം ഡെലിവർ ചെയ്തത്","इस महीने डिलीवर"],
+"On hold":["","ഹോൾഡിൽ","रुका हुआ"],
+"People":["","ആളുകൾ","लोग"],
+"Money":["","പണം","पैसा"],
+"Sales":["","വിൽപ്പന","बिक्री"],
+"Save ആയില്ല. Admin permission വേണം.":["Not saved. Admin permission is needed.","","सेव नहीं हुआ। एडमिन अनुमति चाहिए।"],
+"This record is no longer available.":["","ഈ റെക്കോർഡ് ഇനി ലഭ്യമല്ല.","यह रिकॉर्ड अब उपलब्ध नहीं है।"],
+"Products & prices":["","പ്രൊഡക്റ്റുകളും വിലയും","उत्पाद और कीमत"],
+"Team & dealers":["","ടീമും ഡീലർമാരും","टीम और डीलर"],
+"Approval / discount":["","അപ്രൂവൽ / ഡിസ്കൗണ്ട്","मंज़ूरी / छूट"],
+"Enquiries":["","അന്വേഷണങ്ങൾ","पूछताछ"],
+"Total value":["","ആകെ മൂല്യം","कुल मूल्य"],
+"Advance received":["","അഡ്വാൻസ് ലഭിച്ചു","अग्रिम प्राप्त"],
+"Confirmed orders":["","ഉറപ്പിച്ച ഓർഡറുകൾ","पक्के ऑर्डर"],
+"Conversion":["","കൺവേർഷൻ","कन्वर्शन"],
+"Active jobs":["","സജീവ ജോബുകൾ","चालू जॉब"],
+"Production value":["","പ്രൊഡക്ഷൻ മൂല്യം","प्रोडक्शन मूल्य"],
+"Payments received":["","ലഭിച്ച പേയ്‌മെന്റുകൾ","प्राप्त भुगतान"],
+"Balance pending":["","കിട്ടാനുള്ള ബാക്കി","बकाया राशि"],
+"GST number":["","GST നമ്പർ","GST नंबर"],
+"Delete customer":["","കസ്റ്റമറെ ഡിലീറ്റ് ചെയ്യുക","ग्राहक हटाएँ"],
+"Order value":["","ഓർഡർ മൂല്യം","ऑर्डर मूल्य"],
+"Leads added":["","ചേർത്ത ലീഡുകൾ","जोड़े गए लीड"],
+"Quoted value":["","ക്വോട്ട് ചെയ്ത മൂല്യം","कोट किया मूल्य"],
+"By staff":["","സ്റ്റാഫ് തിരിച്ച്","स्टाफ़ अनुसार"],
+"By week":["","ആഴ്ച തിരിച്ച്","हफ़्ते अनुसार"],
+"Amount":["","തുക","राशि"],
+"Yes":["","അതെ","हाँ"],
+"No":["","ഇല്ല","नहीं"],
+"ഉണ്ടാക്കിയ quotations":["Quotations made","","बनाए गए कोटेशन"],
+"ഈ account നിർത്തിവെച്ചിരിക്കുന്നു. Admin-നെ ബന്ധപ്പെടുക.":["This account is stopped. Contact your Admin.","","यह खाता रोका गया है। एडमिन से संपर्क करें।"],
+"Internet ഇല്ല.":["No internet.","","इंटरनेट नहीं है।"],
+"Server കിട്ടിയില്ല.":["Can't reach the server.","","सर्वर से संपर्क नहीं हुआ।"],
+"Login ആയില്ല. വീണ്ടും ശ്രമിക്കുക.":["Login failed. Try again.","","लॉगिन नहीं हुआ। फिर कोशिश करें।"],
+"ഉണ്ടാക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.":["Couldn't create it. Try again.","","नहीं बन पाया। फिर कोशिश करें।"],
+"Password request:":["","പാസ്‌വേഡ് അപേക്ഷ:","पासवर्ड अनुरोध:"],
+"Username ശരിയായി നൽകുക.":["Enter a valid username.","","यूज़रनेम सही डालें।"],
+"ഈ email-ൽ Admin account ഉണ്ടെങ്കിൽ code വരും. Spam-ഉം നോക്കുക.":["If this email has an Admin account, a code will arrive. Check Spam too.","","इस ईमेल पर एडमिन खाता है तो कोड आएगा। Spam भी देखें।"],
+"Request അയച്ചു. Admin പുതിയ password തരുന്നതുവരെ കാത്തിരിക്കുക.":["Request sent. Wait for Admin to give you a new password.","","अनुरोध भेज दिया। एडमिन के नया पासवर्ड देने तक रुकें।"],
+"അല്പം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.":["Try again after a while.","","थोड़ी देर बाद फिर कोशिश करें।"],
+"അയക്കാനായില്ല. Internet നോക്കുക.":["Couldn't send. Check the internet.","","भेज नहीं पाए। इंटरनेट जाँचें।"],
+"Password 8 അക്ഷരമെങ്കിലും വേണം.":["Password needs at least 8 characters.","","पासवर्ड कम से कम 8 अक्षर का हो।"],
+"രണ്ട് password-ഉം ഒരുപോലെയല്ല.":["The two passwords don't match.","","दोनों पासवर्ड एक जैसे नहीं हैं।"],
+"നിർത്തി":["Stopped","","रोका गया"],
+"Activate":["","സജീവമാക്കുക","सक्रिय करें"],
+"Quotations & CRM":["","ക്വട്ടേഷനും CRM-ഉം","कोटेशन और CRM"],
+"No access":["","ആക്സസ് ഇല്ല","अनुमति नहीं"],
+"View only":["","കാണാൻ മാത്രം","सिर्फ़ देखें"],
+"CRM follow-up (no new quotations)":["","CRM ഫോളോ-അപ്പ് (പുതിയ ക്വട്ടേഷൻ ഇല്ല)","CRM फ़ॉलो-अप (नया कोटेशन नहीं)"],
+"Full: quotations, follow-up, orders":["","പൂർണ്ണം: ക്വട്ടേഷൻ, ഫോളോ-അപ്പ്, ഓർഡർ","पूरा: कोटेशन, फ़ॉलो-अप, ऑर्डर"],
+"View all orders only":["","എല്ലാ ഓർഡറുകളും കാണാൻ മാത്രം","सारे ऑर्डर सिर्फ़ देखें"],
+"Work: receive, complete, hold, hand over":["","ജോലി: റിസീവ്, പൂർത്തിയാക്കൽ, ഹോൾഡ്, കൈമാറൽ","काम: रिसीव, पूरा, रोकना, सौंपना"],
+"Own attendance and leave":["","സ്വന്തം അറ്റൻഡൻസും ലീവും","अपनी हाज़िरी और छुट्टी"],
+"View all staff only":["","എല്ലാ സ്റ്റാഫിനെയും കാണാൻ മാത്രം","सारा स्टाफ़ सिर्फ़ देखें"],
+"Manage staff, attendance, leave, OT":["","സ്റ്റാഫ്, അറ്റൻഡൻസ്, ലീവ്, OT കൈകാര്യം ചെയ്യുക","स्टाफ़, हाज़िरी, छुट्टी, OT संभालें"],
+"HR Admin: also salary and settings":["","HR അഡ്മിൻ: ശമ്പളവും സെറ്റിങ്സും കൂടി","HR एडमिन: वेतन और सेटिंग भी"],
+"Change":["","മാറ്റുക","बदलें"],
+"Add dealers and agents":["","ഡീലർമാരെയും ഏജന്റുമാരെയും ചേർക്കുക","डीलर और एजेंट जोड़ें"],
+"Quotation categories":["","ക്വട്ടേഷൻ വിഭാഗങ്ങൾ","कोटेशन श्रेणियाँ"],
+"Production sections they work in / verify":["","അവർ ജോലി ചെയ്യുന്ന / വെരിഫൈ ചെയ്യുന്ന പ്രൊഡക്ഷൻ സെക്ഷനുകൾ","वे प्रोडक्शन सेक्शन जहाँ काम / सत्यापन करते हैं"],
+"See amounts in production":["","പ്രൊഡക്ഷനിൽ തുക കാണുക","प्रोडक्शन में राशि देखें"],
+"Approve prices, discounts and orders":["","വില, ഡിസ്കൗണ്ട്, ഓർഡർ അപ്രൂവ് ചെയ്യുക","कीमत, छूट और ऑर्डर मंज़ूर करें"],
+"Approve prices and orders":["","വിലയും ഓർഡറും അപ്രൂവ് ചെയ്യുക","कीमत और ऑर्डर मंज़ूर करें"],
+"Attendance tab only":["","അറ്റൻഡൻസ് ടാബ് മാത്രം","सिर्फ़ हाज़िरी टैब"],
+"Quotation:":["","ക്വട്ടേഷൻ:","कोटेशन:"],
+"Edit category":["","വിഭാഗം എഡിറ്റ് ചെയ്യുക","श्रेणी बदलें"],
+"Type a category name.":["","വിഭാഗത്തിന്റെ പേര് ടൈപ്പ് ചെയ്യുക.","श्रेणी का नाम लिखें।"],
+"That name is already used.":["","ആ പേര് ഇതിനകം ഉപയോഗത്തിലുണ്ട്.","यह नाम पहले से है।"],
+"Select at least one quotation category.":["","ഒരു ക്വട്ടേഷൻ വിഭാഗമെങ്കിലും തിരഞ്ഞെടുക്കുക.","कम से कम एक कोटेशन श्रेणी चुनें।"],
+"Could not save. Check the internet and try again.":["","സേവ് ചെയ്യാനായില്ല. ഇന്റർനെറ്റ് നോക്കി വീണ്ടും ശ്രമിക്കുക.","सेव नहीं हुआ। इंटरनेट जाँचकर फिर कोशिश करें।"],
+"Saved, but could not update:":["","സേവ് ആയി, പക്ഷേ അപ്ഡേറ്റ് ചെയ്യാനായില്ല:","सेव हुआ, पर अपडेट नहीं हुआ:"],
+"Delete the category “":["","ഈ വിഭാഗം ഡിലീറ്റ് ചെയ്യണോ “","यह श्रेणी हटाएँ “"],
+"Could not delete. Try again.":["","ഡിലീറ്റ് ചെയ്യാനായില്ല. വീണ്ടും ശ്രമിക്കുക.","हटा नहीं पाए। फिर कोशिश करें।"],
+"മാറ്റുക":["Change","","बदलें"],
+"പുതിയ user":["New user","","नया यूज़र"],
+"ഇത് save ചെയ്താൽ ആപ്പ് തുറക്കാൻ login നിർബന്ധമാകും. Password എഴുതി സൂക്ഷിക്കുക.":["After saving, a login is required to open the app. Write the password down.","","इसे सेव करने के बाद ऐप खोलने के लिए लॉगिन ज़रूरी होगा। पासवर्ड लिखकर रखें।"],
+"Admin (everything)":["","അഡ്മിൻ (എല്ലാം)","एडमिन (सब कुछ)"],
+"(8 അക്ഷരമെങ്കിലും)":["(at least 8 characters)","","(कम से कम 8 अक्षर)"],
+"Name നൽകുക.":["Enter a name.","","नाम डालें।"],
+"Email ശരിയായി നൽകുക.":["Enter a valid email.","","सही ईमेल डालें।"],
+"Username: 3 അക്ഷരമെങ്കിലും വേണം. English അക്ഷരം, അക്കം, . _ - മാത്രം.":["Username: at least 3 characters. English letters, numbers, . _ - only.","","यूज़रनेम कम से कम 3 अक्षर का हो। सिर्फ़ अंग्रेज़ी अक्षर, अंक, . _ -"],
+"ഈ username നിലവിലുണ്ട്.":["This username already exists.","","यह यूज़रनेम पहले से है।"],
+"Password നൽകുക.":["Enter a password.","","पासवर्ड डालें।"],
+"Production “Work” തിരഞ്ഞെടുത്താൽ section tick ചെയ്യണം.":["If Production “Work” is chosen, tick a section.","","प्रोडक्शन “Work” चुनें तो सेक्शन टिक करें।"],
+"ഒരു Admin എങ്കിലും വേണം.":["At least one Admin is needed.","","कम से कम एक एडमिन चाहिए।"],
+"save ചെയ്തു.":["saved.","","सेव किया।"],
+"ഈ username അല്ലെങ്കിൽ email നിലവിലുണ്ട്.":["This username or email already exists.","","यह यूज़रनेम या ईमेल पहले से है।"],
+"ലിസ്റ്റ് load ആകുന്നു. അല്പം കഴിഞ്ഞ് ശ്രമിക്കുക.":["The list is loading. Try again shortly.","","सूची लोड हो रही है। थोड़ी देर बाद कोशिश करें।"],
+"Hold":["","ഹോൾഡ്","रोकें"],
+"In production":["","പ്രൊഡക്ഷനിൽ","प्रोडक्शन में"],
+"Resume":["","പുനരാരംഭിക്കുക","फिर शुरू करें"],
+"Give NOC":["","NOC നൽകുക","NOC दें"],
+"Receive":["","റിസീവ്","रिसीव करें"],
+"Assigned to":["","ഏൽപ്പിക്കുക","किसे सौंपा"],
+"Skip stage":["","ഘട്ടം ഒഴിവാക്കുക","चरण छोड़ें"],
+"receive ചെയ്തിട്ടില്ല":["Not received","","रिसीव नहीं हुआ"],
+"Not received":["","ലഭിച്ചിട്ടില്ല","रिसीव नहीं हुआ"],
+"Skipped":["","ഒഴിവാക്കി","छोड़ा गया"],
+"Waiting":["","കാത്തിരിക്കുന്നു","प्रतीक्षा में"],
+"Undo last step":["","അവസാന സ്റ്റെപ്പ് പഴയപടിയാക്കുക","पिछला कदम वापस लें"],
+"Size (H × W)":["","അളവ് (H × W)","माप (H × W)"],
+"Area":["","വിസ്തീർണ്ണം","क्षेत्रफल"],
+"Rate / sq.ft":["","നിരക്ക് / sq.ft","दर / sq.ft"],
+"Item amount":["","ഐറ്റം തുക","आइटम राशि"],
+"Sales order":["","സെയിൽസ് ഓർഡർ","सेल्स ऑर्डर"],
+"Value split-up (whole order)":["","തുക വിഭജനം (മുഴുവൻ ഓർഡർ)","राशि का ब्योरा (पूरा ऑर्डर)"],
+"Items (":["","ഐറ്റങ്ങൾ (","आइटम ("],
+"+ Add material data":["","+ മെറ്റീരിയൽ ഡാറ്റ ചേർക്കുക","+ सामग्री डेटा जोड़ें"],
+"Job":["","ജോബ്","जॉब"],
+"Size":["","അളവ്","माप"],
+"By":["","ചെയ്തത്","द्वारा"],
+"Enter the quantity used or wasted.":["","ഉപയോഗിച്ചതോ വേസ്റ്റ് ആയതോ ആയ അളവ് നൽകുക.","इस्तेमाल या बर्बाद मात्रा डालें।"],
+"Hand over to":["","ആർക്ക് കൈമാറണം","किसे सौंपें"],
+"Assigned to (optional)":["","ഏൽപ്പിക്കുന്നത് (നിർബന്ധമില്ല)","किसे सौंपें (वैकल्पिक)"],
+"Remarks (optional)":["","റിമാർക്സ് (നിർബന്ധമില്ല)","टिप्पणी (वैकल्पिक)"],
+"Complete":["","പൂർത്തിയാക്കുക","पूरा करें"],
+"Work order":["","വർക്ക് ഓർഡർ","वर्क ऑर्डर"],
+"Undo last stage":["","അവസാന ഘട്ടം പഴയപടിയാക്കുക","पिछला चरण वापस लें"],
+"All orders":["","എല്ലാ ഓർഡറുകളും","सारे ऑर्डर"],
+"Not received (":["","റിസീവ് ചെയ്യാത്തത് (","रिसीव नहीं हुए ("],
+"All orders (view)":["","എല്ലാ ഓർഡറുകളും (കാണാൻ)","सारे ऑर्डर (देखें)"],
+"CRM-ൽ \"Order കിട്ടി\" കൊടുത്താൽ job ഇവിടെ വരും.":["Mark \"Order won\" in CRM and the job appears here.","","CRM में \"ऑर्डर मिला\" देने पर जॉब यहाँ आएगा।"],
+"Feedback / remarks":["","അഭിപ്രായം / റിമാർക്സ്","फ़ीडबैक / टिप्पणी"],
+"Text":["","ടെക്സ്റ്റ്","टेक्स्ट"],
+"Number":["","നമ്പർ","संख्या"],
+"Choice list":["","ചോയ്സ് ലിസ്റ്റ്","विकल्प सूची"],
+"Show":["","കാണിക്കുക","दिखाएँ"],
+"For":["","ആർക്ക്","किसके लिए"],
+"Add category:":["","വിഭാഗം ചേർക്കുക:","श्रेणी जोड़ें:"],
+"Category പേര് നൽകുക.":["Enter the category name.","","श्रेणी का नाम डालें।"],
+"ഈ പേരിൽ category ഉണ്ട്.":["A category with this name exists.","","इस नाम की श्रेणी है।"],
+"ഒരു category എങ്കിലും വേണം.":["At least one category is needed.","","कम से कम एक श्रेणी चाहिए।"],
+"Options load ആകുന്നു. അല്പം കഴിഞ്ഞ് ശ്രമിക്കുക.":["Options are loading. Try again shortly.","","विकल्प लोड हो रहे हैं। थोड़ी देर बाद कोशिश करें।"],
+"Password തെറ്റാണ്.":["Wrong password.","","पासवर्ड गलत है।"],
+"Category added. Prices-ൽ അതിന്റെ വില തിരഞ്ഞെടുക്കാം.":["Category added. Choose its price under Prices.","","श्रेणी जुड़ गई। Prices में उसकी कीमत चुन सकते हैं।"],
+"Category deleted.":["","വിഭാഗം ഡിലീറ്റ് ചെയ്തു.","श्रेणी हटाई गई।"],
+"Category restored.":["","വിഭാഗം തിരിച്ചെടുത്തു.","श्रेणी वापस लाई गई।"],
+"Panes":["","കള്ളികൾ","पल्ले"],
+"Default":["","ഡിഫോൾട്ട്","डिफ़ॉल्ट"],
+"Optional":["","നിർബന്ധമില്ല","वैकल्पिक"],
+"Hide":["","മറയ്ക്കുക","छिपाएँ"],
+": പേര് ഒഴിച്ചിടരുത്.":[": do not leave the name empty.","",": नाम खाली न छोड़ें।"],
+": ഒരേ പേര് രണ്ടു തവണ,":[": same name used twice,","",": एक ही नाम दो बार,"],
+"ഒരു section എങ്കിലും വേണം.":["At least one section is needed.","","कम से कम एक सेक्शन चाहिए।"],
+"Options saved.":["","ഓപ്ഷനുകൾ സേവ് ചെയ്തു.","विकल्प सेव हुए।"],
+"Home":["","ഹോം","होम"],
+"Material used":["","ഉപയോഗിച്ച മെറ്റീരിയൽ","इस्तेमाल सामग्री"],
+"3D ചിത്രം തയ്യാറാക്കുന്നു:":["Preparing the 3D picture:","","3D चित्र तैयार हो रहा है:"],
+"PDF ആപ്പിൽ മാത്രമേ save ചെയ്യാനാവൂ.":["PDF can be saved only in the app.","","PDF सिर्फ़ ऐप में ही सेव होगी।"],
+"PDF തയ്യാറാക്കുന്നു…":["Preparing PDF…","","PDF बन रही है…"],
+"ഇത് order ആയി, ഇനി മാറ്റാനാവില്ല. മാറ്റണമെങ്കിൽ job-ൽ Back to quotation അമർത്തുക.":["This is now an order and can't be changed. To change it, tap Back to quotation in the job.","","यह ऑर्डर बन चुका है, बदल नहीं सकते। बदलना हो तो जॉब में Back to quotation दबाएँ।"],
+"Dealer, Customer, In-house ഇതിൽ ഒന്ന് തിരഞ്ഞെടുക്കുക.":["Choose Dealer, Customer or In-house.","","Dealer, Customer, In-house में से एक चुनें।"],
+"Salesperson തിരഞ്ഞെടുക്കുക.":["Select a salesperson.","","सेल्सपर्सन चुनें।"],
+"Dealer തിരഞ്ഞെടുക്കുക.":["Select a dealer.","","डीलर चुनें।"],
+"Enter the agent name.":["","ഏജന്റിന്റെ പേര് നൽകുക.","एजेंट का नाम डालें।"],
+"In-house profile തിരഞ്ഞെടുക്കുക.":["Select an in-house profile.","","इन-हाउस प्रोफ़ाइल चुनें।"],
+"You do not have access to this quotation category.":["","ഈ ക്വട്ടേഷൻ വിഭാഗത്തിൽ നിങ്ങൾക്ക് ആക്സസ് ഇല്ല.","इस कोटेशन श्रेणी की अनुमति आपको नहीं है।"],
+"ഈ category-യിൽ ഇല്ല. ആ item മാറ്റുക.":["is not in this category. Change that item.","","इस श्रेणी में नहीं है। वह आइटम बदलें।"],
+"Customer name നൽകുക.":["Enter the customer name.","","ग्राहक का नाम डालें।"],
+"Ready":["","റെഡി","तैयार"],
+"Revised as":["","പുതുക്കിയത്:","संशोधित:"],
+"Admin approval വേണം.":["Admin approval is needed.","","एडमिन मंज़ूरी चाहिए।"],
+"ഈ category-യിൽ ഈ product ഇല്ല. Products & prices-ൽ tick ചെയ്യുക.":["This product is not in this category. Tick it in Products & prices.","","इस श्रेणी में यह उत्पाद नहीं है। Products & prices में टिक करें।"],
+"Width, height, quantity ശരിയായി നൽകുക.":["Enter a valid width, height and quantity.","","Width, height, quantity सही डालें।"],
+"Glass type-ഉം thickness-ഉം തിരഞ്ഞെടുക്കുക.":["Select glass type and thickness.","","ग्लास प्रकार और मोटाई चुनें।"],
+"ഈ product ഇപ്പോൾ active അല്ല.":["This product is not active now.","","यह उत्पाद अभी सक्रिय नहीं है।"],
+"Save the quotation first.":["","ആദ്യം ക്വട്ടേഷൻ സേവ് ചെയ്യുക.","पहले कोटेशन सेव करें।"],
+"Admin approval is needed before sharing.":["","ഷെയർ ചെയ്യുന്നതിന് മുമ്പ് അഡ്മിൻ അപ്രൂവൽ വേണം.","शेयर करने से पहले एडमिन मंज़ूरी चाहिए।"],
+"Order ഉറപ്പിക്കാൻ Save update അമർത്തുക.":["Tap Save update to confirm the order.","","ऑर्डर पक्का करने के लिए \"अपडेट सेव करें\" दबाएँ।"],
+"Enter the phone number.":["","ഫോൺ നമ്പർ നൽകുക.","फ़ोन नंबर डालें।"],
+"മാറ്റാനായില്ല.":["Couldn't change it.","","बदल नहीं पाए।"],
+"Update lead":["","ലീഡ് അപ്ഡേറ്റ് ചെയ്യണോ","लीड अपडेट करें"],
+"Add this lead?":["","ഈ ലീഡ് ചേർക്കണോ?","यह लीड जोड़ें?"],
+"Category:":["","വിഭാഗം:","श्रेणी:"],
+"Place:":["","സ്ഥലം:","स्थान:"],
+"Follow-up:":["","ഫോളോ-അപ്പ്:","फ़ॉलो-अप:"],
+"Remark:":["","റിമാർക്ക്:","टिप्पणी:"],
+"Update quotation":["","ക്വട്ടേഷൻ അപ്ഡേറ്റ് ചെയ്യണോ","कोटेशन अपडेट करें"],
+"Replace the unsaved quotation on the New screen?":["","New സ്ക്രീനിലെ സേവ് ചെയ്യാത്ത ക്വട്ടേഷൻ മാറ്റണോ?","New स्क्रीन का बिना सेव कोटेशन बदलें?"],
+"The items there now will be cleared.":["","അവിടെയുള്ള ഐറ്റങ്ങൾ മായും.","वहाँ के आइटम हट जाएँगे।"],
+"Mark Completed":["","പൂർത്തിയായി മാർക്ക് ചെയ്യുക","पूरा चिह्नित करें"],
+"Put on hold":["","ഹോൾഡിൽ വെക്കുക","रोक कर रखें"],
+"Send this leave request?":["","ഈ ലീവ് അപേക്ഷ അയക്കണോ?","यह छुट्टी अनुरोध भेजें?"],
+"Date:":["","തീയതി:","तारीख़:"],
+"Reason:":["","കാരണം:","कारण:"],
+"Send this message?":["","ഈ സന്ദേശം അയക്കണോ?","यह संदेश भेजें?"],
+"To:":["","ആർക്ക്:","किसे:"],
+"Subject:":["","വിഷയം:","विषय:"],
+"Needs Approve / Reject / Done":["","Approve / Reject / Done വേണം","Approve / Reject / Done चाहिए"],
+"Save this reminder?":["","ഈ റിമൈൻഡർ സേവ് ചെയ്യണോ?","यह रिमाइंडर सेव करें?"],
+"For:":["","ആർക്ക്:","किसके लिए:"],
+"-ന്റെ കീഴിലുണ്ട്. Team & dealers-ൽ മാറ്റാം.":["has it under them. Change it in Team & dealers.","","के अंतर्गत है। Team & dealers में बदल सकते हैं।"],
+"നിലവിലുണ്ട്.":["already exists.","","पहले से मौजूद है।"],
+"Admin approval കഴിഞ്ഞേ order ആക്കാനാവൂ.":["It can become an order only after Admin approval.","","एडमिन मंज़ूरी के बाद ही ऑर्डर बना सकते हैं।"],
+"Discount request തീരുമാനമായിട്ടില്ല. Admin approve ചെയ്ത ശേഷം, അല്ലെങ്കിൽ request പിൻവലിച്ച് order ആക്കുക.":["The discount request is not decided. Make the order after Admin approves, or withdraw the request.","","छूट अनुरोध पर फ़ैसला नहीं हुआ। एडमिन की मंज़ूरी के बाद, या अनुरोध वापस लेकर ऑर्डर बनाएँ।"],
+"Cash":["","പണം (ക്യാഷ്)","नकद"],
+"ഉണ്ടാക്കി.":["created.","","बनाया।"],
+"Advance / delivery date save ആയില്ല, Payments-ൽ വീണ്ടും ചേർക്കുക.":["Advance / delivery date was not saved. Add it again under Payments.","","अग्रिम / डिलीवरी तारीख़ सेव नहीं हुई, Payments में दोबारा जोड़ें।"],
+"Advance amount നൽകുക.":["Enter the advance amount.","","अग्रिम राशि डालें।"],
+"ഇത് revise ചെയ്തതാണ്. പുതിയ quotation order ആക്കുക.":["This one was revised. Make the order from the new quotation.","","इसका संशोधन हो चुका है। नए कोटेशन को ऑर्डर बनाएँ।"],
+"Update saved.":["","അപ്ഡേറ്റ് സേവ് ചെയ്തു.","अपडेट सेव हुआ।"],
+"Price approved":["","വില അപ്രൂവ് ചെയ്തു","कीमत मंज़ूर"],
+"Approve ആയില്ല.":["Not approved.","","मंज़ूरी नहीं हुई।"],
+"Restored":["","തിരിച്ചെടുത്തു","वापस लाया गया"],
+"Restore ആയില്ല.":["Not restored.","","वापस नहीं ला पाए।"],
+"-ന്റെ quotation അല്ലെങ്കിൽ dealer ഉള്ളതിനാൽ മായ്ക്കാതെ ✓ ഒഴിവാക്കി. പുതിയ quotation-ൽ ഇനി വരില്ല.":["has quotations or dealers, so it was unticked instead of deleted. It will not appear in new quotations.","","के कोटेशन या डीलर हैं, इसलिए हटाने के बजाय ✓ हटा दिया। नए कोटेशन में नहीं आएगा।"],
+"ഒഴിവാക്കി.":["removed.","","हटाया।"],
+"ഈ പേര് നിലവിലുണ്ട്.":["This name already exists.","","यह नाम पहले से है।"],
+"Enter the dealer phone number.":["","ഡീലറുടെ ഫോൺ നമ്പർ നൽകുക.","डीलर का फ़ोन नंबर डालें।"],
+"Hold ആക്കുന്നതിന്റെ കാരണം Remarks-ൽ എഴുതുക.":["Write the reason for Hold in Remarks.","","रोकने का कारण टिप्पणी में लिखें।"],
+"പേര് നൽകുക.":["Enter the name.","","नाम डालें।"],
+"തിരിച്ചയക്കുന്നതിന്റെ കാരണം Remarks-ൽ എഴുതുക.":["Write the reason for sending back in Remarks.","","वापस भेजने का कारण टिप्पणी में लिखें।"],
+"ഉപയോഗത്തിലുള്ളതിനാൽ മായ്ക്കാനാവില്ല. പകരം ✓ ഒഴിവാക്കി, ഇനി ലിസ്റ്റിൽ വരില്ല.":["It is in use, so it cannot be deleted. Untick it instead and it will not be listed.","","इस्तेमाल में है, इसलिए मिटा नहीं सकते। ✓ हटा दें, सूची में नहीं आएगा।"],
+"ഒരേ പേര് രണ്ടു തവണ:":["Same name used twice:","","एक ही नाम दो बार:"],
+"Customer markup: സാധാരണ % കുറഞ്ഞ %-നേക്കാൾ താഴെയാകരുത്.":["Customer markup: normal % can't be below minimum %.","","Customer markup: सामान्य % न्यूनतम % से कम न हो।"],
+"ഒരു product എങ്കിലും വേണം.":["At least one product is needed.","","कम से कम एक उत्पाद चाहिए।"],
+"Active products-ന് എല്ലാം വില നൽകുക.":["Give a price to every active product.","","सभी सक्रिय उत्पादों की कीमत डालें।"],
+"വിലകൾ load ആകുന്നു. അല്പം കഴിഞ്ഞ് ശ്രമിക്കുക.":["Prices are loading. Try again shortly.","","कीमतें लोड हो रही हैं। थोड़ी देर बाद कोशिश करें।"],
+"Prices saved.":["","വിലകൾ സേവ് ചെയ്തു.","कीमतें सेव हुईं।"],
+"Cloud കിട്ടിയില്ല, page അടച്ചാൽ ഈ വിലകൾ നഷ്ടപ്പെടും.":["Not connected. These prices are lost if you close the page.","","क्लाउड नहीं मिला, पेज बंद करने पर ये कीमतें खो जाएँगी।"],
+"New Lead":["","പുതിയ ലീഡ്","नया लीड"],
+"Edit lead":["","ലീഡ് എഡിറ്റ് ചെയ്യുക","लीड बदलें"],
+"New lead":["","പുതിയ ലീഡ്","नया लीड"],
+"Name *":["","പേര് *","नाम *"],
+"Lead ID":["","ലീഡ് ID","लीड ID"],
+"No internet. Try again.":["","ഇന്റർനെറ്റ് ഇല്ല. വീണ്ടും ശ്രമിക്കുക.","इंटरनेट नहीं है। फिर कोशिश करें।"],
+"Not saved. Try again.":["","സേവ് ആയില്ല. വീണ്ടും ശ്രമിക്കുക.","सेव नहीं हुआ। फिर कोशिश करें।"],
+"Lead saved.":["","ലീഡ് സേവ് ചെയ്തു.","लीड सेव हुआ।"],
+"Confirm delete":["","ഡിലീറ്റ് ഉറപ്പിക്കുക","हटाना पक्का करें"],
+"This lead is no longer available.":["","ഈ ലീഡ് ഇനി ലഭ്യമല്ല.","यह लीड अब उपलब्ध नहीं है।"],
+"Discount കഴിഞ്ഞ് base price-നു മുകളിൽ {}%.":["$1% above base price after discount.","","छूट के बाद base price से ऊपर {}%."],
+"Size (H × W): {} × {} {} · Qty: {}":["","അളവ് (H × W): {} × {} {} · എണ്ണം: {}","माप (H × W): {} × {} {} · मात्रा: {}"],
+"Net salary":["","അറ്റ ശമ്പളം","शुद्ध वेतन"],
+"OT approval":["","OT അപ്രൂവൽ","OT मंज़ूरी"],
+"Month":["","മാസം","महीना"],
+"{} · {} · worked OT {} h":["","{} · {} · OT {} മണിക്കൂർ","{} · {} · OT {} घंटे"],
+"No overtime this month. It appears after Punch Out.":["","ഈ മാസം ഓവർടൈം ഇല്ല. പഞ്ച് ഔട്ടിന് ശേഷം കാണാം.","इस महीने ओवरटाइम नहीं। Punch Out के बाद दिखता है।"],
+"Salary":["","ശമ്പളം","वेतन"],
+"This month is not over yet. Days still to come are counted as paid.":["","ഈ മാസം കഴിഞ്ഞിട്ടില്ല. ബാക്കി ദിവസങ്ങൾ ശമ്പളമുള്ളതായി കണക്കാക്കുന്നു.","महीना पूरा नहीं हुआ। बाकी दिन वेतन सहित गिने गए हैं।"],
+"{} OT entries are waiting for approval and are not included.":["","{} OT എൻട്രികൾ അപ്രൂവൽ കാത്തിരിക്കുന്നു, അവ കൂട്ടിയിട്ടില്ല.","{} OT प्रविष्टियाँ मंज़ूरी बाकी हैं, जोड़ी नहीं गईं।"],
+"Salary type":["","ശമ്പള രീതി","वेतन का प्रकार"],
+"Salary / day wage ₹":["","ശമ്പളം / ദിവസക്കൂലി ₹","वेतन / दिहाड़ी ₹"],
+"OT rate ₹ per hour":["","OT നിരക്ക് ₹ മണിക്കൂറിന്","OT दर ₹ प्रति घंटा"],
+"Save rates":["","നിരക്ക് സേവ് ചെയ്യുക","दर सेव करें"],
+"Present {} · Absent {} · Leave {} · Late {}":["","ഹാജർ {} · ഇല്ല {} · ലീവ് {} · വൈകി {}","उपस्थित {} · अनुपस्थित {} · छुट्टी {} · देर {}"],
+"Addition ₹":["","അധികം ₹","जोड़ ₹"],
+"Advance ₹":["","അഡ്വാൻസ് ₹","अग्रिम ₹"],
+"Deduction ₹":["","കുറവ് ₹","कटौती ₹"],
+"Saved payslip: {}. The staff member can see it.":["","സേവ് ചെയ്ത പേസ്ലിപ്പ്: {}. സ്റ്റാഫിന് കാണാം.","सेव पेस्लिप: {}। स्टाफ़ देख सकता है।"],
+"Download salary sheet":["","ശമ്പള ഷീറ്റ് ഡൗൺലോഡ് ചെയ്യുക","वेतन शीट डाउनलोड करें"],
+"My payslips":["","എന്റെ പേസ്ലിപ്പുകൾ","मेरी पेस्लिप"],
+"No payslip yet.":["","ഇതുവരെ പേസ്ലിപ്പ് ഇല്ല.","अभी कोई पेस्लिप नहीं।"],
+"My attendance":["","എന്റെ അറ്റൻഡൻസ്","मेरी हाज़िरी"],
+"Punch In":["","പഞ്ച് ഇൻ","पंच इन"],
+"Punch Out":["","പഞ്ച് ഔട്ട്","पंच आउट"],
+"Your login is not linked to an employee yet. Ask the Admin.":["","നിങ്ങളുടെ ലോഗിൻ ഒരു ജീവനക്കാരനുമായി ബന്ധിപ്പിച്ചിട്ടില്ല. അഡ്മിനോട് ചോദിക്കൂ.","आपका लॉगिन किसी कर्मचारी से जुड़ा नहीं है। एडमिन से पूछें।"],
+"Today · {}":["","ഇന്ന് · {}","आज · {}"],
+"Mark":["","മാർക്ക്","चिह्नित करें"],
+"Present":["","ഹാജർ","उपस्थित"],
+"Half day":["","പകുതി ദിവസം","आधा दिन"],
+"Absent":["","ഹാജരില്ല","अनुपस्थित"],
+"Clear":["","മായ്ക്കുക","साफ़ करें"],
+"Add employees in the Employees tab.":["","\"ജീവനക്കാർ\" ടാബിൽ ജീവനക്കാരെ ചേർക്കുക.","\"कर्मचारी\" टैब में कर्मचारी जोड़ें।"],
+"App login (for own phone)":["","ആപ്പ് ലോഗിൻ (സ്വന്തം ഫോണിന്)","ऐप लॉगिन (अपने फ़ोन के लिए)"],
+"Working here":["","ഇവിടെ ജോലി ചെയ്യുന്നു","यहाँ काम करते हैं"],
+"+ Add employee":["","+ ജീവനക്കാരനെ ചേർക്കുക","+ कर्मचारी जोड़ें"],
+"No employees yet.":["","ഇതുവരെ ജീവനക്കാരില്ല.","अभी कोई कर्मचारी नहीं।"],
+"Apply leave":["","ലീവ് അപേക്ഷിക്കുക","छुट्टी के लिए आवेदन"],
+"Employee":["","ജീവനക്കാരൻ","कर्मचारी"],
+"Reason":["","കാരണം","कारण"],
+"Send request":["","അപേക്ഷ അയക്കുക","अनुरोध भेजें"],
+"Leave requests":["","ലീവ് അപേക്ഷകൾ","छुट्टी अनुरोध"],
+"No requests.":["","അപേക്ഷകളില്ല.","कोई अनुरोध नहीं।"],
+"Present {} · Absent {} · Leave {} · Late {} · OT {} h":["","ഹാജർ {} · ഇല്ല {} · ലീവ് {} · വൈകി {} · OT {} മണിക്കൂർ","उपस्थित {} · अनुपस्थित {} · छुट्टी {} · देर {} · OT {} घंटे"],
+"Download":["","ഡൗൺലോഡ്","डाउनलोड"],
+"Holidays":["","അവധി ദിവസങ്ങൾ","अवकाश"],
+"Weekly off: {}":["","ആഴ്ച അവധി: {}","साप्ताहिक अवकाश: {}"],
+"No holidays added.":["","അവധി ചേർത്തിട്ടില്ല.","कोई अवकाश नहीं जोड़ा।"],
+"Add holiday":["","അവധി ചേർക്കുക","अवकाश जोड़ें"],
+"Timing":["","സമയക്രമം","समय"],
+"Duty starts":["","ഡ്യൂട്ടി തുടങ്ങുന്നത്","ड्यूटी शुरू"],
+"Duty ends":["","ഡ്യൂട്ടി തീരുന്നത്","ड्यूटी ख़त्म"],
+"Late after":["","ഇതിന് ശേഷം വൈകി","इसके बाद देर"],
+"Weekly off":["","ആഴ്ച അവധി","साप्ताहिक अवकाश"],
+"Paid leave days per month":["","മാസം ശമ്പളമുള്ള ലീവ് ദിവസങ്ങൾ","महीने में सवैतनिक छुट्टी के दिन"],
+"Punch places are set in the Selfie points tab.":["","പഞ്ച് സ്ഥലങ്ങൾ \"സെൽഫി പോയിന്റ്\" ടാബിൽ സെറ്റ് ചെയ്യുന്നു.","पंच की जगहें \"सेल्फ़ी पॉइंट\" टैब में सेट होती हैं।"],
+"Save timing":["","സമയക്രമം സേവ് ചെയ്യുക","समय सेव करें"],
+"Section managers":["","സെക്ഷൻ മാനേജർമാർ","सेक्शन मैनेजर"],
+"The manager approves leave and OT for the staff of that section.":["","ആ സെക്ഷനിലെ സ്റ്റാഫിന്റെ ലീവും OT-യും മാനേജർ അപ്രൂവ് ചെയ്യും.","उस सेक्शन के स्टाफ़ की छुट्टी और OT मैनेजर मंज़ूर करता है।"],
+"Save managers":["","മാനേജർമാരെ സേവ് ചെയ്യുക","मैनेजर सेव करें"],
+"Factory tab":["","ഫാക്ടറി ടാബ്","फ़ैक्टरी टैब"],
+"In Users & access add a Production user and tick “Attendance tab”. Log that user in on the tab; it shows only the punch screen.":["","\"യൂസേഴ്സ് & ആക്സസ്\" എന്നതിൽ ഒരു പ്രൊഡക്ഷൻ യൂസറെ ചേർത്ത് \"അറ്റൻഡൻസ് ടാബ്\" ടിക്ക് ചെയ്യുക. ടാബിൽ ആ യൂസറായി ലോഗിൻ ചെയ്താൽ പഞ്ച് സ്ക്രീൻ മാത്രം കാണും.","\"यूज़र और अनुमति\" में एक प्रोडक्शन यूज़र जोड़कर \"हाज़िरी टैब\" टिक करें। टैब पर उससे लॉगिन करें; सिर्फ़ पंच स्क्रीन दिखेगी।"],
+"Try again":["","വീണ്ടും ശ്രമിക്കുക","फिर कोशिश करें"],
+"Attendance":["","അറ്റൻഡൻസ്","हाज़िरी"],
+"Staff ID":["","സ്റ്റാഫ് ID","स्टाफ़ ID"],
+"PIN":["","PIN","PIN"],
+"Continue":["","തുടരുക","आगे बढ़ें"],
+"Leave from":["","ലീവ്: എന്നു മുതൽ","छुट्टी: कब से"],
+"Request leave":["","ലീവ് ചോദിക്കുക","छुट्टी माँगें"],
+"OT hours":["","OT മണിക്കൂർ","OT घंटे"],
+"Mark {}":["","{} മാർക്ക് ചെയ്യുക","{} चिह्नित करें"],
+"In":["","ഇൻ","इन"],
+"Monthly":["","മാസശമ്പളം","मासिक"],
+"Daily wage":["","ദിവസക്കൂലി","दिहाड़ी"],
+"Update payslip":["","പേസ്ലിപ്പ് അപ്ഡേറ്റ് ചെയ്യുക","पेस्लिप अपडेट करें"],
+"Save payslip":["","പേസ്ലിപ്പ് സേവ് ചെയ്യുക","पेस्लिप सेव करें"],
+"Late":["","വൈകി","देर"],
+"Office":["","ഓഫീസ്","ऑफ़िस"],
+"New employee":["","പുതിയ ജീവനക്കാരൻ","नया कर्मचारी"],
+"New PIN (only to change)":["","പുതിയ PIN (മാറ്റാൻ മാത്രം)","नया PIN (बदलना हो तभी)"],
+"PIN for the tab (4–8 digits)":["","ടാബിനുള്ള PIN (4–8 അക്കം)","टैब के लिए PIN (4–8 अंक)"],
+"Joining date":["","ചേർന്ന തീയതി","जॉइनिंग तारीख़"],
+"Emergency contact":["","അടിയന്തര ബന്ധം","आपातकालीन संपर्क"],
+"None":["","ഒന്നുമില്ല","कोई नहीं"],
+"No PIN":["","PIN ഇല്ല","PIN नहीं"],
+"Left":["","വിട്ടുപോയി","छोड़ चुके"],
+"Sunday":["","ഞായർ","रविवार"],
+"Monday":["","തിങ്കൾ","सोमवार"],
+"Tuesday":["","ചൊവ്വ","मंगलवार"],
+"Wednesday":["","ബുധൻ","बुधवार"],
+"Thursday":["","വ്യാഴം","गुरुवार"],
+"Friday":["","വെള്ളി","शुक्रवार"],
+"Saturday":["","ശനി","शनिवार"],
+"None (HR approves)":["","ഇല്ല (HR അപ്രൂവ് ചെയ്യും)","कोई नहीं (HR मंज़ूर करता है)"],
+"My day":["","എന്റെ ദിവസം","मेरा दिन"],
+"Employees":["","ജീവനക്കാർ","कर्मचारी"],
+"Leave":["","ലീവ്","छुट्टी"],
+"Settings":["","സെറ്റിങ്സ്","सेटिंग"],
+"Updates":["","അപ്ഡേറ്റുകൾ","अपडेट"],
+"Live location":["","ലൈവ് ലൊക്കേഷൻ","लाइव लोकेशन"],
+"Work from home":["","വർക്ക് ഫ്രം ഹോം","घर से काम"],
+"Selfie points":["","സെൽഫി പോയിന്റുകൾ","सेल्फ़ी पॉइंट"],
+"No internet.":["","ഇന്റർനെറ്റ് ഇല്ല.","इंटरनेट नहीं है।"],
+"Could not load.":["","ലോഡ് ചെയ്യാനായില്ല.","लोड नहीं हो पाया।"],
+"Not punched in yet":["","ഇതുവരെ പഞ്ച് ഇൻ ചെയ്തിട്ടില്ല","अभी पंच इन नहीं हुआ"],
+"Enter your Staff ID and PIN.":["","സ്റ്റാഫ് ID-യും PIN-ഉം നൽകുക.","स्टाफ़ ID और PIN डालें।"],
+"Punched in":["","പഞ്ച് ഇൻ ചെയ്തു","पंच इन हुआ"],
+"Punched out":["","പഞ്ച് ഔട്ട് ചെയ്തു","पंच आउट हुआ"],
+"Choose the leave date.":["","ലീവ് തീയതി തിരഞ്ഞെടുക്കുക.","छुट्टी की तारीख़ चुनें।"],
+"Leave requested":["","ലീവ് അപേക്ഷിച്ചു","छुट्टी माँगी गई"],
+"Enter Staff ID and name.":["","സ്റ്റാഫ് ID-യും പേരും നൽകുക.","स्टाफ़ ID और नाम डालें।"],
+"Leave request sent.":["","ലീവ് അപേക്ഷ അയച്ചു.","छुट्टी अनुरोध भेजा गया।"],
+"Rejected":["","നിരസിച്ചു","अस्वीकृत"],
+"Enter date and name.":["","തീയതിയും പേരും നൽകുക.","तारीख़ और नाम डालें।"],
+"Saved.":["","സേവ് ചെയ്തു.","सेव हुआ।"],
+"Basic":["","അടിസ്ഥാനം","मूल"],
+"OT pay":["","OT തുക","OT राशि"],
+"Addition":["","അധികം","जोड़"],
+"Deduction":["","കുറവ്","कटौती"],
+"Net":["","അറ്റം","शुद्ध"],
+"Daily":["","ദിവസം","दैनिक"],
+"My attendance today":["","ഇന്നത്തെ എന്റെ അറ്റൻഡൻസ്","आज की मेरी हाज़िरी"],
+"Present today":["","ഇന്ന് ഹാജർ","आज उपस्थित"],
+"Absent today":["","ഇന്ന് ഹാജരില്ല","आज अनुपस्थित"],
+"Late today":["","ഇന്ന് വൈകി","आज देर से"],
+"On leave today":["","ഇന്ന് ലീവിൽ","आज छुट्टी पर"],
+"On leave":["","ലീവിൽ","छुट्टी पर"],
+"OT to approve":["","അപ്രൂവ് ചെയ്യാനുള്ള OT","मंज़ूरी के लिए OT"],
+"Daily {} × {} days":["","ദിവസം {} × {} ദിവസം","दैनिक {} × {} दिन"],
+"Monthly {}{}":["","മാസം {}{}","मासिक {}{}"],
+"OT {} h × {}":["","OT {} മണിക്കൂർ × {}","OT {} घंटे × {}"],
+"Map":["","മാപ്പ്","नक्शा"],
+"📷 Take photo":["","📷 ഫോട്ടോ എടുക്കുക","📷 फ़ोटो लें"],
+"Use this photo":["","ഈ ഫോട്ടോ ഉപയോഗിക്കുക","यह फ़ोटो लें"],
+"Retake":["","വീണ്ടും എടുക്കുക","दोबारा लें"],
+"Scan the QR on the selfie point":["","സെൽഫി പോയിന്റിലെ QR സ്കാൻ ചെയ്യുക","सेल्फ़ी पॉइंट का QR स्कैन करें"],
+"Attendance type":["","അറ്റൻഡൻസ് രീതി","हाज़िरी का तरीका"],
+"Selfie point only (QR + selfie)":["","സെൽഫി പോയിന്റ് മാത്രം (QR + സെൽഫി)","सिर्फ़ सेल्फ़ी पॉइंट (QR + सेल्फ़ी)"],
+"Field: service / installation / sales (anywhere, location saved)":["","ഫീൽഡ്: സർവീസ് / ഇൻസ്റ്റലേഷൻ / സെയിൽസ് (എവിടെയും, ലൊക്കേഷൻ സേവ് ആകും)","फ़ील्ड: सर्विस / इंस्टॉलेशन / सेल्स (कहीं भी, लोकेशन सेव होती है)"],
+"Selfie points this person may use":["","ഇയാൾക്ക് ഉപയോഗിക്കാവുന്ന സെൽഫി പോയിന്റുകൾ","यह व्यक्ति कौन से सेल्फ़ी पॉइंट इस्तेमाल कर सकता है"],
+"Create a point in the Selfie points tab first.":["","ആദ്യം \"സെൽഫി പോയിന്റ്\" ടാബിൽ ഒരു പോയിന്റ് ഉണ്ടാക്കുക.","पहले \"सेल्फ़ी पॉइंट\" टैब में एक पॉइंट बनाएँ।"],
+"Print the QR board and fix it at the place. Staff punch only there: QR, location and selfie are all checked.":["","QR ബോർഡ് പ്രിന്റ് ചെയ്ത് സ്ഥലത്ത് ഉറപ്പിക്കുക. സ്റ്റാഫിന് അവിടെ മാത്രമേ പഞ്ച് ചെയ്യാനാകൂ: QR, ലൊക്കേഷൻ, സെൽഫി എല്ലാം പരിശോധിക്കും.","QR बोर्ड प्रिंट करके जगह पर लगाएँ। स्टाफ़ सिर्फ़ वहीं पंच करेगा: QR, लोकेशन और सेल्फ़ी जाँची जाती है।"],
+"Off":["","ഓഫ്","बंद"],
+"Distance (m)":["","ദൂരം (m)","दूरी (m)"],
+"QR board":["","QR ബോർഡ്","QR बोर्ड"],
+"Move to where I am":["","ഞാനുള്ളിടത്തേക്ക് മാറ്റുക","जहाँ मैं हूँ वहाँ करें"],
+"New QR":["","പുതിയ QR","नया QR"],
+"No points yet.":["","ഇതുവരെ പോയിന്റുകളില്ല.","अभी कोई पॉइंट नहीं।"],
+"New selfie point":["","പുതിയ സെൽഫി പോയിന്റ്","नया सेल्फ़ी पॉइंट"],
+"Distance allowed (m)":["","അനുവദിച്ച ദൂരം (m)","अनुमत दूरी (m)"],
+"Location (optional)":["","ലൊക്കേഷൻ (നിർബന്ധമില്ല)","लोकेशन (वैकल्पिक)"],
+"Leave Location empty if you are standing at the point now. Or paste it from Google Maps.":["","ഇപ്പോൾ പോയിന്റിൽ തന്നെയാണെങ്കിൽ ലൊക്കേഷൻ ഒഴിച്ചിടുക. അല്ലെങ്കിൽ Google Maps-ൽ നിന്ന് പേസ്റ്റ് ചെയ്യുക.","अभी पॉइंट पर ही हैं तो लोकेशन खाली छोड़ें। या Google Maps से पेस्ट करें।"],
+"Create point":["","പോയിന്റ് ഉണ്ടാക്കുക","पॉइंट बनाएँ"],
+"Save / share":["","സേവ് / ഷെയർ","सेव / शेयर"],
+"Request work from home":["","വർക്ക് ഫ്രം ഹോം അപേക്ഷിക്കുക","घर से काम के लिए अनुरोध"],
+"Work from home requests":["","വർക്ക് ഫ്രം ഹോം അപേക്ഷകൾ","घर से काम के अनुरोध"],
+"Site / customer":["","സൈറ്റ് / കസ്റ്റമർ","साइट / ग्राहक"],
+"Send update":["","അപ്ഡേറ്റ് അയക്കുക","अपडेट भेजें"],
+"Updates · last 14 days":["","അപ്ഡേറ്റുകൾ · കഴിഞ്ഞ 14 ദിവസം","अपडेट · पिछले 14 दिन"],
+"Photo":["","ഫോട്ടോ","फ़ोटो"],
+"No updates yet.":["","ഇതുവരെ അപ്ഡേറ്റുകളില്ല.","अभी कोई अपडेट नहीं।"],
+"Field staff today":["","ഇന്ന് ഫീൽഡ് സ്റ്റാഫ്","आज के फ़ील्ड स्टाफ़"],
+"Location comes at punch in / out, with site updates, and every few minutes while the app is open on their phone. It stops when the app is closed or the phone is locked.":["","പഞ്ച് ഇൻ / ഔട്ട് സമയത്തും സൈറ്റ് അപ്ഡേറ്റിനൊപ്പവും ഫോണിൽ ആപ്പ് തുറന്നിരിക്കുമ്പോൾ ഏതാനും മിനിറ്റ് ഇടവിട്ടും ലൊക്കേഷൻ വരും. ആപ്പ് അടച്ചാലോ ഫോൺ ലോക്ക് ചെയ്താലോ നിൽക്കും.","लोकेशन पंच इन / आउट पर, साइट अपडेट के साथ, और ऐप खुला रहने पर हर कुछ मिनट में आती है। ऐप बंद या फ़ोन लॉक होने पर रुक जाती है।"],
+"Today's route":["","ഇന്നത്തെ റൂട്ട്","आज का रास्ता"],
+"No field staff yet. Set Attendance type in Employees.":["","ഇതുവരെ ഫീൽഡ് സ്റ്റാഫ് ഇല്ല. \"ജീവനക്കാർ\" എന്നതിൽ അറ്റൻഡൻസ് രീതി സെറ്റ് ചെയ്യുക.","अभी कोई फ़ील्ड स्टाफ़ नहीं। \"कर्मचारी\" में हाज़िरी का तरीका सेट करें।"],
+"Open the route in Google Maps":["","റൂട്ട് Google Maps-ൽ തുറക്കുക","रास्ता Google Maps में खोलें"],
+"No locations.":["","ലൊക്കേഷനുകളില്ല.","कोई लोकेशन नहीं।"],
+"e.g. Factory gate":["","ഉദാ: ഫാക്ടറി ഗേറ്റ്","जैसे: फ़ैक्टरी गेट"],
+"Allow the camera for this app, then try again.":["","ഈ ആപ്പിന് ക്യാമറ അനുവദിച്ച് വീണ്ടും ശ്രമിക്കുക.","इस ऐप को कैमरा अनुमति दें, फिर कोशिश करें।"],
+"Camera is starting. Try again.":["","ക്യാമറ തുടങ്ങുന്നു. വീണ്ടും ശ്രമിക്കുക.","कैमरा चालू हो रहा है। फिर कोशिश करें।"],
+"Scanner did not load. Check the internet.":["","സ്കാനർ ലോഡ് ആയില്ല. ഇന്റർനെറ്റ് നോക്കുക.","स्कैनर लोड नहीं हुआ। इंटरनेट जाँचें।"],
+"Take a live photo. Your location is saved at punch and while the app is open.":["","ലൈവ് ഫോട്ടോ എടുക്കുക. പഞ്ച് ചെയ്യുമ്പോഴും ആപ്പ് തുറന്നിരിക്കുമ്പോഴും ലൊക്കേഷൻ സേവ് ആകും.","लाइव फ़ोटो लें। पंच के समय और ऐप खुला रहने पर लोकेशन सेव होती है।"],
+"Go to":["","ഇങ്ങോട്ട് പോകുക","यहाँ जाएँ"],
+"No selfie point is given to you yet. Ask HR.":["","നിങ്ങൾക്ക് ഇതുവരെ സെൽഫി പോയിന്റ് തന്നിട്ടില്ല. HR-നോട് ചോദിക്കൂ.","आपको अभी कोई सेल्फ़ी पॉइंट नहीं दिया गया। HR से पूछें।"],
+"No selfie point is given to you. Ask HR.":["","നിങ്ങൾക്ക് സെൽഫി പോയിന്റ് തന്നിട്ടില്ല. HR-നോട് ചോദിക്കൂ.","आपको कोई सेल्फ़ी पॉइंट नहीं दिया गया। HR से पूछें।"],
+"Getting your location…":["","നിങ്ങളുടെ ലൊക്കേഷൻ എടുക്കുന്നു…","आपकी लोकेशन ली जा रही है…"],
+"Punch In selfie":["","പഞ്ച് ഇൻ സെൽഫി","पंच इन सेल्फ़ी"],
+"Punch Out selfie":["","പഞ്ച് ഔട്ട് സെൽഫി","पंच आउट सेल्फ़ी"],
+"Punched in.":["","പഞ്ച് ഇൻ ചെയ്തു.","पंच इन हुआ।"],
+"Punched out.":["","പഞ്ച് ഔട്ട് ചെയ്തു.","पंच आउट हुआ।"],
+"Selfie":["","സെൽഫി","सेल्फ़ी"],
+"Getting location…":["","ലൊക്കേഷൻ എടുക്കുന്നു…","लोकेशन ली जा रही है…"],
+"In photo":["","ഇൻ ഫോട്ടോ","इन फ़ोटो"],
+"Out photo":["","ഔട്ട് ഫോട്ടോ","आउट फ़ोटो"],
+"Switch off":["","ഓഫ് ചെയ്യുക","बंद करें"],
+"Switch on":["","ഓൺ ചെയ്യുക","चालू करें"],
+"Site update":["","സൈറ്റ് അപ്ഡേറ്റ്","साइट अपडेट"],
+"Work going on":["","പണി നടക്കുന്നു","काम चल रहा है"],
+"Problem":["","പ്രശ്നം","समस्या"],
+"Customer met":["","കസ്റ്റമറെ കണ്ടു","ग्राहक से मिले"],
+"Notes":["","കുറിപ്പുകൾ","नोट"],
+"Take photo":["","ഫോട്ടോ എടുക്കുക","फ़ोटो लें"],
+"Not punched in":["","പഞ്ച് ഇൻ ചെയ്തിട്ടില്ല","पंच इन नहीं हुआ"],
+"This photo was removed after 90 days.":["","ഈ ഫോട്ടോ 90 ദിവസം കഴിഞ്ഞ് നീക്കം ചെയ്തു.","यह फ़ोटो 90 दिन बाद हटा दी गई।"],
+"Enter the point name.":["","പോയിന്റിന്റെ പേര് നൽകുക.","पॉइंट का नाम डालें।"],
+"Point created.":["","പോയിന്റ് ഉണ്ടാക്കി.","पॉइंट बन गया।"],
+"Location not available.":["","ലൊക്കേഷൻ ലഭ്യമല്ല.","लोकेशन उपलब्ध नहीं।"],
+"Request sent.":["","അപേക്ഷ അയച്ചു.","अनुरोध भेजा गया।"],
+"Site photo":["","സൈറ്റ് ഫോട്ടോ","साइट फ़ोटो"],
+"Enter the site or customer.":["","സൈറ്റ് അല്ലെങ്കിൽ കസ്റ്റമർ നൽകുക.","साइट या ग्राहक डालें।"],
+"Take a photo of the site.":["","സൈറ്റിന്റെ ഫോട്ടോ എടുക്കുക.","साइट की फ़ोटो लें।"],
+"Write what you did.":["","ചെയ്തത് എഴുതുക.","क्या किया, लिखें।"],
+"Open ›":["","തുറക്കുക ›","खोलें ›"],
+"Messages":["","സന്ദേശങ്ങൾ","संदेश"],
+"+ New message / request":["","+ പുതിയ സന്ദേശം / അപേക്ഷ","+ नया संदेश / अनुरोध"],
+"Set who is MD, HR, Manager, Supervisor":["","MD, HR, Manager, Supervisor ആരെന്ന് സെറ്റ് ചെയ്യുക","MD, HR, Manager, Supervisor कौन हैं, सेट करें"],
+"No messages yet.":["","ഇതുവരെ സന്ദേശങ്ങളില്ല.","अभी कोई संदेश नहीं।"],
+"This is a request (needs Approve / Reject / Done)":["","ഇതൊരു അപേക്ഷയാണ് (Approve / Reject / Done വേണം)","यह अनुरोध है (Approve / Reject / Done चाहिए)"],
+"Subject":["","വിഷയം","विषय"],
+"Message":["","സന്ദേശം","संदेश"],
+"Each person replies to you privately.":["","ഓരോരുത്തരും നിങ്ങൾക്ക് സ്വകാര്യമായി മറുപടി അയക്കും.","हर व्यक्ति आपको निजी तौर पर जवाब देता है।"],
+"Who is who":["","ആര് ആരാണ്","कौन क्या है"],
+"Staff see these as one-tap buttons when writing a message.":["","സന്ദേശം എഴുതുമ്പോൾ സ്റ്റാഫിന് ഇവ ഒറ്റ അമർത്തൽ ബട്ടണുകളായി കാണാം.","संदेश लिखते समय स्टाफ़ को ये एक-टैप बटन के रूप में दिखते हैं।"],
+"From {} · {}":["","അയച്ചത് {} · {}","{} की ओर से · {}"],
+"Private replies":["","സ്വകാര്യ മറുപടികൾ","निजी जवाब"],
+"+ Add people":["","+ ആളുകളെ ചേർക്കുക","+ लोग जोड़ें"],
+"With {}":["","{}-നൊപ്പം","{} के साथ"],
+"Reply":["","മറുപടി","जवाब"],
+"Send reply":["","മറുപടി അയക്കുക","जवाब भेजें"],
+"🔔 Remind them":["","🔔 അവരെ ഓർമ്മിപ്പിക്കുക","🔔 उन्हें याद दिलाएँ"],
+"⏰ Remind me":["","⏰ എന്നെ ഓർമ്മിപ്പിക്കുക","⏰ मुझे याद दिलाएँ"],
+"MD":["","MD","MD"],
+"Manager":["","മാനേജർ","मैनेजर"],
+"Supervisor":["","സൂപ്പർവൈസർ","सुपरवाइज़र"],
+"New message":["","പുതിയ സന്ദേശം","नया संदेश"],
+"Inbox":["","ഇൻബോക്സ്","इनबॉक्स"],
+"Sent":["","അയച്ചവ","भेजे गए"],
+"Requests":["","അപേക്ഷകൾ","अनुरोध"],
+"Add people":["","ആളുകളെ ചേർക്കുക","लोग जोड़ें"],
+"Send":["","അയക്കുക","भेजें"],
+"Me":["","ഞാൻ","मैं"],
+"Request":["","അപേക്ഷ","अनुरोध"],
+"Not seen":["","കണ്ടിട്ടില്ല","नहीं देखा"],
+"Could not open. Check the internet.":["","തുറക്കാനായില്ല. ഇന്റർനെറ്റ് നോക്കുക.","खुल नहीं पाया। इंटरनेट जाँचें।"],
+"Choose at least one person.":["","ഒരാളെയെങ്കിലും തിരഞ്ഞെടുക്കുക.","कम से कम एक व्यक्ति चुनें।"],
+"Write the message.":["","സന്ദേശം എഴുതുക.","संदेश लिखें।"],
+"Write a reply.":["","മറുപടി എഴുതുക.","जवाब लिखें।"],
+"Reminder sent.":["","റിമൈൻഡർ അയച്ചു.","रिमाइंडर भेजा गया।"],
+"{} to go":["","ഇനി {}","{} बाकी"],
+"News banners":["","ന്യൂസ് ബാനറുകൾ","न्यूज़ बैनर"],
+"+ New banner":["","+ പുതിയ ബാനർ","+ नया बैनर"],
+"{} · For: {}":["","{} · ആർക്ക്: {}","{} · किसके लिए: {}"],
+"No banners yet.":["","ഇതുവരെ ബാനറുകളില്ല.","अभी कोई बैनर नहीं।"],
+"Heading":["","തലക്കെട്ട്","शीर्षक"],
+"Message (optional)":["","സന്ദേശം (നിർബന്ധമില്ല)","संदेश (वैकल्पिक)"],
+"Show from":["","കാണിച്ചു തുടങ്ങുന്നത്","कब से दिखे"],
+"Till":["","വരെ","कब तक"],
+"Target (optional)":["","ടാർഗറ്റ് (നിർബന്ധമില്ല)","लक्ष्य (वैकल्पिक)"],
+"Achieved":["","നേടിയത്","हासिल"],
+"Who should see it?":["","ആര് കാണണം?","कौन देखे?"],
+"Selected people":["","തിരഞ്ഞെടുത്ത ആളുകൾ","चुने हुए लोग"],
+"Publish":["","പ്രസിദ്ധീകരിക്കുക","प्रकाशित करें"],
+"Tomorrow is a holiday":["","നാളെ അവധിയാണ്","कल छुट्टी है"],
+"Teal":["","ടീൽ","टील"],
+"Blue":["","നീല","नीला"],
+"Orange":["","ഓറഞ്ച്","नारंगी"],
+"Red · urgent":["","ചുവപ്പ് · അടിയന്തരം","लाल · ज़रूरी"],
+"Purple":["","പർപ്പിൾ","बैंगनी"],
+"Green":["","പച്ച","हरा"],
+"Sales team":["","സെയിൽസ് ടീം","सेल्स टीम"],
+"Production team":["","പ്രൊഡക്ഷൻ ടീം","प्रोडक्शन टीम"],
+"Admins":["","അഡ്മിൻമാർ","एडमिन"],
+"Everyone":["","എല്ലാവരും","सभी"],
+"Ended":["","കഴിഞ്ഞു","समाप्त"],
+"Live till":["","വരെ കാണിക്കും","तक दिखेगा"],
+"Edit banner":["","ബാനർ എഡിറ്റ് ചെയ്യുക","बैनर बदलें"],
+"New banner":["","പുതിയ ബാനർ","नया बैनर"],
+"Type a heading.":["","തലക്കെട്ട് ടൈപ്പ് ചെയ്യുക.","शीर्षक लिखें।"],
+"Choose who should see it.":["","ആര് കാണണമെന്ന് തിരഞ്ഞെടുക്കുക.","कौन देखे, चुनें।"],
+"Could not publish. Check the internet and try again.":["","പ്രസിദ്ധീകരിക്കാനായില്ല. ഇന്റർനെറ്റ് നോക്കി വീണ്ടും ശ്രമിക്കുക.","प्रकाशित नहीं हुआ। इंटरनेट जाँचकर फिर कोशिश करें।"],
+"Delete this banner?":["","ഈ ബാനർ ഡിലീറ്റ് ചെയ്യണോ?","यह बैनर हटाएँ?"],
+"Tomorrow":["","നാളെ","कल"],
+"Open":["","തുറക്കുക","खोलें"],
+"Calendar":["","കലണ്ടർ","कैलेंडर"],
+"No reminders.":["","റിമൈൻഡറുകളില്ല.","कोई रिमाइंडर नहीं।"],
+"Set reminder":["","റിമൈൻഡർ സെറ്റ് ചെയ്യുക","रिमाइंडर सेट करें"],
+"About":["","എന്തിനെ കുറിച്ച്","किस बारे में"],
+"Date and time":["","തീയതിയും സമയവും","तारीख़ और समय"],
+"Remind":["","ഓർമ്മിപ്പിക്കുക","किसे याद दिलाएँ"],
+"Note (optional)":["","കുറിപ്പ് (നിർബന്ധമില്ല)","नोट (वैकल्पिक)"],
+"Also add to phone calendar (rings when the app is closed)":["","ഫോൺ കലണ്ടറിലും ചേർക്കുക (ആപ്പ് അടച്ചാലും അലാറം അടിക്കും)","फ़ोन कैलेंडर में भी जोड़ें (ऐप बंद हो तो भी बजेगा)"],
+"Save reminder":["","റിമൈൻഡർ സേവ് ചെയ്യുക","रिमाइंडर सेव करें"],
+"Call the customer":["","കസ്റ്റമറെ വിളിക്കുക","ग्राहक को फ़ोन करें"],
+"CRM lead":["","CRM ലീഡ്","CRM लीड"],
+"In 1 hour":["","1 മണിക്കൂറിൽ","1 घंटे में"],
+"Write what to remind about.":["","എന്ത് ഓർമ്മിപ്പിക്കണമെന്ന് എഴുതുക.","क्या याद दिलाना है, लिखें।"],
+"Choose a time in the future.":["","വരാനിരിക്കുന്ന സമയം തിരഞ്ഞെടുക്കുക.","आगे का समय चुनें।"],
+"Reminder saved.":["","റിമൈൻഡർ സേവ് ചെയ്തു.","रिमाइंडर सेव हुआ।"],
+"Could not save.":["","സേവ് ചെയ്യാനായില്ല.","सेव नहीं हुआ।"],
+"Login to set reminders.":["","റിമൈൻഡർ വെക്കാൻ ലോഗിൻ ചെയ്യുക.","रिमाइंडर के लिए लॉगिन करें।"],
+"Ask me anything about the app, or tell me what to do. For example:":["","ആപ്പിനെ കുറിച്ച് എന്തും ചോദിക്കാം, അല്ലെങ്കിൽ എന്ത് ചെയ്യണമെന്ന് പറയാം. ഉദാഹരണത്തിന്:","ऐप के बारे में कुछ भी पूछें, या बताएँ क्या करना है। जैसे:"],
+"✅ Confirm":["","✅ സ്ഥിരീകരിക്കുക","✅ पुष्टि करें"],
+"✖ Cancel":["","✖ റദ്ദാക്കുക","✖ रद्द करें"],
+"Open the quotation and check ›":["","ക്വട്ടേഷൻ തുറന്ന് പരിശോധിക്കുക ›","कोटेशन खोलकर जाँचें ›"],
+"✨ Assistant":["","✨ അസിസ്റ്റന്റ്","✨ असिस्टेंट"],
+"New chat":["","പുതിയ ചാറ്റ്","नई चैट"],
+"AI can make mistakes. Check before you confirm.":["","AI-ക്ക് തെറ്റ് പറ്റാം. സ്ഥിരീകരിക്കുന്നതിന് മുമ്പ് പരിശോധിക്കുക.","AI से गलती हो सकती है। पुष्टि से पहले जाँचें।"],
+"Speak":["","സംസാരിക്കുക","बोलें"],
+"Type or speak…":["","ടൈപ്പ് ചെയ്യുക അല്ലെങ്കിൽ പറയുക…","लिखें या बोलें…"],
+"Cancelled":["","റദ്ദാക്കി","रद्द किया"],
+"Sorry, I cannot help with that.":["","ക്ഷമിക്കണം, അതിൽ സഹായിക്കാൻ കഴിയില്ല.","माफ़ कीजिए, इसमें मदद नहीं कर सकता।"],
+"The confirmed change was saved, but the reply did not arrive.":["","സ്ഥിരീകരിച്ച മാറ്റം സേവ് ആയി, പക്ഷേ മറുപടി എത്തിയില്ല.","पुष्टि किया बदलाव सेव हुआ, पर जवाब नहीं पहुँचा।"],
+"Assistant is not set up yet. The Admin has to add the AI key.":["","അസിസ്റ്റന്റ് ഇതുവരെ സെറ്റ് ചെയ്തിട്ടില്ല. അഡ്മിൻ AI key ചേർക്കണം.","असिस्टेंट अभी सेट नहीं है। एडमिन को AI key जोड़नी होगी।"],
+"Today’s assistant limit is reached. Try again tomorrow.":["","ഇന്നത്തെ അസിസ്റ്റന്റ് പരിധി കഴിഞ്ഞു. നാളെ ശ്രമിക്കൂ.","आज की असिस्टेंट सीमा पूरी हुई। कल कोशिश करें।"],
+"Could not reach the assistant. Check the internet and try again.":["","അസിസ്റ്റന്റുമായി ബന്ധപ്പെടാനായില്ല. ഇന്റർനെറ്റ് നോക്കി വീണ്ടും ശ്രമിക്കുക.","असिस्टेंट से संपर्क नहीं हुआ। इंटरनेट जाँचकर फिर कोशिश करें।"],
+"Mic did not work here. Tap the text box and use the 🎤 on your keyboard.":["","ഇവിടെ മൈക്ക് പ്രവർത്തിച്ചില്ല. ടെക്സ്റ്റ് ബോക്സിൽ അമർത്തി കീബോർഡിലെ 🎤 ഉപയോഗിക്കൂ.","यहाँ माइक नहीं चला। टेक्स्ट बॉक्स दबाकर कीबोर्ड का 🎤 इस्तेमाल करें।"],
+"Assistant":["","അസിസ്റ്റന്റ്","असिस्टेंट"],
+"White":["","വെള്ള","सफ़ेद"],
+"Black":["","കറുപ്പ്","काला"],
+"Sales Order":["","സെയിൽസ് ഓർഡർ","सेल्स ऑर्डर"],
+"Designer":["","ഡിസൈനർ","डिज़ाइनर"],
+"Bending":["","ബെൻഡിങ്","बेंडिंग"],
+"Fabrication":["","ഫാബ്രിക്കേഷൻ","फ़ैब्रिकेशन"],
+"Cleaning QC":["","ക്ലീനിങ് QC","सफ़ाई QC"],
+"Coating":["","കോട്ടിങ്","कोटिंग"],
+"Papering":["","പേപ്പറിങ്","पेपरिंग"],
+"Assembling":["","അസംബ്ലിങ്","असेंबलिंग"],
+"Packing":["","പാക്കിങ്","पैकिंग"],
+"Delivered":["","ഡെലിവർ ചെയ്തു","डिलीवर हुआ"],
+"Sales Verification":["","സെയിൽസ് വെരിഫിക്കേഷൻ","सेल्स सत्यापन"],
+"New Quotation":["","പുതിയ ക്വട്ടേഷൻ","नया कोटेशन"],
+"Quotation Sent":["","ക്വട്ടേഷൻ അയച്ചു","कोटेशन भेजा"],
+"Hot":["","ഹോട്ട്","हॉट"],
+"Warm":["","വാം","वॉर्म"],
+"Cold":["","കോൾഡ്","कोल्ड"],
+"Follow-up Pending":["","ഫോളോ-അപ്പ് ബാക്കി","फ़ॉलो-अप बाकी"],
+"Negotiation":["","ചർച്ചയിൽ","बातचीत जारी"],
+"Advance Received":["","അഡ്വാൻസ് ലഭിച്ചു","अग्रिम मिला"],
+"Order Confirmed":["","ഓർഡർ ഉറപ്പിച്ചു","ऑर्डर पक्का"],
+"Closed – Converted to Sales Order":["","ക്ലോസ് ചെയ്തു – സെയിൽസ് ഓർഡറായി","बंद – सेल्स ऑर्डर बना"],
+"Closed – Lost":["","ക്ലോസ് ചെയ്തു – നഷ്ടപ്പെട്ടു","बंद – नहीं मिला"],
+"On Hold":["","ഹോൾഡിൽ","रुका हुआ"],
+"Pending for Reply":["","മറുപടി കാത്തിരിക്കുന്നു","जवाब का इंतज़ार"],
+"Remarks (Hold ആണെങ്കിൽ കാരണം നിർബന്ധം)":["Remarks (reason needed for Hold)","",""],
+"{} എന്ന പേരിൽ receive ചെയ്യും":["Will be received as $1","",""],
+"✓ ഒഴിവാക്കിയാൽ പുതിയ quotation-ൽ വരില്ല.":["Unticked items won't appear in new quotations.","",""],
+"Passwords മറയ്ക്കുക":["Hide passwords","",""],
+"Products: Dealer Pro വില, ₹ per sq.ft":["Products: Dealer Pro price, ₹ per sq.ft","",""],
+"പുതിയ feature എല്ലാ products-ലും വരും. വേണ്ടാത്ത product-ൽ നിന്ന് അതിന്റെ \"{}\" തുറന്ന് ഒഴിവാക്കാം.":["A new feature is added to all products. To remove it from a product, open that product's \"$1\" and untick it.","",""],
+"വില ഒഴിച്ചിട്ടാൽ മുകളിലെ \"{}\" നിരക്ക് എടുക്കും.":["If the price is left empty, the \"$1\" rate above is used.","",""],
+"Customer markup %, ഏറ്റവും കുറവ്":["Customer markup %, minimum","",""],
+"Customer markup %, സാധാരണ":["Customer markup %, normal","",""],
+"{}-ന് പുതിയ dealer":["New dealer for $1","",""],
+"+ പുതിയ profile":["+ New profile","",""],
+"1 കള്ളി":["1 pane","",""],
+"2 കള്ളി":["2 panes","",""],
+"3 കള്ളി":["3 panes","",""],
+"4 കള്ളി":["4 panes","",""],
+"{} ആക്കി. വില ₹{}":["Changed to $1. Price ₹$2","",""],
+"Wood Finish ചേർത്തു: ₹{}":["Wood Finish added: ₹$1","",""],
+"{}-ൽ {} ഉണ്ട്. വില കൂട്ടാൻ താഴെ tick ചെയ്യുക.":["$1 includes $2. Tick below to add the price.","",""],
+"സാധാരണ വിലയിലും താഴെയാണ്.":["This is below the normal price.","",""],
+"Discount മാറ്റിയ quotation-ന് വീണ്ടും approve ചെയ്യണം. Save ചെയ്യുമ്പോൾ request ആയി Admin-ന് പോകും.":["A changed discount needs approval again. It goes to Admin as a request when you save.","",""],
+"Admin approval വേണം; അതുവരെ PDF കിട്ടില്ല.":["Admin approval is needed. No PDF until then.","",""],
+"Features, ചിത്രം":["Features and picture","",""],
+"(പുതിയത്)":["(new)","",""],
+"ഒന്നും കണ്ടെത്തിയില്ല.":["Nothing found.","",""],
+"അടുത്ത update-ൽ വരും":["Coming in a later update","","अगले अपडेट में आएगा"],
+"ഇപ്പോൾ {} → discount കഴിഞ്ഞ് {} (GST ഉൾപ്പെടെ). Base price-നു മുകളിൽ {}":["Now $1 → after discount $2 (incl. GST). Above base price $3","",""],
+"Discount തുക കൂടുതലാണ്.":["The discount is too large.","",""],
+"Discount request Admin-ന് അയച്ചു.":["Discount request sent to Admin.","",""],
+"Discount approve ചെയ്തു.":["Discount approved.","",""],
+"Approve ചെയ്യാനുള്ളത്: {}":["Waiting for approval: $1","",""],
+"പേര് ചേർക്കാത്തവ ({})":["Without a name ($1)","",""],
+"{} ഉണ്ടാക്കിയ quotations":["Quotations made by $1","",""],
+"Internet ഇല്ല. വീണ്ടും ശ്രമിക്കുക.":["No internet. Try again.","",""],
+"ഇത് മറ്റൊരാൾ ഇപ്പോൾ മാറ്റി. പുതിയ വിവരം നോക്കി വീണ്ടും ചെയ്യുക.":["Someone else just changed this. Check the new details and try again.","",""],
+"ഇതിന് നിങ്ങൾക്ക് അനുവാദമില്ല.":["You don't have permission for this.","",""],
+"വീണ്ടും login ചെയ്യുക.":["Log in again.","",""],
+"Save ആയില്ല. വീണ്ടും ശ്രമിക്കുക.":["Not saved. Try again.","",""],
+"Username-ഉം password-ഉം നൽകുക.":["Enter username and password.","",""],
+"കുറേ തവണ ശ്രമിച്ചു. അല്പം കഴിഞ്ഞ് നോക്കുക.":["Too many tries. Wait a little.","",""],
+"Username അല്ലെങ്കിൽ password തെറ്റാണ്.":["Wrong username or password.","",""],
+"Setup code-ഉം പേരും നൽകുക.":["Enter the setup code and name.","",""],
+"Admin login ആയി. Users & access-ൽ മറ്റുള്ളവരെ ചേർക്കാം.":["Admin login created. Add others in Users & access.","",""],
+"Setup code തെറ്റാണ്.":["Wrong setup code.","",""],
+"Password മാറ്റി. ഇനി login ചെയ്യുക.":["Password changed. Now log in.","",""],
+"Code തെറ്റാണ് അല്ലെങ്കിൽ സമയം കഴിഞ്ഞു.":["The code is wrong or expired.","",""],
+"പഴയത് അറിയില്ല, പുതിയത് നൽകുക":["Old one unknown, set a new one","",""],
+"എല്ലാ access-ഉം":["Full access","",""],
+"{} മാറ്റുക":["Edit $1","",""],
+"(മാറ്റാൻ മാത്രം എഴുതുക)":["(type only to change)","",""],
+"Password (മാറ്റാൻ മാത്രം എഴുതുക)":["Password (type only to change)","",""],
+"Section തിരഞ്ഞെടുക്കുക.":["Select a section.","",""],
+"നിങ്ങളുടെ Admin password ശരിയായി നൽകുക.":["Enter your correct Admin password.","",""],
+"{} save ചെയ്തു.":["$1 saved.","",""],
+"{}: {}-ന്റെ കയ്യിൽ (Hold)":["$1: with $2 (Hold)","",""],
+"{}: {}-ന്റെ കയ്യിൽ":["$1: with $2","",""],
+"{}: ആരും receive ചെയ്തിട്ടില്ല (Hold)":["$1: not received (Hold)","",""],
+"{}: മറ്റൊരാൾക്ക് കൈമാറുക":["$1: hand over to someone","",""],
+"{}: ആരും receive ചെയ്തിട്ടില്ല":["$1: not received","",""],
+"Receive ചെയ്താലേ Completed, Hold എന്നിവ വരൂ.":["Completed and Hold appear after it is received.","",""],
+"{}-ന് മാത്രമേ ഇത് മാറ്റാനാവൂ.":["Only $1 can change this.","",""],
+"ഈ തിരഞ്ഞെടുപ്പിൽ job ഇല്ല.":["No job in this selection.","",""],
+"{}: പേര് ഒഴിച്ചിടരുത്.":["$1: don't leave the name empty.","",""],
+"{}: ഒരേ പേര് രണ്ടു തവണ, {}":["$1: same name twice, $2","",""],
+"3D ചിത്രം തയ്യാറാക്കുന്നു: {}":["Preparing 3D picture: $1","",""],
+"PDF save ആയില്ല. വീണ്ടും ശ്രമിക്കുക.":["PDF not saved. Try again.","",""],
+"{}: cloud കിട്ടിയില്ല, page അടച്ചാൽ ഇത് നഷ്ടപ്പെടും.":["$1: not connected. This is lost if you close the page.","",""],
+"Save ആയില്ല. Edit permission-ഉം internet-ഉം നോക്കുക.":["Not saved. Check edit permission and internet.","",""],
+"{}% മുതൽ {}% വരെ മാത്രം.":["Only from $1% to $2%.","",""],
+"Advance തുക നൽകി Save update അമർത്തുക.":["Enter the advance amount and tap Save update.","",""],
+"{} ഒഴിവാക്കി. പഴയ quotation-കൾ മായില്ല.":["$1 removed. Old quotations are kept.","",""],
+"Delete ആയില്ല. Internet നോക്കുക.":["Not deleted. Check the internet.","",""],
+"വിവരങ്ങൾ save ചെയ്തു.":["Details saved.","",""],
+"Admin password തെറ്റാണ്.":["Wrong Admin password.","",""],
+"തുറക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.":["Couldn't open. Try again.","",""],
+"{}-ന്റെ login മായ്ച്ചു. പഴയ quotation-കൾ മായില്ല.":["Login of $1 deleted. Old quotations are kept.","",""],
+"Delete ആയില്ല.":["Not deleted.","",""],
+"Save ആയില്ല.":["Not saved.","",""],
+"{} ഇപ്പോൾ {}-ന്റെ കീഴിലുണ്ട്. Team & dealers-ൽ മാറ്റാം.":["$1 is now under $2. Change it in Team & dealers.","",""],
+"{} നിലവിലുണ്ട്.":["$1 already exists.","",""],
+"{} ചേർത്തു.":["$1 added.","",""],
+"Sales order {} ഉണ്ടാക്കി.":["Sales order $1 created.","",""],
+"Delete ചെയ്തു. Filters-ൽ Status: Deleted നോക്കിയാൽ തിരികെ എടുക്കാം.":["Deleted. Find it under Filters, Status: Deleted to restore.","",""],
+"{}-ന്റെ quotation അല്ലെങ്കിൽ dealer ഉള്ളതിനാൽ മായ്ക്കാതെ ✓ ഒഴിവാക്കി. പുതിയ quotation-ൽ ഇനി വരില്ല.":["$1 has quotations or dealers, so it was unticked, not deleted. It won't appear in new quotations.","",""],
+"{} ഒഴിവാക്കി.":["$1 removed.","",""],
+"Receive ചെയ്യുന്നയാളുടെ പേര് നൽകുക.":["Enter the name of the person receiving.","",""],
+"{} നൽകുക.":["Enter $1.","",""],
+"{} ഒഴിവാക്കി. ഉറപ്പിക്കാൻ Save prices അമർത്തുക.":["$1 removed. Tap Save prices to confirm.","",""],
+"മാറ്റങ്ങൾ ഒഴിവാക്കി.":["Changes discarded.","",""],
+"{} ഉപയോഗത്തിലുള്ളതിനാൽ മായ്ക്കാനാവില്ല. പകരം ✓ ഒഴിവാക്കി, ഇനി ലിസ്റ്റിൽ വരില്ല.":["$1 is in use, so it can't be deleted. It was unticked and won't appear in lists.","",""],
+"ഒരേ പേര് രണ്ടു തവണ: {}":["Same name twice: $1","",""],
+"ഈ ഫോണിൽ 3D ചിത്രം കിട്ടില്ല. Catalog drawing കാണിക്കുന്നു.":["This phone can't show the 3D picture. Showing the catalogue drawing.","",""],
+"Reminders":["","റിമൈൻഡറുകൾ","रिमाइंडर"],
+"{} orders":["","{} ഓർഡറുകൾ","{} ऑर्डर"],
+"{} order":["","{} ഓർഡർ","{} ऑर्डर"],
+"Drawing, Material plan, Inventory, Billing":["","ഡ്രോയിങ്, മെറ്റീരിയൽ പ്ലാൻ, സ്റ്റോക്ക്, ബില്ലിങ്","ड्रॉइंग, सामग्री योजना, स्टॉक, बिलिंग"],
+"Dealer (base + {}%)":["","ഡീലർ (അടിസ്ഥാനം + {}%)","डीलर (मूल + {}%)"],
+"Agent (base + {}%)":["","ഏജന്റ് (അടിസ്ഥാനം + {}%)","एजेंट (मूल + {}%)"],
+"Customer (base + {}% to {}%)":["","കസ്റ്റമർ (അടിസ്ഥാനം + {}% മുതൽ {}%)","ग्राहक (मूल + {}% से {}%)"],
+"In-house (own price list)":["","ഇൻ-ഹൗസ് (സ്വന്തം വില ലിസ്റ്റ്)","इन-हाउस (अलग कीमत सूची)"],
+"GST {}% (included)":["","GST {}% (ഉൾപ്പെട്ടത്)","GST {}% (शामिल)"],
+"{} quotations":["","{} ക്വട്ടേഷനുകൾ","{} कोटेशन"],
+"{} quotation":["","{} ക്വട്ടേഷൻ","{} कोटेशन"],
+"{} due":["","{} ബാക്കി","{} बकाया"],
+"category തിരിച്ച്":["","വിഭാഗം തിരിച്ച്","श्रेणी अनुसार"],
+"By category":["","വിഭാഗം തിരിച്ച്","श्रेणी अनुसार"],
+"Week of {}":["","{} ആഴ്ച","{} का हफ़्ता"],
+"Completed {} of {}":["","പൂർത്തിയായത് {} / {}","पूरे {} / {}"],
+"{} piece":["","{} പീസ്","{} पीस"],
+"{} pieces":["","{} പീസുകൾ","{} पीस"],
+"piece":["","പീസ്","पीस"],
+"{} / piece":["","{} / പീസ്","{} / पीस"],
+"{} sq.ft per piece":["","ഒരു പീസിന് {} sq.ft","प्रति पीस {} sq.ft"],
+"{} cm":["","{} സെ.മീ","{} सेमी"],
+"{} inch":["","{} ഇഞ്ച്","{} इंच"],
+"{} feet":["","{} അടി","{} फ़ुट"],
+"{} metre":["","{} മീറ്റർ","{} मीटर"],
+"inch":["","ഇഞ്ച്","इंच"],
+"feet":["","അടി","फ़ुट"],
+"metre":["","മീറ്റർ","मीटर"],
+"Rock Gray":["","റോക്ക് ഗ്രേ","रॉक ग्रे"],
+"Coffee":["","കോഫി","कॉफ़ी"],
+"Wood Finish":["","വുഡ് ഫിനിഷ്","वुड फ़िनिश"],
+"{}: % added to the base price":["","{}: അടിസ്ഥാന വിലയോട് ചേർക്കുന്ന %","{}: मूल कीमत में जोड़ा जाने वाला %"],
+"{}: lowest % a salesperson can give":["","{}: സെയിൽസ്‌പേഴ്സണ് നൽകാവുന്ന കുറഞ്ഞ %","{}: सेल्सपर्सन का न्यूनतम %"],
+"GST %":["","GST ശതമാനം","GST प्रतिशत"],
+"Minimum sq.ft per piece":["","ഒരു പീസിന്റെ കുറഞ്ഞ sq.ft","प्रति पीस न्यूनतम sq.ft"],
+"Round sq.ft to nearest (0 = exact)":["","sq.ft റൗണ്ട് ചെയ്യുക (0 = കൃത്യം)","sq.ft राउंड करें (0 = सटीक)"],
+"Advance payment %":["","അഡ്വാൻസ് %","अग्रिम %"],
+"Validity (days)":["","സാധുത (ദിവസം)","वैधता (दिन)"],
+"Production time (days)":["","നിർമ്മാണ സമയം (ദിവസം)","बनाने का समय (दिन)"],
+"Pending for update after (days)":["","അപ്ഡേറ്റ് ബാക്കി ആകുന്നത് (ദിവസം)","कितने दिन बाद अपडेट बाकी"],
+"Long pending after (days)":["","ഏറെ നാളായി ബാക്കി ആകുന്നത് (ദിവസം)","कितने दिन बाद लंबित"],
+"Company name":["","കമ്പനിയുടെ പേര്","कंपनी का नाम"],
+"Line under the name":["","പേരിന് താഴെയുള്ള വരി","नाम के नीचे की पंक्ति"],
+"Website":["","വെബ്സൈറ്റ്","वेबसाइट"],
+"Address":["","വിലാസം","पता"],
+"Bank details, one per line (Bank: name)":["","ബാങ്ക് വിവരങ്ങൾ, ഓരോ വരിയിൽ ഒന്ന് (Bank: name)","बैंक विवरण, हर पंक्ति में एक (Bank: name)"],
+"Regards & thanks: name and phone, one per line":["","നന്ദി ഭാഗത്ത്: പേരും ഫോണും, ഓരോ വരിയിൽ ഒന്ന്","धन्यवाद भाग: नाम और फ़ोन, हर पंक्ति में एक"],
+"About us":["","ഞങ്ങളെ കുറിച്ച്","हमारे बारे में"],
+"Product specifications, one per line":["","പ്രൊഡക്റ്റ് സ്പെസിഫിക്കേഷൻ, ഓരോ വരിയിൽ ഒന്ന്","उत्पाद विवरण, हर पंक्ति में एक"],
+"Terms and conditions, one per line":["","നിബന്ധനകൾ, ഓരോ വരിയിൽ ഒന്ന്","नियम और शर्तें, हर पंक्ति में एक"],
+"3D pictures in the PDF (slower)":["","PDF-ൽ 3D ചിത്രങ്ങൾ (സാവധാനം)","PDF में 3D चित्र (धीमा)"],
+"👁 Show password":["","👁 പാസ്‌വേഡ് കാണിക്കുക","👁 पासवर्ड दिखाएँ"],
+"Show password":["","പാസ്‌വേഡ് കാണിക്കുക","पासवर्ड दिखाएँ"],
+"Deactivate":["","നിർത്തിവെക്കുക","निष्क्रिय करें"],
+"3 days":["","3 ദിവസം","3 दिन"],
+"1 week":["","1 ആഴ്ച","1 हफ़्ता"],
+"{} days":["","{} ദിവസം","{} दिन"],
+"HR":["","HR","HR"],
+"Categories, features":["","വിഭാഗങ്ങൾ, ഫീച്ചറുകൾ","श्रेणियाँ, विशेषताएँ"],
+"Go to {}, scan the QR there and take a selfie.":["","{} എന്ന സ്ഥലത്ത് പോയി അവിടത്തെ QR സ്കാൻ ചെയ്ത് സെൽഫി എടുക്കുക.","{} पर जाएँ, वहाँ का QR स्कैन करें और सेल्फ़ी लें।"],
+"OT approved (h)":["","അംഗീകരിച്ച OT (മണിക്കൂർ)","मंज़ूर OT (घंटे)"],
+"Not marked":["","രേഖപ്പെടുത്തിയിട്ടില്ല","दर्ज नहीं"]
+};
+const N={en:0,ml:1,hi:2}[lang],ml=/[\u0d00-\u0d7f]/,norm=s=>s.replace(/\s+/g,' ').trim(),re=s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&');
+const exact=new Map(Object.entries(T).map(([k,v])=>[k,v[N]||k]));
+// these short patterns only count things, so the changing part must be a number
+const NUM=/^\{\} (orders?|quotations?|due|cm|inch|feet|metre|pieces?|days|\/ piece)$/;
+const pats=[...exact].filter(([k])=>k.includes('{}')&&/[A-Za-z\u0d00-\u0d7f]{2}/.test(k.replace(/\{\}/g,''))).sort((a,b)=>b[0].length-a[0].length)
+ .map(([k,v])=>[new RegExp('^'+k.split('{}').map(re).join(NUM.test(k)?'([\\d₹][\\d₹.,]*)':'(.*?)')+'$'),v]);
+const parts=N===1?[]:[...exact].filter(([k])=>ml.test(k)&&k.length>12&&!k.includes('{}')).sort((a,b)=>b[0].length-a[0].length);
+const seen=new Map();
+function one(t,d){let r=exact.get(t);if(r!==undefined)return r;if(d>4||!t)return t;
+ for(const[p,v]of pats){const m=t.match(p);if(m){let i=0;return v.replace(/\{\}/g,()=>one(m[++i]||'',d+1))}}
+ let m;
+ if(t.includes('·'))return t.split(/(\s*·\s*)/).map((x,i)=>i%2?x:one(x,d+1)).join('');
+ if(t.includes(' → '))return t.split(' → ').map(x=>one(x,d+1)).join(' → ');
+ if(m=t.match(/^([^A-Za-z\u0d00-\u0d7f0-9]+)(.+)$/))return m[1]+one(m[2],d+1);
+ if(m=t.match(/^(.+?)(\s*[:*›?.]+|\s*\([^()]*\d[^()]*\)|\s+\d+)$/)){const a=exact.get(m[1]);if(a!==undefined)return a+m[2]}
+ if(m=t.match(/^([^:]{2,40}:)\s+(.+)$/)){const a=exact.get(m[1]),b=exact.get(m[1].slice(0,-1));if(a!==undefined||b!==undefined)return(a??b+':')+' '+one(m[2],d+1)}
+ for(const[k,v]of parts)if(t.includes(k))t=t.split(k).join(v);
+ return t}
+function tr(s){let v=seen.get(s);if(v===undefined){const t=norm(s),r=t?one(t,0):t;v=r===t?s:s.match(/^\s*/)[0]+r+s.match(/\s*$/)[0];if(seen.size>4000)seen.clear();seen.set(s,v)}return v}
+window.archEnglish=s=>lang==='en'?tr(s):s;
+window.archLang=()=>lang;
+const ask=window.confirm.bind(window);window.confirm=m=>ask(tr(String(m)));
+const ATTR=['placeholder','title','aria-label'],SKIP='.mbub,[data-noi18n]';
+function walk(n){if(n.nodeType===3){const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest?.(SKIP))return;const v=tr(n.data);if(v!==n.data){
+   // an option without a value uses its text as the value the app reads, so keep the original
+   if(p.nodeName==='OPTION'&&!p.hasAttribute('value'))p.setAttribute('value',p.text);n.data=v}return}
+ if(n.nodeType!==1||/^(SCRIPT|STYLE)$/.test(n.nodeName)||n.matches(SKIP))return;for(const a of ATTR){const v=n.getAttribute(a);if(v){const w=tr(v);if(w!==v)n.setAttribute(a,w)}}for(const c of n.childNodes)walk(c)}
 addEventListener('DOMContentLoaded',()=>{
- for(const id of['v-login','v-home']){const box=document.getElementById(id);if(!box)continue;const b=document.createElement('select');b.setAttribute('aria-label','Language');b.style.cssText='display:block;width:auto;margin:20px auto 0';
+ for(const id of['v-login','v-home']){const box=document.getElementById(id);if(!box)continue;const b=document.createElement('select');b.setAttribute('aria-label','Language');b.setAttribute('data-noi18n','');b.style.cssText='display:block;width:auto;margin:20px auto 0';
   for(const[k,n]of Object.entries(LANGS))b.add(new Option(n,k,false,k===lang));
   b.onclick=e=>e.stopPropagation();b.onchange=()=>{try{localStorage.setItem(KEY,b.value)}catch(x){}location.reload()};box.append(b)}
- if(lang==='ml')return;document.documentElement.lang=lang;walk(document.body);
+ document.documentElement.lang=lang;walk(document.body);
  new MutationObserver(list=>{for(const m of list){if(m.type==='childList')m.addedNodes.forEach(walk);else walk(m.target)}}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTR})});
 })();

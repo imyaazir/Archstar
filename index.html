@@ -248,7 +248,7 @@ html .amod.mmod.mmod{align-items:stretch;padding:0}html .amod.mmod.mmod .abox{he
 .mst.Pending{background:#e8a317;color:#1c1a08}.mst.Approved{background:#17803a;color:#fff}.mst.Rejected{background:#b3261e;color:#fff}.mst.Done{background:#1f6fc0;color:#fff}
 #tiles a[data-n]{position:relative}#tiles a[data-n]::after{content:attr(data-n);position:absolute;top:0;left:60%;background:var(--red);color:#fff;border-radius:99px;font:700 11px/18px Inter,sans-serif;min-width:18px;padding:0 5px}
 </style>
-<style id="aicss">
+<style id="aicss">html[lang=ml] #nav a,html[lang=ml] #nav:has(a:nth-child(6)) a{font-size:8.8px;letter-spacing:-.3px;padding-left:1px;padding-right:1px;overflow:hidden;overflow-wrap:anywhere;line-height:1.25}.aimod .mhead{gap:8px}.aimod .mhead h2{font-size:18px;white-space:nowrap}.aimod .mhead button{font-size:13px;white-space:nowrap;padding:8px 10px}
 #aifab{position:fixed;right:14px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:60;width:56px;height:56px;border-radius:50%!important;border:0;padding:0;margin:0;font-size:25px;background:linear-gradient(135deg,#0f8a80,#2f6fd0,#7a5bc4)!important;box-shadow:inset 0 1px 0 #ffffff66,0 10px 24px #2f6fd066;color:#fff}
 .aimod .abox{display:flex;flex-direction:column}.ailog{flex:1;overflow-y:auto;min-height:0;padding:4px 0}
 .aiex{display:block;width:100%;text-align:left;margin:0 0 8px;font-weight:400!important;border-radius:16px!important}
@@ -1072,7 +1072,7 @@ function aiDraft(i,k){reset();const set=(id,v,ev='input')=>{const el=$(id);el.va
   const n=Q.lines.length;$('add').onclick();if(Q.lines.length>n)added.push(it.product+' '+it.width+'×'+it.height+' '+it.unit+' × '+it.quantity);else problems.push(it.product+' not added: '+$('msg').firstElementChild.textContent)}
  if(!added.length)return{error:'Nothing was added. '+problems.join('; ')};
  return{opened:true,added,problems,total_with_gst:Math.round(calc(cur()).t),note:'Filled in, NOT saved. The user must open it, check and press Save.'}}
-const aiContext=()=>['User: '+(ME.n||'')+' ('+(admin()?'Admin':'Staff')+')','Today: '+aiDay(),'Time now: '+new Date().toTimeString().slice(0,5),'Access: '+[can('crm')?(viewOnly('sales')?'CRM view only':'CRM and quotations'):'no CRM',canPage('new')?'can make quotations':'cannot make quotations',canPage('production')?'production screen':'no production',can('all')?'sees everyone\'s data':'sees only own data',can('appr')?'can approve':'cannot approve'].join('; '),
+const aiContext=()=>['User: '+(ME.n||'')+' ('+(admin()?'Admin':'Staff')+')','Today: '+aiDay(),'App screens are shown in '+({ml:'Malayalam',hi:'Hindi'}[window.archLang?.()]||'English')+'. When the user writes in that language, name buttons as on screen with the English name in brackets.','Time now: '+new Date().toTimeString().slice(0,5),'Access: '+[can('crm')?(viewOnly('sales')?'CRM view only':'CRM and quotations'):'no CRM',canPage('new')?'can make quotations':'cannot make quotations',canPage('production')?'production screen':'no production',can('all')?'sees everyone\'s data':'sees only own data',can('appr')?'can approve':'cannot approve'].join('; '),
  'Quotation categories allowed: '+CATS().filter(k=>konOn(k)&&can('k_'+k)).map(k=>KN[k]).join(', '),'Statuses: '+STA().map(sl).join(', ')].join('\n');
 // production, leave, messages and reminders
 const aiShop=()=>jobsV(),aiSame=(a,b)=>String(a).toLowerCase().replace(/\s+/g,' ').trim()===String(b).toLowerCase().replace(/\s+/g,' ').trim(),
@@ -1245,7 +1245,7 @@ box.onclick=e=>{e.stopPropagation();const b=e.target.closest('button[data-ld]');
   const p={...(edit?{id:edit.id}:{}),name:n,ph:show('ph')?val('ld-ph'):edit?.ph||'',pl:show('pl')?val('ld-pl'):edit?.pl||'',kind:val('ld-k'),sm:every()&&!autoSm()?val('ld-sm'):edit?.sm||me,cf};
   return send(async()=>{open=(await cloud.saveLead(p,ev)).id;edit=null;mode='one';draw();say('Lead saved.')})}
  if(a==='up'){const ev=event();if(!ev)return;return send(async()=>{await cloud.saveLead(l,ev);draw();say('Update saved.')})}
- if(a==='del'){if(b.textContent!=='Confirm delete'){b.textContent='Confirm delete';return}return send(async()=>{await cloud.delLead(l.id);mode='list';draw()})}
+ if(a==='del'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Confirm delete';return}return send(async()=>{await cloud.delLead(l.id);mode='list';draw()})}
  if(a==='quote'){reset();const k=l.kind||'customer';$('kind').value=k;Q.lead=l.id;$('cat').value=k;party2(l.sm||'','','');$('cn').value=l.name;$('cph').value=l.ph||'';$('cpl').value=l.pl||'';render();location.hash='new'}};
 window.openLead=id=>{location.hash='crm';setTimeout(()=>{if(!all().some(x=>x.id===id))return say('This lead is no longer available.');open=id;mode='one';draw();box.scrollIntoView()},100)};
 window.onLeads=()=>{repR();if(!cloud.me){mode='list';find=filt='';box.innerHTML='';return}box.hidden=!can('crm');if(mode==='list'){const f=document.activeElement?.id;if(f!=='ld-q'&&f!=='ld-f')draw()}};
