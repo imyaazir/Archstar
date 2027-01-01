@@ -2,7 +2,7 @@
 (()=>{
 // [selector, the button asks again by itself after the first tap]
 const RULES=[['#v-saved [data-del]',true],['[data-paydel]',true],['[data-ud]',true],['[data-h="cdel"]',true],['[data-ld="del"]',true],['[data-hx="loandel"]',true],['[data-hx="docdel"]',true],
- ['#v-crm [data-a="del"]',true],['#v-people [data-rm]'],['#v-prices [data-rp]'],['#v-prices [data-ra]'],['#v-prices [data-rg]'],['#v-setup [data-del]'],['#items [data-x]'],['[data-gd]'],['[data-nd]'],['[data-u="mdel"]'],['[data-h="holdel"]'],['#clear']];
+ ['#v-crm [data-a="del"]',true],['#v-people [data-rm]'],['[data-dpx]'],['#v-prices [data-rp]'],['#v-prices [data-ra]'],['#v-prices [data-rg]'],['#v-setup [data-del]'],['#items [data-x]'],['[data-gd]'],['[data-nd]'],['[data-u="mdel"]'],['[data-h="holdel"]'],['#clear']];
 let pass=false;
 const again=b=>{if(b.isConnected)return b;const a=[...b.attributes].filter(x=>x.name.startsWith('data-'));return a.length?document.querySelector('button'+a.map(x=>`[${x.name}="${CSS.escape(x.value)}"]`).join('')):null};
 const nameOf=b=>{const row=b.closest('.ur,.pp,.apt,.hl,.pr,.ol,.unit,details,tr,.dq,.gt,.card');if(!row)return'';const i=row.querySelector('input:not([type=checkbox]):not([type=color]):not([type=password])');const t=row.querySelector('b,h3,h2,td');return((i&&i.value)||(t&&t.textContent)||'').trim().slice(0,60)};
