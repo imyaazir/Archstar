@@ -13,7 +13,7 @@ function paint(){const e=C.esc,U=C.users().filter(u=>!u.acc?.kiosk),ids=new Set(
  <h3>User IDs not in Staff (${noStaff.length})</h3>${noStaff.map(u=>{const m=noId.find(x=>same(x.name,u.n));
   return row(u.n,u.u,open===u.id?`<label>Staff ID<input id="sf-code" autocomplete="off" autocapitalize="characters" value="${e(nextCode())}"></label><div class="row"><button class="p" data-sf="save" data-id="${e(u.id)}">Save</button><button data-sf="no">Cancel</button></div>`
   :m?`<button class="p" data-sf="link" data-id="${e(u.id)}" data-emp="${e(m.id)}">Link to existing staff</button> <span translate="no">${e(m.code)}</span>`:`<button data-sf="add" data-id="${e(u.id)}">Add as staff</button>`)}).join('')||'<p class="dim">None.</p>'}`}
-async function draw(force){if(!box||(!force&&open))return;const n=++seq;try{const L=await list();if(n!==seq)return;emps=L;paint();box.hidden=false}catch(x){if(n===seq)box.hidden=true}}
+async function draw(force){if(!box||(!force&&open))return;const n=++seq;try{const L=await list();if(n!==seq)return;emps=L;paint();box.closest('details').hidden=false}catch(x){if(n===seq)box.closest('details').hidden=true}}
 async function save(p,ok){const r=await C.hr('emp',p);if(r?.error){C.say(r.error);return false}C.say(ok);return true}
 async function click(ev){const b=ev.target.closest('[data-sf]');if(!b||busy)return;const {sf,id}=b.dataset;
  if(sf==='add'){open=id;return paint()}if(sf==='no'){open='';return paint()}

@@ -60,7 +60,7 @@ const T=
 "Users & access":["","യൂസേഴ്സ് & ആക്സസ്","यूज़र और अनुमति"],
 "Save":["","സേവ്","सेव करें"],
 "Cancel":["","റദ്ദാക്കുക","रद्द करें"],
-"Users":["","യൂസേഴ്സ്","यूज़र"],
+"Users":["","യൂസർമാർ","यूज़र"],
 "Passwords കാണിക്കുക":["Show passwords","","पासवर्ड दिखाएँ"],
 "നിങ്ങളുടെ Admin password":["Your Admin password","","आपका एडमिन पासवर्ड"],
 "തുറക്കുക":["Open","","खोलें"],
@@ -1342,7 +1342,11 @@ const T=
 "Powder coating and wooden texture":["","Powder coating-ഉം wooden texture-ഉം","Powder coating और wooden texture"],
 "Powder coating only":["","Powder coating മാത്രം","सिर्फ़ powder coating"],
 "Wooden texture only":["","Wooden texture മാത്രം","सिर्फ़ wooden texture"],
-"Made by":["","തയ്യാറാക്കിയത്","बनाने वाले"]
+"Made by":["","തയ്യാറാക്കിയത്","बनाने वाले"],
+"+ Add new user":["","+ പുതിയ user ചേർക്കുക","+ नया user जोड़ें"],
+"Log out?":["","ലോഗൗട്ട് ചെയ്യണോ?","लॉग आउट करें?"],
+"Are you sure you want to log out?":["","ലോഗൗട്ട് ചെയ്യണമെന്ന് ഉറപ്പാണോ?","क्या आप सच में लॉग आउट करना चाहते हैं?"],
+"Yes, log out":["","അതെ, ലോഗൗട്ട്","हाँ, लॉग आउट"]
 };
 const N={en:0,ml:1,hi:2}[lang],ml=/[\u0d00-\u0d7f]/,norm=s=>s.replace(/\s+/g,' ').trim(),re=s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&');
 const exact=new Map(Object.entries(T).map(([k,v])=>[k,v[N]||k]));
