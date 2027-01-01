@@ -36,6 +36,7 @@ async function refreshT(){const v=view;if(v.p!=='thread')return;const x=D?.items
 const err=t=>{const p=$('m-err');if(p){p.textContent=t;p.hidden=!t}};
 function close(){box?.remove();box=null;T=null;view={p:'list'}}
 function open(){if(box)return;box=document.createElement('div');box.className='amod mmod';box.innerHTML='<div class="abox"></div>';document.body.append(box);paint();load(true).then(()=>{if(view.p==='list')paint()});
+ box.addEventListener('input',()=>err(''));
  box.addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!b||b.dataset.remind)return;const d=b.dataset;
   const run=async(act,p,after)=>{b.disabled=true;err('');try{const r=await C.rpc(act,p);await after(r)}catch(x){b.disabled=false;err('Could not send. Check the internet and try again.')}};
   if(d.mx)return close();
