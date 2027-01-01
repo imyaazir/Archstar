@@ -8,7 +8,7 @@ const e=s=>C.esc(s),when=t=>new Date(t).toLocaleString('en-IN',{day:'2-digit',mo
  atTen=n=>{const d=new Date();d.setDate(d.getDate()+n);d.setHours(10,0,0,0);return d};
 async function load(force){const id=C?.me()||'';if(id!==uid){uid=id;D={items:[],users:[]};at=0;seen=new Set()}
  if(!id){draw();return}if(busy||(!force&&Date.now()-at<60000)){draw();return}busy=true;
- try{const d=await C.rpc('list');if(id===uid){D=d;at=Date.now()}}catch(x){}busy=false;draw()}
+ try{const d=await C.rpc('list');if(id===uid&&d?.items){D=d;at=Date.now()}}catch(x){}busy=false;draw()}
 const row=r=>`<div class="hl rmr"><span><b>${e(r.title)}</b><small class="${due(r)?'bad':''}">${when(r.at)}${r.mine?(r.from&&r.from!==r.who?' · from '+e(r.from):''):' · for '+e(r.who)}${r.note?' · '+e(r.note):''}</small></span>
  <div class="row"><button data-rmdone="${r.id}">Done</button>${r.mine?`<button data-rmlater="${r.id}">Tomorrow</button>`:''}${r.type?`<button data-rmopen="${r.id}">Open</button>`:''}<button data-rmcal="${r.id}">Calendar</button></div></div>`;
 function draw(){const box=$('rmbox');if(!box)return;box.hidden=!uid;if(!uid){$('rmpop')?.remove();return}
