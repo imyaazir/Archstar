@@ -1352,7 +1352,18 @@ const T=
 "Powder coating":["","പൗഡർ കോട്ടിംഗ്","पाउडर कोटिंग"],
 "Wooden texture":["","വുഡൻ ടെക്സ്ചർ","वुडन टेक्सचर"],
 "Customer can change to the other finish":["","Customer-ന് മറ്റേ ഫിനിഷ് തിരഞ്ഞെടുക്കാം","ग्राहक दूसरी फ़िनिश चुन सकता है"],
-"Extra price for the other finish (₹)":["","മറ്റേ ഫിനിഷിന് അധിക വില (₹)","दूसरी फ़िनिश की अतिरिक्त कीमत (₹)"]
+"Extra price for the other finish (₹)":["","മറ്റേ ഫിനിഷിന് അധിക വില (₹)","दूसरी फ़िनिश की अतिरिक्त कीमत (₹)"],
+"Access level":["","ആക്സസ് ലെവൽ","एक्सेस स्तर"],
+"Other permissions":["","മറ്റ് അനുമതികൾ","अन्य अनुमतियाँ"],
+"Make a login and choose access":["","Login ഉണ്ടാക്കി access കൊടുക്കാം","लॉगिन बनाएँ और एक्सेस चुनें"],
+"Edit, stop or delete a login":["","Login മാറ്റാം, നിർത്താം, മായ്ക്കാം","लॉगिन बदलें, रोकें या हटाएँ"],
+"Ready-made access sets":["","തയ്യാറാക്കിയ access കൂട്ടങ്ങൾ","तैयार एक्सेस सेट"],
+"Join HR staff and logins":["","HR staff-ഉം login-ഉം ചേർക്കാം","HR स्टाफ़ और लॉगिन जोड़ें"],
+"Theme and general choices":["","Theme, പൊതുവായ കാര്യങ്ങൾ","थीम और सामान्य विकल्प"],
+"Fields, categories and colours":["","Field, category, നിറങ്ങൾ","फ़ील्ड, श्रेणियाँ और रंग"],
+"Lead sources, statuses and fields":["","Lead source, status, field","लीड स्रोत, स्थिति और फ़ील्ड"],
+"Sections, checks and materials":["","Section, പരിശോധന, material","सेक्शन, जाँच और सामग्री"],
+"Add new user":["","പുതിയ user ചേർക്കുക","नया user जोड़ें"]
 };
 const N={en:0,ml:1,hi:2}[lang],ml=/[\u0d00-\u0d7f]/,norm=s=>s.replace(/\s+/g,' ').trim(),re=s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&');
 const exact=new Map(Object.entries(T).map(([k,v])=>[k,v[N]||k]));
