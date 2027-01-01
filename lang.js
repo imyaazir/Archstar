@@ -1372,7 +1372,11 @@ const T=
 "Accounts":["","അക്കൗണ്ട്സ്","अकाउंट्स"],
 "Marketing":["","മാർക്കറ്റിംഗ്","मार्केटिंग"],
 "{} added.":["","{} ചേർത്തു.","{} जोड़ा गया।"],
-"{} removed.":["","{} ഒഴിവാക്കി.","{} हटाया गया।"]
+"{} removed.":["","{} ഒഴിവാക്കി.","{} हटाया गया।"],
+"Not set (automatic)":["","സെറ്റ് ചെയ്തിട്ടില്ല (automatic)","सेट नहीं (अपने आप)"],
+"Optional: choose in the quotation":["","Optional: quotation-ൽ തിരഞ്ഞെടുക്കാം","वैकल्पिक: कोटेशन में चुनें"],
+"Powder coating: extra ₹":["","പൗഡർ കോട്ടിംഗ്: അധികം ₹","पाउडर कोटिंग: अतिरिक्त ₹"],
+"Wooden texture: extra ₹":["","വുഡൻ ടെക്സ്ചർ: അധികം ₹","वुडन टेक्सचर: अतिरिक्त ₹"]
 };
 const N={en:0,ml:1,hi:2}[lang],ml=/[\u0d00-\u0d7f]/,norm=s=>s.replace(/\s+/g,' ').trim(),re=s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&');
 const exact=new Map(Object.entries(T).map(([k,v])=>[k,v[N]||k]));
