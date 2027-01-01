@@ -536,19 +536,19 @@ async function savePE(n){if(db&&!peLoaded){people();return say('ലിസ്റ�
 const state=j=>over(j)?'Completed':j.hold?'Hold':'In production',cls=(j,i)=>j.skip.includes(i)?'s':i<j.st?'d':i===j.st?'c':'';
 // each stage must be received by a named person before it can be completed or put on hold
 let jd=false,jshow='',jpan=null,jck=new Set(),jopen=new Set();
-const verif=j=>!over(j)&&gk0(j)===SV,holds=x=>!ME||admin()||who(x)?.n===me,canDo=(k,x)=>!over(x)&&inDep(x)&&jobOk(k),
+const verif=j=>!over(j)&&gk0(j)===SV,holds=x=>!ME||admin()||who(x)?.n===me||who(x)?.as===me,canDo=(k,x)=>!over(x)&&inDep(x)&&jobOk(k),
  canRecv=x=>canDo('recv',x)&&!who(x),canNext=x=>canDo('next',x)&&!!who(x)&&holds(x)&&!x.hold,
  where=(q,f=x=>gn(gk0(x)))=>{const m=new Map();for(const x of units(q))if(!over(x))m.set(f(x),(m.get(f(x))||0)+x.l.q);return[...m].map(([k,n])=>esc(k)+' '+n).join(' · ')};
 function unitCard(q,x){const j=q.job,i=x.i,G=sgs(x),w=who(x),o=over(x),n=o?'Completed':esc(gn(gk0(x))),b=(a,label,p)=>`<button ${p?'class="p" ':''}data-u="${a}" data-i="${i}">${label}</button>`;
- const btn=o?'':!inDep(x)?'':!w?(jobOk('recv')?b('recv','Receive',1):''):!holds(x)?'':(x.hold?(jobOk('hold')?b('resume','Resume',1):''):(jobOk('next')?b('next','Completed',1):'')+(jobOk('hold')?b('hold','Hold'):''));
+ const btn=o?'':!inDep(x)?'':!w?(jobOk('recv')?b('recv','Receive',1):''):!holds(x)?'':(x.hold?(jobOk('hold')?b('resume','Resume',1):''):(jobOk('next')?b('next','Completed',1):'')+b('assign','Assigned to')+(jobOk('hold')?b('hold','Hold'):''));
  const more=o?'':!inDep(x)?'':(w&&holds(x)&&jobOk('hand')?b('hand','Hand over'):'')+(admin()&&!w&&x.st<G.length-1?b('skip','Skip stage'):'');
  return`<div class="unit"><label class="uh">${!o&&(canRecv(x)||canNext(x))?`<input type="checkbox" data-ck="${i}" ${jck.has(i)?'checked':''}>`:''}<span><b>${i+1} · ${esc(x.l.n)}</b><small>${x.l.w} × ${x.l.h} ${x.l.u} · Qty ${x.l.q}</small></span>${can('amt')?`<b class="uv">${rs(uval(q,i))}</b>`:''}</label>
  <div class="ubar">${G.map((s,k)=>`<i class="${cls(x,k)}"></i>`).join('')}</div>
- <div class="ub"><span><b>${n}${x.hold?' (Hold)':''}</b><small>${o?'':w?esc(w.n)+' · '+when(w.at)+(w.m?' · '+esc(w.m):'')+(w.x||[]).map(f=>'<br>'+esc(f.n)+': '+esc(f.v)).join(''):'receive ചെയ്തിട്ടില്ല'}</small></span><span class="ua">${btn}</span></div>
+ <div class="ub"><span><b>${n}${x.hold?' (Hold)':''}</b><small>${o?'':w?'Received by '+esc(w.n)+' · '+when(w.at)+(w.as?'<br>Assigned to: <b>'+esc(w.as)+'</b>':'')+(w.m?' · '+esc(w.m):'')+(w.x||[]).map(f=>'<br>'+esc(f.n)+': '+esc(f.v)).join(''):'receive ചെയ്തിട്ടില്ല'}</small></span><span class="ua">${btn}</span></div>
  ${jpan&&jpan.ids.length===1&&jpan.ids[0]===i?panel(q):''}
  ${specBox(q,x)}
  ${matBox(q,x)}
- <details data-op="${i}" ${jopen.has(i)?'open':''}><summary>Stages</summary>${G.map((s,k)=>{const c=cls(x,k),p=who(x,k);return`<div class="st ${c}"><i></i><span>${esc(gn(s))}${p?`<small>${esc(p.n)} · ${when(p.at)}${p.out&&p.out!==p.at?' – '+when(p.out):''}</small>`:''}</span><span>${c==='c'?(x.hold?'On hold':p?'In progress':'Not received'):{d:'Completed',s:'Skipped'}[c]||'Waiting'}</span></div>`}).join('')}${more?`<div class="row">${more}</div>`:''}${admin()&&(x.st>2||w)?`<div class="row">${b('undo','Undo last step')}</div>`:''}</details></div>`}
+ <details data-op="${i}" ${jopen.has(i)?'open':''}><summary>Stages</summary>${G.map((s,k)=>{const c=cls(x,k),p=who(x,k);return`<div class="st ${c}"><i></i><span>${esc(gn(s))}${p?`<small>${esc(p.n)}${p.as?' → '+esc(p.as):''} · ${when(p.at)}${p.out&&p.out!==p.at?' – '+when(p.out):''}</small>`:''}</span><span>${c==='c'?(x.hold?'On hold':p?'In progress':'Not received'):{d:'Completed',s:'Skipped'}[c]||'Waiting'}</span></div>`}).join('')}${more?`<div class="row">${more}</div>`:''}${admin()&&(x.st>2||w)?`<div class="row">${b('undo','Undo last step')}</div>`:''}</details></div>`}
 // everything about one product: drawing, size, features, extra fields
 const specRows=(q,l)=>[['Product',l.n],['Size (H × W)',l.h+' × '+l.w+' '+l.u],['Quantity',l.q],['Options',inf(l)],['Features',l.ad.map(an).join(', ')||'None'],...(q.cf||[]).map(c=>[c.n,c.v]),['Location',q.pl],['Delivery date',dmy(q.job.del||q.edd)]].filter(r=>r[1]!==''&&r[1]!=null);
 function specBox(q,x){const k='d'+x.i;return`<details data-op="${k}" ${jopen.has(k)?'open':''}><summary class="madd">Drawing &amp; details</summary><canvas class="dw" data-dw="${x.i}" width="680" height="600"></canvas><div class="kv">${specRows(q,x.l).map(([a,b])=>`<span class="dim">${esc(a)}</span><span>${esc(b)}</span>`).join('')}</div><div class="row"><button data-u="pdf" data-i="${x.i}">Download PDF</button></div></details>`}
@@ -566,9 +566,11 @@ async function matDo(b){const q=quotes.find(x=>x.id===jid),i=+b.dataset.i;if(!q)
  const s=$('mn'+i).value,v=s===''||s==='+'?null:OP.mt[+s],n=v?v.n:s==='+'?$('mx'+i).value.trim():'';if(!n){say('Select a material.');return $('mn'+i).focus()}
  const used=r3(num($('mq'+i).value)),waste=r3(num($('mw'+i).value));if(!(used>=0&&waste>=0&&used+waste>0)){say('Enter the quantity used or wasted.');return $('mq'+i).focus()}
  done(()=>cloud.mat(q.id,i,{n,u:v?v.u||'':$('mu'+i).value.trim(),ty:v?(v.c?'c':'m'):$('mt'+i).value,q:used,w:waste}))}
-// name, extra fields and remarks for Receive / Hand over, or the reason for Hold
-function panel(q){const x=units(q)[jpan.ids[0]],hand=jpan.a==='hand',hold=jpan.a==='hold',self=ME&&!admin()&&!hand,L=!hold&&!self?staff(gk0(x)):[];
- return`<div class="now"><h3>${hold?'Hold':hand?'Hand over':'Receive'}</h3><div class="g">${hold?'':`${L.length?`<label class="f">Name<select id="j-s"><option value="">തിരഞ്ഞെടുക്കുക</option>${L.map(v=>`<option>${esc(v)}</option>`).join('')}<option value="+">മറ്റൊരാൾ (പുതിയ പേര്)</option></select></label>`:''}${self?`<p class="f" style="margin:0">${esc(me)} എന്ന പേരിൽ receive ചെയ്യും</p>`:''}<label id="j-nl" ${L.length||self?'hidden':''}>Name<input id="j-n" autocomplete="off" ${self?`readonly value="${esc(me)}"`:''}></label><label id="j-ml" ${L.length||self?'hidden':''}>Mobile (optional)<input id="j-m" inputmode="tel" autocomplete="off"></label>${OP.rf.map((f,i)=>`<label>${esc(f.n)}${f.req?'':' (optional)'}<input id="j-x${i}" autocomplete="off"></label>`).join('')}`}<label class="f">${hold?'Remarks (Hold ആണെങ്കിൽ കാരണം നിർബന്ധം)':'Remarks'}<input id="j-r" autocomplete="off"></label></div><div class="row"><button class="p" data-u="ok">${hold?'Hold':hand?'Hand over':'Receive'}</button><button data-u="no">Cancel</button></div></div>`}
+// Receive takes the logged-in name; "Assigned to" is whoever does the work. Also hand over, assign and hold.
+function panel(q){const x=units(q)[jpan.ids[0]],hand=jpan.a==='hand',hold=jpan.a==='hold',asg=jpan.a==='assign',self=!!ME&&!hand&&!hold&&!asg,L=hold?[]:staff(gk0(x)),cur=who(x)?.as||'',
+ title=hold?'Hold':hand?'Hand over':asg?'Assigned to':'Receive',
+ pick=(id,label,val)=>{const l=uniq([...L,...(val?[val]:[])]);return`${l.length?`<label class="f">${label}<select id="${id}"><option value="">തിരഞ്ഞെടുക്കുക</option>${l.map(v=>`<option ${v===val?'selected':''}>${esc(v)}</option>`).join('')}<option value="+">മറ്റൊരാൾ (പുതിയ പേര്)</option></select></label>`:''}<label class="f" id="${id}-nl" ${l.length?'hidden':''}>${l.length?'പുതിയ പേര്':label}<input id="${id}-n" autocomplete="off"></label>`};
+ return`<div class="now"><h3>${title}</h3><div class="g">${self?`<p class="f" style="margin:0">Received by <b>${esc(me)}</b></p>`:''}${hold?'':asg?pick('j-a','Assigned to',cur):hand?pick('j-s','Hand over to',''):(self?'':pick('j-s','Received by',''))+pick('j-a','Assigned to (optional)','')}${hold?'':`<label class="f">Mobile number (optional)<input id="j-m" inputmode="tel" autocomplete="off" value="${esc(asg?who(x)?.m||'':'')}"></label>`}${hold||asg?'':OP.rf.map((f,i)=>`<label>${esc(f.n)}${f.req?'':' (optional)'}<input id="j-x${i}" autocomplete="off"></label>`).join('')}${asg?'':`<label class="f">${hold?'Remarks (കാരണം നിർബന്ധം)':'Remarks (optional)'}<input id="j-r" autocomplete="off"></label>`}</div><div class="row"><button class="p" data-u="ok">${asg?'Save':title}</button><button data-u="no">Cancel</button></div></div>`}
 function unitList(q){setTimeout(paint);const U=units(q),done=U.filter(over),open=U.filter(x=>!over(x)),sum=L=>L.reduce((s,x)=>s+uval(q,x.i),0),amt=can('amt'),
  G=uniqK(open.map(gk0)),R=U.filter(x=>jck.has(x.i)&&canRecv(x)),N=U.filter(x=>jck.has(x.i)&&canNext(x));
  return`<div class="usum"><div><small>Completed</small><b>${pcs(done)} of ${pcs(U)}</b>${amt?`<small>${rs(sum(done))}</small>`:''}</div><div><small>Pending</small><b>${pcs(open)}</b>${amt?`<small>${rs(sum(open))}</small>`:''}</div></div>
@@ -576,7 +578,7 @@ function unitList(q){setTimeout(paint);const U=units(q),done=U.filter(over),open
  ${U.map(x=>unitCard(q,x)).join('')}${jpan&&jpan.ids.length>1?panel(q):''}
  <div class="row" id="ubulk">${R.length?`<button class="p" data-u="brecv">Receive selected (${R.length})</button>`:''}${N.length?`<button class="p" data-u="bnext">Complete selected (${N.length})</button>`:''}</div>`}
 
-const who=(j,i=j.st)=>j.rec?.['s'+i],holder=j=>over(j)?'':who(j)?.n||'',staff=k=>uniq([...(PE.st||[]).filter(x=>x.on&&x.dep===k).map(x=>x.n),...quotes.flatMap(q=>q.job?units(q):[]).map(x=>{const i=sgs(x).indexOf(k);return i>0?who(x,i)?.n:''})]),ACT={approved:'Approved',rejected:'Sent back',received:'Received',completed:'Completed',hold:'Hold',resume:'Resume',skip:'Skipped',undo:'Undo',handover:'Handed over'};
+const who=(j,i=j.st)=>j.rec?.['s'+i],holder=j=>over(j)?'':who(j)?.as||who(j)?.n||'',staff=k=>uniq([...(PE.st||[]).filter(x=>x.on&&x.dep===k).map(x=>x.n),...quotes.flatMap(q=>q.job?units(q):[]).flatMap(x=>{const i=sgs(x).indexOf(k);return i>0?[who(x,i)?.n,who(x,i)?.as]:''})]),ACT={approved:'Approved',rejected:'Sent back',received:'Received',completed:'Completed',hold:'Hold',resume:'Resume',skip:'Skipped',undo:'Undo',handover:'Handed over',assigned:'Assigned to'};
 function jobs(){const A=jobsV(),W=ME?.role==='prod'?quotes.filter(x=>x.job&&!x.del):A,q=W.find(x=>x.id===jid);if(q&&jd&&jshow===jid)return;jshow=q?jid:'';jd=false;$('pstat').innerHTML=q?'':prodStats(A).map(x=>pCard(x.label,x.list.length,can('amt')?lakh(x.val??val(x.list)):null)).join('');
  if(q){const j=q.job,G=sgs(j),ver=verif(j),okv=admin()||!!ME?.acc?.appr||!!ME?.dep?.includes(SV);
   const act=ver?`<div class="now"><h3>Sales verification</h3>${okv?`<p class="dim" style="margin:0 0 10px">Approve ചെയ്താലേ order അടുത്ത stage-ലേക്ക് പോകൂ.</p><div class="g"><label class="f">Remarks (തിരിച്ചയക്കുമ്പോൾ നിർബന്ധം)<input id="j-r" autocomplete="off"></label></div><div class="row"><button class="p" data-a="approve">Approve</button><button data-a="reject">Send back</button></div>`:'<p style="margin:0">Approval കാത്തിരിക്കുന്നു.</p>'}</div>`:unitList(q);
@@ -751,19 +753,20 @@ $('v-people').addEventListener('change',e=>{const d=e.target.dataset,n=JSON.pars
 async function upJ(a,o){jd=false;const q=quotes.find(x=>x.id===jid);if(!q)return;try{await cloud.job(q.id,a,q.job.st,o);jobs()}catch(e){jobs();say(why(e))}}
 async function upU(a,ids,o={}){jd=false;const q=quotes.find(x=>x.id===jid);if(!q)return;const U=units(q);try{await cloud.item(q.id,a,ids.map(i=>({i,st:U[i].st})),o);jpan=null;jck.clear();jobs()}catch(e){jpan=null;jobs();say(why(e))}}
 function matMissing(q,ids){if(admin())return false;const U=units(q),i=ids.find(i=>{const s=gk0(U[i]);return(OP.mreq||[]).includes(s)&&!mats(q).some(m=>m.p===i&&m.s===s)});if(i===undefined)return false;jopen.add('m'+i);jd=false;jobs();say('Add material data for item '+(i+1)+' before Completed.');return true}
-function unitClick(b){if(b.dataset.u==='pdf'){const x=quotes.find(v=>v.id===jid);return x&&savePdf(x,[+b.dataset.i])}if(b.dataset.u[0]==='m')return matDo(b);const q=quotes.find(x=>x.id===jid);if(!q)return;const U=units(q),a=b.dataset.u,i=+b.dataset.i,quick=()=>ME&&!admin()&&!OP.rf.length,show=p=>{jpan=p;jd=false;jobs()};
+function unitClick(b){if(b.dataset.u==='pdf'){const x=quotes.find(v=>v.id===jid);return x&&savePdf(x,[+b.dataset.i])}if(b.dataset.u[0]==='m')return matDo(b);const q=quotes.find(x=>x.id===jid);if(!q)return;const U=units(q),a=b.dataset.u,i=+b.dataset.i,show=p=>{jpan=p;jd=false;jobs()};
  if(a==='no')return show(null);
- if(a==='brecv'){const ids=U.filter(x=>jck.has(x.i)&&canRecv(x)).map(x=>x.i);if(!ids.length)return;if(quick()){b.disabled=true;return upU('recv',ids,{p_name:me})}return show({a:'recv',ids})}
+ if(a==='brecv'){const ids=U.filter(x=>jck.has(x.i)&&canRecv(x)).map(x=>x.i);if(!ids.length)return;return show({a:'recv',ids})}
  if(a==='bnext'){const ids=U.filter(x=>jck.has(x.i)&&canNext(x)).map(x=>x.i);if(matMissing(q,ids))return;b.disabled=true;return upU('next',ids)}
- if(a==='recv'){if(quick()){b.disabled=true;return upU('recv',[i],{p_name:me})}return show({a,ids:[i]})}
- if(a==='hand'||a==='hold')return show({a,ids:[i]});
+ if(a==='recv'){return show({a,ids:[i]})}
+ if(a==='hand'||a==='hold'||a==='assign')return show({a,ids:[i]});
  if(a==='next'&&matMissing(q,[i]))return;
  if(a!=='ok'){b.disabled=true;return upU(a,[i])}
- const rm=$('j-r').value.trim();
+ const pv=id=>{const e=$(id);return e&&e.value!=='+'&&e.value?e.value:!e||e.value==='+'?$(id+'-n')?.value.trim()||'':''},rm=$('j-r')?.value.trim()||'',mob=n=>$('j-m')?.value.trim()||(PE.st||[]).find(x=>x.n===n)?.m||'';
  if(jpan.a==='hold'){if(!rm){say('Hold ആക്കുന്നതിന്റെ കാരണം Remarks-ൽ എഴുതുക.');return $('j-r').focus()}b.disabled=true;return upU('hold',jpan.ids,{p_rm:rm})}
- const s=$('j-s')?.value,nw=!$('j-s')||s==='+',nm=nw?$('j-n').value.trim():s;if(!nm){say('Receive ചെയ്യുന്നയാളുടെ പേര് നൽകുക.');return void(nw?$('j-n'):$('j-s')).focus()}
- const m=nw?$('j-m').value.trim():(PE.st||[]).find(x=>x.n===nm)?.m||'';const xs=OP.rf.map((f,k)=>({n:f.n,v:$('j-x'+k)?.value.trim()||'',req:f.req})),mi=xs.findIndex(f=>f.req&&!f.v);if(mi>=0){say(xs[mi].n+' നൽകുക.');return $('j-x'+mi).focus()}
- b.disabled=true;upU('recv',jpan.ids,{p_name:nm,p_mobile:m,p_rm:rm,p_x:xs.filter(f=>f.v).map(({n,v})=>({n,v}))})}
+ if(jpan.a==='assign'){b.disabled=true;return upU('assign',jpan.ids,{p_name:pv('j-a'),p_mobile:mob(pv('j-a'))})}
+ const nm=jpan.a==='recv'||jpan.a==='brecv'?(ME?me:pv('j-s')):pv('j-s');if(!nm){say('പേര് നൽകുക.');return}
+ const to=pv('j-a'),xs=OP.rf.map((f,k)=>({n:f.n,v:$('j-x'+k)?.value.trim()||'',req:f.req})),mi=xs.findIndex(f=>f.req&&!f.v);if(mi>=0){say(xs[mi].n+' നൽകുക.');return $('j-x'+mi).focus()}
+ b.disabled=true;upU('recv',jpan.ids,{p_name:nm,p_mobile:mob(to||nm),p_rm:rm,p_x:[...xs.filter(f=>f.v).map(({n,v})=>({n,v})),...(to?[{n:'Assigned to',v:to}]:[])]})}
 $('jobs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,a=d.a,leave=()=>{jpan=null;jck.clear();jopen.clear();jd=false};if(d.f){jf=d.f;return jobs()}if(d.j){jid=d.j;leave();jobs();return scrollTo(0,0)}if(a==='back'){jid='';leave();return jobs()}if(d.u)return unitClick(b);if(!a)return;
  if(a==='wpdf1'||a==='qpdf'){const x=quotes.find(v=>v.id===jid);return x&&savePdf(x,a==='wpdf1'?x.lines.map((l,i)=>i):null)}
  if(a==='mcsv')return matCsv(jid?quotes.filter(x=>x.id===jid):jf==='every'?quotes.filter(x=>x.job&&!x.del):jobsV());
@@ -771,7 +774,7 @@ $('jobs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.
  if(a==='approve'||a==='reject'){if(a==='reject'&&!rm){say('തിരിച്ചയക്കുന്നതിന്റെ കാരണം Remarks-ൽ എഴുതുക.');return $('j-r').focus()}}
  b.disabled=true;upJ(a,{p_rm:rm})};
 $('jobs').addEventListener('toggle',e=>{const i=e.target.dataset?.op;if(i!=null){const k=/^[md]/.test(i)?i:+i;e.target.open?jopen.add(k):jopen.delete(k);if(e.target.open&&i[0]==='d')paint()}},true);
-$('jobs').addEventListener('input',e=>{const c=e.target.dataset.ck;if(c!=null){e.target.checked?jck.add(+c):jck.delete(+c);jpan=null;jd=false;return jobs()}if(e.target.id!=='jdel')jd=true;const mn=e.target.dataset.mn;if(mn!=null)$('mo'+mn).hidden=e.target.value!=='+';if(e.target.id==='j-s'){const nw=e.target.value==='+';$('j-nl').hidden=$('j-ml').hidden=!nw}});
+$('jobs').addEventListener('input',e=>{const c=e.target.dataset.ck;if(c!=null){e.target.checked?jck.add(+c):jck.delete(+c);jpan=null;jd=false;return jobs()}if(e.target.id!=='jdel')jd=true;const mn=e.target.dataset.mn;if(mn!=null)$('mo'+mn).hidden=e.target.value!=='+';if(e.target.id==='j-s'||e.target.id==='j-a')$(e.target.id+'-nl').hidden=e.target.value!=='+'});
 $('jobs').addEventListener('change',e=>{if(e.target.id==='jdel')upJ('date',{p_del:e.target.value})});
 $('v-prices').addEventListener('input',()=>dirty=true);
 $('onepic').onchange=()=>{S=readPrices();dirty=true;prices()};for(const e of['input','change'])$('ihl').addEventListener(e,ev=>{const d=ev.target.dataset;if(d.ih)ihTot(d.ih);if(d.src&&ev.type==='change'){S=readPrices();dirty=true;prices()}});$('ihl').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.cat)return catClick(b);if(b.dataset.ptab!=null){S=readPrices();pTab=b.dataset.ptab;cask=null;ihList()}};$('newadd').onclick=()=>{S=readPrices();S.adds.push({id:'f'+Date.now().toString(36),n:'',b:'',g:false,r:0,per:'sqft'});dirty=true;prices();$('an'+(S.adds.length-1)).focus()};
