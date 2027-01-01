@@ -1386,7 +1386,15 @@ const T=
 "Used only for products set to Both options.":["","Both options ആക്കിയ product-കൾക്ക് മാത്രം.","सिर्फ़ Both options वाले प्रोडक्ट के लिए।"],
 "Powder finish":["","പൗഡർ ഫിനിഷ്","पाउडर फ़िनिश"],
 "Wooden finish":["","വുഡൻ ഫിനിഷ്","वुडन फ़िनिश"],
-"Both options":["","രണ്ടും","दोनों विकल्प"]
+"Both options":["","രണ്ടും","दोनों विकल्प"],
+"Delete requested":["","Delete ചെയ്യാൻ അപേക്ഷിച്ചു","हटाने का अनुरोध"],
+"Request delete":["","Delete അപേക്ഷ","हटाने का अनुरोध करें"],
+"Cancel request":["","അപേക്ഷ പിൻവലിക്കുക","अनुरोध रद्द करें"],
+"Approve delete":["","Delete അംഗീകരിക്കുക","हटाना मंज़ूर करें"],
+"Keep":["","നിലനിർത്തുക","रहने दें"],
+"Delete request sent to Admin.":["","Admin-ന് delete അപേക്ഷ അയച്ചു.","Admin को हटाने का अनुरोध भेजा गया।"],
+"Delete request:":["","Delete അപേക്ഷ:","हटाने का अनुरोध:"],
+"User ID (login)":["","User ID (login)","User ID (लॉगिन)"]
 };
 const N={en:0,ml:1,hi:2}[lang],ml=/[\u0d00-\u0d7f]/,norm=s=>s.replace(/\s+/g,' ').trim(),re=s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&');
 const exact=new Map(Object.entries(T).map(([k,v])=>[k,v[N]||k]));

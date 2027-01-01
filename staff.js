@@ -27,7 +27,8 @@ async function click(ev){const b=ev.target.closest('[data-sf]');if(!b||busy)retu
 window.STAFF={init(ctx){C=ctx;box=document.getElementById('stfc');box.addEventListener('click',click)},draw:()=>draw(),
  // the login form was redrawn or cancelled: forget the employee it was opened for
  drop(){pend=null},
- async saved(username){const id=pend;pend=null;const u=C.users().find(v=>v.u===username);
+ async saved(username){let id=pend;pend=null;const u=C.users().find(v=>v.u===username);
+  if(!id&&u&&!u.acc?.kiosk)try{const L=await list();if(!L.some(x=>x.user_id===u.id))id=L.find(x=>x.on&&!x.user_id&&same(x.name,u.n))?.id}catch(e){}
   if(id&&u)try{emps=await list();const x=emps.find(v=>v.id===id);if(x)await save(full(x,{user_id:u.id}),'User ID made and linked to HR.')}catch(e){C.say('User ID made, but not linked. Open the employee in HR and choose the App login.')}
   draw()}};
 })();
