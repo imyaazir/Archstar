@@ -226,7 +226,7 @@ nav a[data-n]{position:relative}nav a[data-n]::after{content:attr(data-n);positi
 @media(min-width:700px){#stats.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .ub .ua button{flex:1 1 auto;padding:11px 10px;white-space:nowrap;font-size:15px}
 .ub .ua button.p{flex-basis:100%}
-</style>
+.amod{position:fixed;inset:0;z-index:90;background:rgba(5,20,20,.85);display:flex;align-items:center;justify-content:center;padding:16px}.abox{background:#fff;border-radius:16px;padding:16px;width:100%;max-width:420px;max-height:92vh;overflow:auto}.abox video,.abox img{display:block;width:100%;max-height:60vh;object-fit:contain;border-radius:10px;background:#000}.abox video.mirror{transform:scaleX(-1)}.abox video[hidden],.abox img[hidden]{display:none}.apt{border-bottom:1px solid #e3e6ea;padding:10px 0}.apt small{display:block}.alink{background:none!important;border:0!important;color:#155e5e!important;text-decoration:underline;padding:4px 8px 4px 0!important;width:auto!important;font-size:13px;min-height:0!important;box-shadow:none!important}.abox .row{margin-top:12px}.athumb{width:120px;border-radius:10px;margin-top:10px}</style>
 <section id="v-prices" hidden>
 <div id="ihl"></div><div class="two"><div class="card"><h2>Dealer basic price, ₹ per sq.ft</h2><p class="dim" style="margin:0 0 6px">✓ ഒഴിവാക്കിയാൽ quotation-ൽ വരില്ല. × അമർത്തിയാൽ പൂർണ്ണമായി പോകും.</p><label class="ck"><input type="checkbox" id="onepic">Same picture style for all products</label><div id="pp"></div><button id="newpr" style="margin-top:12px">Add product</button></div>
 <div class="card"><h2>Features, ₹</h2><div id="pa"></div><button id="newadd" style="margin:12px 0 6px">Add feature</button><p class="dim" style="margin:0 0 28px">പുതിയ feature എല്ലാ products-ലും വരും. വേണ്ടാത്ത product-ൽ നിന്ന് അതിന്റെ "Features" തുറന്ന് ഒഴിവാക്കാം.</p>
@@ -242,6 +242,8 @@ nav a[data-n]{position:relative}nav a[data-n]::after{content:attr(data-n);positi
 <script src="cat.js"></script>
 <script src="pic.js"></script>
 <script src="real.js"></script>
+<script src="qr.js"></script>
+<script src="att.js"></script>
 <script src="hr.js"></script>
 <script src="remind.js"></script>
 <script>
@@ -721,7 +723,7 @@ async function put(q){try{q=await db.doc('quotes/'+q.id).set(q)}catch(e){setTime
 let SQ=null;function dirtyQ(){SQ=null;$('pdf').disabled=$('wpdf').disabled=true;$('sfirst').hidden=false}
 function reset(){dirtyQ();Q=blank();ed=-1;['cn','cph','cpl','nfu','nrm','agn'].forEach(i=>$(i).value='');$('kind').value='';curC='';$('cem').value='';$('ndf').hidden=true;$('ndo').hidden=false;party2('','','');$('disc').value=0;$('qinc').value='';$('cat').value='customer';$('mk').value=S.cmax;render()}
 const V=['hr','home','new','saved','production','prices','people','crm','users','setup'];
-function route(){for(const k of['sales','prod','price','team'])document.body.classList.toggle('ro-'+k,viewOnly(k));let h=location.hash.slice(1);if(!V.includes(h)||!canPage(h))h=kiosk()?'hr':'home';if(h==='people')people();if(h==='setup'){odt=false;OD=null;setup()}if(h==='users'){eu=null;shown=false;$('pwf').hidden=true;$('pwi').value='';uform();ulist()}if(h!=='saved'){qid='';udirty=false}else detail();for(const v of V)$('v-'+v).hidden=v!==h;$('nav').innerHTML=[['home','Home'],['crm','CRM'],['new','New'],['saved','Quotations'],['production','Production'],['hr','HR']].filter(([k])=>canPage(k)).map(([k,t])=>`<a href="#${k}" class="${k===h?'on':''}">${ic(k)}${t}</a>`).join('');if(h==='new'){dkey='';render()}else Real.stop();if(h==='hr'&&window.HR)HR.show({esc,say,kiosk,admin,users:()=>cloud.users,sections:()=>sgOn().filter((k,i)=>i&&k!==SV).map(gn),rpc:cloud.hr,csv:shareCsv});scrollTo(0,0)}
+function route(){for(const k of['sales','prod','price','team'])document.body.classList.toggle('ro-'+k,viewOnly(k));let h=location.hash.slice(1);if(!V.includes(h)||!canPage(h))h=kiosk()?'hr':'home';if(h==='people')people();if(h==='setup'){odt=false;OD=null;setup()}if(h==='users'){eu=null;shown=false;$('pwf').hidden=true;$('pwi').value='';uform();ulist()}if(h!=='saved'){qid='';udirty=false}else detail();for(const v of V)$('v-'+v).hidden=v!==h;$('nav').innerHTML=[['home','Home'],['crm','CRM'],['new','New'],['saved','Quotations'],['production','Production'],['hr','HR']].filter(([k])=>canPage(k)).map(([k,t])=>`<a href="#${k}" class="${k===h?'on':''}">${ic(k)}${t}</a>`).join('');if(h==='new'){dkey='';render()}else Real.stop();if(h==='hr'&&window.HR)HR.show({esc,say,kiosk,admin,users:()=>cloud.users,sections:()=>sgOn().filter((k,i)=>i&&k!==SV).map(gn),rpc:cloud.hr,att:cloud.att,leads:()=>cloud.leads||[],leadNote:(l,t)=>{if(can('crm')&&!viewOnly('sales'))cloud.saveLead(l,{st:'',fu:l.fu||'',rm:t}).catch(()=>{})},csv:shareCsv});scrollTo(0,0)}
 
 // PDF: each A4 landscape page is drawn on a canvas (1055 × 746 units), so Malayalam and ₹ print correctly
 const TE='#144e50',DK='#144e50',inf=l=>[l.d?'Design '+l.d:l.rw?'Panes: '+l.c+(l.rw>1?' × '+l.rw:''):'',l.ck?'Check '+l.ck:'',l.col?'Colour: '+l.col:''].filter(Boolean).join(' · ');
@@ -891,7 +893,7 @@ $('vw').onclick=e=>{const v=e.target.dataset.v;if(!v)return;v3=v==='3';for(const
 addEventListener('hashchange',route);const ro=new ResizeObserver(()=>{if(!$('v-new').hidden)drawIt(form())});ro.observe($('draw'));
 function start(d){applyOP();party2();home();jobs();lists();prices();listQ();if(d?.f){Q=d.Q;ed=d.ed;F.forEach((i,n)=>$(i).value=d.f[n]??'');unit=$('unit').value;lists();document.querySelectorAll('#adds input').forEach(x=>x.checked=d.ad.includes(S.adds[x.dataset.i]?.n));d.fq?.forEach((v,i)=>{if(v&&$('fq'+i))$('fq'+i).value=v});opts();if(d.x){['dsg','ck','col'].forEach((i,n)=>$(i).value=d.x[n]);glUI(d.x[3],d.x[4]);$('cem').value=d.x[8]||'';curC=d.x[9]||'';party2(d.x[5]||'',d.x[6]||'',d.x[7]||'')}}route()}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
-(async()=>{db=await window.claude.use('db');const bad=()=>{};window.onCloud=()=>{gate()};gate();cloud.start();if(cloud.signed())cloud.sync().catch(()=>{});
+(async()=>{db=await window.claude.use('db');const bad=()=>{};window.onCloud=()=>{gate();if(ME&&cloud.att&&!kiosk())window.ATT?.start({att:cloud.att,say,esc,on:()=>!!ME&&cloud.signed()&&!kiosk()&&!ME.acc?.nohr})};gate();cloud.start();if(cloud.signed())cloud.sync().catch(()=>{});
  db.doc('settings/prices').onSnapshot(s=>{if(!s.metadata?.fromCache)loaded=true;if(s.exists&&!dirty){S=norm({...S,...JSON.parse(JSON.stringify(s.data()))});saved=true;lists();prices();render()}},bad);
  db.doc('settings/options').onSnapshot(s=>{if(!s.metadata?.fromCache)opLoaded=true;if(s.exists){const d=cp(s.data()),z=OP0();OP={...z,...d,kn:{...z.kn,...d.kn},st:[...(d.st||[]),...z.st.filter(x=>!d.rs?.includes(x.k)&&!(d.st||[]).some(y=>y.k===x.k))]};applyOP();sortQ();if(!$('v-new').hidden)render();if(!$('v-setup').hidden&&!odt){OD=null;setup()}}},bad);
  db.doc('settings/people').onSnapshot(s=>{if(!s.metadata?.fromCache)peLoaded=true;if(s.exists)PE={st:[],...JSON.parse(JSON.stringify(s.data()))};peR();sortQ();if(!$('v-new').hidden)party2()},bad);
