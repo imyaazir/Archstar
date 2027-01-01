@@ -1224,7 +1224,9 @@ const T=
 "Save targets":["","ടാർഗറ്റ് സേവ് ചെയ്യുക","लक्ष्य सेव करें"],
 "Targets saved.":["","ടാർഗറ്റ് സേവ് ചെയ്തു.","लक्ष्य सेव हो गए।"],
 "Enter the amount in numbers.":["","തുക അക്കത്തിൽ നൽകുക.","रकम अंकों में लिखें।"],
-"Open chat":["","ചാറ്റ് തുറക്കുക","चैट खोलें"]
+"Open chat":["","ചാറ്റ് തുറക്കുക","चैट खोलें"],
+"Default theme":["","ഡിഫോൾട്ട് തീം","डिफ़ॉल्ट थीम"],
+"Used by everyone who has not picked their own theme.":["","സ്വന്തമായി തീം തിരഞ്ഞെടുക്കാത്ത എല്ലാവർക്കും ഇത് വരും.","जिन्होंने अपनी थीम नहीं चुनी, उन सब पर यही लागू होगी।"]
 };
 const N={en:0,ml:1,hi:2}[lang],ml=/[\u0d00-\u0d7f]/,norm=s=>s.replace(/\s+/g,' ').trim(),re=s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&');
 const exact=new Map(Object.entries(T).map(([k,v])=>[k,v[N]||k]));
