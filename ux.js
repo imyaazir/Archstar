@@ -26,7 +26,7 @@ const TITLE=['Customer details','Windows and doors','Check and share'];
 function step(n,quiet){const v=$('v-new');if(!$('wzh'))return;const was=v.dataset.step;v.dataset.step=n;$('wzt').textContent=TITLE[n-1];$('wzn').textContent='Step '+n+' of 3';
  for(const b of $('wzh').querySelectorAll('[data-s]'))b.classList.toggle('on',+b.dataset.s<=n);
  $('wzb').hidden=n===3;$('wz-next').hidden=n!==1;$('wz-rev').hidden=n!==2||!C.count();$('wzs').textContent=n>1?$('cn').value.trim():'';if(!quiet&&String(n)!==was){C.redraw();scrollTo(0,0);slide(n>+was)}picker()}
-function build(){const mh=document.createElement('h3');mh.id='moreh';mh.textContent='More';$('tiles').before(mh);const v=$('v-new'),who=v.querySelector(':scope>.card'),item=v.querySelector('.two>.card');
+function build(){const ph=document.createElement('h2');ph.id='prh';ph.textContent='Production';$('v-production').prepend(ph);const mh=document.createElement('h3');mh.id='moreh';mh.textContent='More';$('tiles').before(mh);const v=$('v-new'),who=v.querySelector(':scope>.card'),item=v.querySelector('.two>.card');
  const h=document.createElement('div');h.id='wzh';h.innerHTML=`<div class="wzr"><button type="button" id="wzk" aria-label="Back">‹</button><div class="wzn2"><h2 id="wzt"></h2><small id="wzs" translate="no"></small></div><small id="wzn"></small></div><div class="wzp">${[1,2,3].map(i=>`<button type="button" data-s="${i}" aria-label="Step ${i}"><i></i></button>`).join('')}</div>`;v.prepend(h);
  const bar=document.createElement('div');bar.id='wzb';bar.innerHTML='<button type="button" class="p" id="wz-next">Next: add items</button><button type="button" id="wz-rev">Check and share →</button>';v.append(bar);
  // design pictures instead of a list of codes
@@ -83,6 +83,9 @@ function reach(ph){let n=String(ph||'').replace(/\D/g,'').replace(/^0+/,'');if(n
 function chips(){let box=$('qch');if(!box){box=document.createElement('div');box.id='qch';$('find').after(box);box.onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;$('ff').value=b.dataset.q;for(const t of['input','change'])$('ff').dispatchEvent(new Event(t,{bubbles:true}))}}
  const now=$('ff').value;box.innerHTML=[['','All'],['today','Today'],['over','Overdue'],['won','Sales closed'],['due','Balance pending'],['appr','Approval']].map(([k,t])=>`<button type="button" data-q="${k}" class="${k===now?'on':''}">${t}</button>`).join('')}
 function caught(yes){let c=$('caught');if(!c){c=document.createElement('div');c.id='caught';c.innerHTML='<b>🎉 All caught up!</b><small>No calls due today.</small>';$('fus').before(c)}c.hidden=!yes}
+const bar=p=>`<i class="pbar${p>=100?' ok':''}"><i style="width:${p}%"></i></i>`;
+const jobBar=p=>`<div class="card jbar"><div><b>${p>=100?'🎉 Job completed':'Job progress'}</b><span translate="no">${p}%</span></div>${bar(p)}</div>`;
+function punched(h){const t=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});sheet(h==='in'?'Punched in':'Punched out',t+' · '+(h==='in'?'Have a good day 👋':'Thank you, see you tomorrow 🙌'),[['ok','Done','p']]);if(h==='in')confetti(30)}
 function hello(){const h=new Date().getHours();return h<12?'Good morning':h<17?'Good afternoon':'Good evening'}
 function today(d){const box=$('hero');if(!box)return;const acct=$('meb');box.before(acct);if(!d){box.innerHTML='';return}
  const row=(go,cls,icon,t,s)=>`<button type="button" class="td" data-card="${go}"><span class="tdi ${cls}">${icon}</span><span class="tdt"><b>${t}</b>${s?`<small>${s}</small>`:''}</span><span class="tdg">Open</span></button>`;
@@ -95,5 +98,5 @@ function today(d){const box=$('hero');if(!box)return;const acct=$('meb');box.bef
  +(d.quote?'<a class="hnew" href="#new">＋ New quotation</a>':'')
  +(list?`<h3>To do today</h3><div class="card tds">${list}</div>`:'')+'';
  box.querySelector('.hi').append(acct)}
-window.UX={av,reach,chips,caught,init:c=>{C=c;build()},step,picker,shape,today,saved,won,recent:()=>{}};
+window.UX={bar,jobBar,punched,av,reach,chips,caught,init:c=>{C=c;build()},step,picker,shape,today,saved,won,recent:()=>{}};
 })();
