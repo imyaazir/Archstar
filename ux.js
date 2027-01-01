@@ -33,6 +33,7 @@ function build(){$('tiles').after($('meb'));const mh=document.createElement('h3'
  const p=document.createElement('div');p.id='dpk';$('vw').after(p);
  // big − and ＋ for quantity
  const q=$('qty'),w=document.createElement('span');w.className='qst';q.before(w);w.innerHTML='<button type="button" data-q="-1" aria-label="Less">−</button><button type="button" data-q="1" aria-label="More">＋</button>';w.insertBefore(q,w.lastChild);
+ $('adds').addEventListener('click',e=>{const b=e.target.closest('[data-fq]');if(!b)return;const i=b.parentNode.querySelector('input');i.value=Math.max(1,(parseInt(i.value,10)||0)+ +b.dataset.fq);i.dispatchEvent(new Event('input',{bubbles:true}))});
  const more=document.createElement('details');more.id='more';more.innerHTML='<summary>Grill and features</summary>';$('adds').before(more);more.append($('adds'));
  const an=document.createElement('button');an.type='button';an.id='wz-add';an.textContent='＋ Add another item';$('items').after(an);
  // check and share: the items first, price settings folded away

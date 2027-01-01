@@ -13,6 +13,8 @@ const winDesigns = (() => {
 })();
 // does a design contain check bars (c), shutters (s) or a partition (r)
 const winHas = (d, f) => { const go = n => typeof n === 'string' ? n.includes(f) : (f === 'r' && !!n.r && !n.r.some(e => e[1] === 'x')) || (n.c || n.r).some(e => go(e[1])); return d in winDesigns && go(winDesigns[d]); };
+// how many partition bars a design has: one for each extra part a panel is divided into, top to bottom
+const winPartitions = d => { const go = n => typeof n === 'string' ? 0 : (n.r && !n.r.some(e => e[1] === 'x') ? n.r.length - 1 : 0) + (n.c || n.r).reduce((s, e) => s + go(e[1]), 0); return d in winDesigns ? go(winDesigns[d]) : 0; };
 // front, dark side, light top
 const winCols = {
   pf: { 'White': ['#eceeee', '#b4bbbc', '#ffffff'], 'Rock Gray': ['#7f7c74', '#56544e', '#a19e96'], 'RAL Gray': ['#6f838f', '#475660', '#96a8b2'], 'Coffee': ['#54381f', '#332110', '#7a5738'], 'Black': ['#25282a', '#0e1011', '#565c5f'] },
