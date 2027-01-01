@@ -16,9 +16,10 @@ const winHas = (d, f) => { const go = n => typeof n === 'string' ? n.includes(f)
 // how many partition bars a design has: one for each extra part a panel is divided into, top to bottom
 const winPartitions = d => { const go = n => typeof n === 'string' ? 0 : (n.r && !n.r.some(e => e[1] === 'x') ? n.r.length - 1 : 0) + (n.c || n.r).reduce((s, e) => s + go(e[1]), 0); return d in winDesigns ? go(winDesigns[d]) : 0; };
 // front, dark side, light top
+// shades measured from the ARCHSTAR brochure: front, dark side, light top
 const winCols = {
-  pf: { 'White': ['#eceeee', '#b4bbbc', '#ffffff'], 'Rock Gray': ['#7f7c74', '#56544e', '#a19e96'], 'RAL Gray': ['#6f838f', '#475660', '#96a8b2'], 'Coffee': ['#54381f', '#332110', '#7a5738'], 'Black': ['#25282a', '#0e1011', '#565c5f'] },
-  wood: { 'ARC 20': ['#96161a', '#570a0d', '#bf3a35'], 'ARC 77': ['#b8792c', '#7a4c16', '#dba256'], 'ARC 45': ['#5e1614', '#2f0a0a', '#8a3329'], 'ARC 40': ['#a3300f', '#5a1407', '#d3602a'], 'ARC 21 Glossy': ['#6b2a10', '#3a1506', '#9c4c24'], 'ARC 23': ['#8a4a1c', '#54290c', '#b57036'], 'ARC 10': ['#a0541a', '#5c2c0a', '#cf8238'] }
+  pf: { 'White': ['#f7f8f8', '#c3c9ca', '#ffffff'], 'Black': ['#222426', '#0b0c0d', '#53585b'], 'RAL Gray': ['#8b969c', '#646d72', '#aab3b8'], 'Coffee': ['#503424', '#332016', '#735241'], 'Rock Gray': ['#91897c', '#6a6459', '#ada599'] },
+  wood: { 'ARC 20': ['#890806', '#6c0303', '#aa110d'], 'ARC 77': ['#995318', '#733018', '#ba7117'], 'ARC 45': ['#4c140b', '#2c0b07', '#8c230d'], 'ARC 10': ['#7f310a', '#411004', '#b55c11'], 'ARC 21 Glossy': ['#702505', '#4a1805', '#9f3b04'], 'ARC 40': ['#8e1a0d', '#560906', '#cc4915'], 'ARC 23': ['#7b3e1c', '#5b2d16', '#a65721'] }
 };
 // Catalogue drawings (cat.js), recoloured when another colour is chosen
 const catImg = {}, catTint = {}, catReady = Promise.all(Object.entries(typeof CAT === 'undefined' ? {} : CAT).map(([k, v]) => new Promise(ok => { const i = new Image(); i.onload = () => { catImg[k] = i; ok(); }; i.onerror = ok; i.src = v; })));
@@ -50,18 +51,42 @@ const winCheck = (() => { const hz = (...y) => y.map(v => [0, v, 1, 0]), vt = (x
   return { C1: hz(.25, .5, .75), C2: hz(.14, .27, .73, .86), C3: [...hz(.16, .84), vt(.5)], C4: [...hz(.14, .25, .75, .85), vt(.5, 0, .14), vt(.5, .25, .5), vt(.5, .85, .15)], C5: [...hz(.25, .5, .75), vt(.5)], C6: [...hz(.16, .84), vt(1 / 3, 0, .16), vt(2 / 3, 0, .16), vt(1 / 3, .84, .16), vt(2 / 3, .84, .16)] }; })();
 const winParts = l => [[/friction|i ?max/i, 'stay', 'Friction Stay', '/ I Max'], [/latch/i, 'latch', 'Auto Latch', '']].filter(p => (l.ad || []).some(a => p[0].test(a.n)));
 
+// brochure textures, mirrored tiles so that the joins do not show
+const texPx = {}, texReady = Promise.all(Object.entries(typeof TEX === 'undefined' ? {} : TEX).map(([n, v]) => new Promise(ok => { const i = new Image(); i.onload = () => { const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const x = c.getContext('2d'); x.drawImage(i, 0, 0); texPx[n] = x.getImageData(0, 0, i.width, i.height); catTintClear(); ok(); }; i.onerror = ok; i.src = v; })));
+function catTintClear() { for (const k in catTint) delete catTint[k]; }
+const texName = n => { const C = winCols.wood[n]; return C && Object.keys(texPx).find(k => winCols.wood[k] === C); };
+const mirror = (v, n) => { v %= 2 * n; return v < n ? v : 2 * n - 1 - v; };
+// true where the piece of frame under a pixel runs sideways, so the grain can run with it
+function lying(m, iw, ih) {
+  const H = new Uint16Array(iw * ih), V = new Uint16Array(iw * ih);
+  for (let y = 0; y < ih; y++) for (let x = 0, s = 0; x <= iw; x++) if (x === iw || !m[y * iw + x]) { for (let i = s; i < x; i++) H[y * iw + i] = x - s; s = x + 1; }
+  for (let x = 0; x < iw; x++) for (let y = 0, s = 0; y <= ih; y++) if (y === ih || !m[y * iw + x]) { for (let i = s; i < y; i++) V[i * iw + x] = y - s; s = y + 1; }
+  return H.map((h, i) => h > V[i] ? 1 : 0);
+}
+
 // returns false when there is no catalogue drawing, else the points where the fittings sit
 function catPic(X, l, W, H) {
   const k = catKey(l); let im = catImg[k] || (k[0] === 'J' && catJoin(k)); if (!im) return false;
   const has = re => (l.ad || []).some(a => re.test(a.n)), C = winCols.wood[l.col] || winCols.pf[l.col], iw = im.width, ih = im.height, BR = C || ['#9a5426', '#5a2c10', '#bf7a46'];
   if (C) {
-    const id = k + l.col;
+    const id = k + l.col + C[0], plain = !winCols.wood[l.col];
     if (!catTint[id]) {
       const c = document.createElement('canvas'); c.width = iw; c.height = ih; const x = c.getContext('2d'); x.drawImage(im, 0, 0);
       const D = x.getImageData(0, 0, iw, ih), p = D.data, rgb = C.map(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)));
+      const T = !plain && texPx[texName(l.col)], dim = plain && rgb[0][0] * .3 + rgb[0][1] * .59 + rgb[0][2] * .11 < 60;
+      let flat = null;
+      if (T) { const m = new Uint8Array(iw * ih); for (let i = 0; i < m.length; i++) m[i] = p[i * 4] - p[i * 4 + 2] > 16 && p[i * 4] > 55 ? 1 : 0; flat = lying(m, iw, ih); }
       for (let i = 0; i < p.length; i += 4) {
-        const s = Math.max(0, Math.min(1, (p[i] - p[i + 2] - 8) / 40)); if (!s) continue;
-        const v = (p[i] * .3 + p[i + 1] * .59 + p[i + 2] * .11) / 98;
+        const s = Math.max(0, Math.min(1, plain ? (p[i] - p[i + 2] - 3) / 12 : (p[i] - p[i + 2] - 8) / 40)); if (!s) continue;
+        let v = (p[i] * .3 + p[i + 1] * .59 + p[i + 2] * .11) / 98;
+        const edge = v < .74;
+        if (T) {
+          const n = i / 4, px = n % iw, py = (n - px) / iw, tx = flat[n] ? py : px, ty = flat[n] ? px : py, o = 4 * (mirror(ty, T.height) * T.width + mirror(tx, T.width)), k = edge ? .4 : 1 + (v - 1) * .15;
+          for (let j = 0; j < 3; j++) p[i + j] += (T.data[o + j] * k - p[i + j]) * s;
+          continue;
+        }
+        // a solid colour is flat: the grain of the catalogue drawing is levelled out, its outlines stay
+        if (plain) v = edge ? (dim ? 1.7 : .68) : 1;
         for (let j = 0; j < 3; j++) { const t = v < 1 ? rgb[0][j] * v : rgb[0][j] + (rgb[2][j] - rgb[0][j]) * Math.min(1, (v - 1) * 2); p[i + j] += (t - p[i + j]) * s; }
       }
       x.putImageData(D, 0, 0); catTint[id] = c;

@@ -37,7 +37,7 @@ function build(){const ph=document.createElement('h2');ph.id='prh';ph.textConten
  const more=document.createElement('details');more.id='more';more.innerHTML='<summary>Grill and features</summary>';$('adds').before(more);more.append($('adds'));
  const an=document.createElement('button');an.type='button';an.id='wz-add';an.textContent='＋ Add another item';$('items').after(an);
  // check and share: the items first, price settings folded away
- const qt=$('qt'),opt=document.createElement('details');opt.id='popt';opt.innerHTML='<summary>Price, discount and follow-up</summary>';const g=qt.nextElementSibling;opt.append(g,$('nfl'));qt.after($('items'),an,$('sum'),$('margin'),opt);
+ const qt=$('qt'),opt=document.createElement('details');opt.id='popt';opt.innerHTML='<summary>Price, incentive and follow-up</summary>';const g=qt.nextElementSibling;opt.append(g,$('nfl'));qt.after($('items'),an,$('sum'),$('margin'),opt);
  h.onclick=e=>{const b=e.target.closest('[data-s]');if(b)step(+b.dataset.s)};
  $('wz-next').onclick=()=>{if(!$('kind').value)return C.say('Choose who the quotation is for.');step(2)};
  $('wz-rev').onclick=()=>step(3);an.onclick=()=>step(2);
