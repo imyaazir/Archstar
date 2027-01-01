@@ -1,0 +1,60 @@
+// New look: Home "today" panel and the three-step quotation. Only presentation; the form and its sums are unchanged.
+(()=>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// what the product is, from its name, so a door or ventilator is not drawn as a window
+const shape=p=>{const n=String(p?.n||''),two=/double|french|fench/i.test(n)?2:1;
+ if(/cum\s*window/i.test(n))return{k:'m',c:two};
+ if(/french|fench/i.test(n))return{k:'d',c:2};
+ if(/grill/i.test(n)&&/door/i.test(n))return{k:'g',c:two};
+ if(/ventilat|vendilat/i.test(n))return{k:'v',c:1};
+ return{k:p?.k,c:p?.c}};
+// a small flat drawing of a design, in the style of the catalogue
+function thumb(code){const W=52,H=44,o=[],R=(x,y,w,h,f)=>o.push(`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(w,0).toFixed(1)}" height="${Math.max(h,0).toFixed(1)}" fill="${f}" stroke="#3a1c0d" stroke-width=".5"/>`),
+ bars=(x,y,w,h)=>{const n=Math.max(2,Math.round(h/5));for(let i=1;i<n;i++)R(x,y+i*h/n-.5,w,1,'#b9bfc2')},
+ louvre=(x,y,w,h)=>{for(let i=0;i<h/2.6;i++)R(x,y+i*2.6,w,1.8,'#7c3517')},
+ leaf=(t,x,y,w,h)=>{R(x,y,w,h,'#99461f');const a=x+2,b=y+2,c=w-4,d=h-4;if(t==='x')return;R(a,b,c,d,'#fff');const s=t.includes('s')?d*.38:0,top=d-s;
+  if(t.includes('c')){for(let i=1;i<3;i++)R(a+i*c/3-.4,b,.8,top,'#99461f');for(let i=1;i<4;i++)R(a,b+i*top/4-.4,c,.8,'#99461f')}else bars(a,b,c,top);
+  if(s)louvre(a,b+top,c,s)},
+ walk=(n,x,y,w,h)=>{if(typeof n==='string')return leaf(n,x,y,w,h);const row=!!n.r,L=n.r||n.c,sum=L.reduce((s,v)=>s+v[0],0);let p=0;for(const[g,e]of L){const f=g/sum;walk(e,row?x:x+p*w,row?y+p*h:y,row?w:w*f,row?h*f:h);p+=f}};
+ const single=code[3]==='1',w=single?20:W-4;R((W-w)/2,2,w,H-4,'#99461f');walk(winDesigns[code],(W-w)/2+2,4,w-4,H-8);
+ return`<svg viewBox="0 0 ${W} ${H}" width="52" height="44" aria-hidden="true">${o.join('')}</svg>`}
+let pk='',C=null;
+function picker(){const s=$('dsg'),box=$('dpk');if(!box)return;box.hidden=$('dsl').hidden;const codes=[...s.options].map(o=>o.value),k=codes.join()+'|'+s.value;if(k===pk)return;pk=k;
+ box.innerHTML=codes.map(c=>`<button type="button" data-d="${esc(c)}" class="${c===s.value?'on':''}">${c?thumb(c):'<i>＋</i>'}<b translate="no">${c||'Custom'}</b></button>`).join('');
+ const on=box.querySelector('.on');if(on)box.scrollLeft=on.offsetLeft-box.clientWidth/2+on.offsetWidth/2}
+const TITLE=['Customer details','Windows and doors','Check and share'];
+function step(n,quiet){const v=$('v-new');if(!$('wzh'))return;const was=v.dataset.step;v.dataset.step=n;$('wzt').textContent=TITLE[n-1];$('wzn').textContent='Step '+n+' of 3';
+ for(const b of $('wzh').querySelectorAll('[data-s]'))b.classList.toggle('on',+b.dataset.s<=n);
+ $('wzb').hidden=n===3;$('wz-next').hidden=n!==1;$('wz-rev').hidden=n!==2||!C.count();if(!quiet&&String(n)!==was){C.redraw();scrollTo(0,0)}}
+function build(){const v=$('v-new'),who=v.querySelector(':scope>.card'),item=v.querySelector('.two>.card');
+ const h=document.createElement('div');h.id='wzh';h.innerHTML=`<div class="wzr"><h2 id="wzt"></h2><small id="wzn"></small></div><div class="wzp">${[1,2,3].map(i=>`<button type="button" data-s="${i}" aria-label="Step ${i}"><i></i></button>`).join('')}</div>`;v.prepend(h);
+ const bar=document.createElement('div');bar.id='wzb';bar.innerHTML='<button type="button" class="p" id="wz-next">Next: add items</button><button type="button" id="wz-rev">Check and share →</button>';v.append(bar);
+ // design pictures instead of a list of codes
+ const p=document.createElement('div');p.id='dpk';$('vw').after(p);
+ // big − and ＋ for quantity
+ const q=$('qty'),w=document.createElement('span');w.className='qst';q.before(w);w.innerHTML='<button type="button" data-q="-1" aria-label="Less">−</button><button type="button" data-q="1" aria-label="More">＋</button>';w.insertBefore(q,w.lastChild);
+ const more=document.createElement('details');more.id='more';more.innerHTML='<summary>Grill and features</summary>';$('adds').before(more);more.append($('adds'));
+ const an=document.createElement('button');an.type='button';an.id='wz-add';an.textContent='＋ Add another item';$('items').after(an);
+ // check and share: the items first, price settings folded away
+ const qt=$('qt'),opt=document.createElement('details');opt.id='popt';opt.innerHTML='<summary>Price, discount and follow-up</summary>';const g=qt.nextElementSibling;opt.append(g,$('nfl'));qt.after($('items'),an,$('sum'),$('margin'),opt);
+ h.onclick=e=>{const b=e.target.closest('[data-s]');if(b)step(+b.dataset.s)};
+ $('wz-next').onclick=()=>{if(!$('kind').value)return C.say('Choose who the quotation is for.');step(2)};
+ $('wz-rev').onclick=()=>step(3);an.onclick=()=>step(2);
+ w.onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;q.value=Math.max(1,(parseInt(q.value,10)||0)+ +b.dataset.q);q.dispatchEvent(new Event('input',{bubbles:true}))};
+ p.onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;$('dsg').value=b.dataset.d;$('dsg').dispatchEvent(new Event('input',{bubbles:true}));picker()};
+ let before='',was=false;$('add').addEventListener('click',()=>{before=C.snapshot();was=C.editing()},true);$('add').addEventListener('click',()=>{if(before!==C.snapshot()||(was&&!C.editing()))step(3)});
+ $('cancel').addEventListener('click',()=>step(3));
+ $('items').addEventListener('click',e=>{if(e.target.dataset.e!==undefined&&C.editing()){if($('adds').querySelector('#fts input:checked'))more.open=true;step(2)}});
+ step(1,true)}
+function hello(){const h=new Date().getHours();return h<12?'Good morning':h<17?'Good afternoon':'Good evening'}
+function today(d){const box=$('hero');if(!box)return;if(!d){box.innerHTML='';return}
+ const row=(go,cls,icon,t,s)=>`<button type="button" class="td" data-card="${go}"><span class="tdi ${cls}">${icon}</span><span class="tdt"><b>${t}</b>${s?`<small>${s}</small>`:''}</span><span class="tdg">Open</span></button>`;
+ const list=[d.calls&&row(d.over?'f:over':'f:today','a',d.icon('phone'),d.calls===1?'Call 1 customer':`Call ${d.calls} customers`,d.over?`${d.over} overdue`:''),
+  d.approve&&row('f:appr','b',d.icon('check'),d.approve===1?'1 quotation to approve':`${d.approve} quotations to approve`,''),
+  d.jobs&&row('j:','c',d.icon('fac'),d.jobs===1?'1 piece not received':`${d.jobs} pieces not received`,'')].filter(Boolean).join('');
+ box.innerHTML=`<div class="hi"><small>${hello()}</small><h1 translate="no">${esc(d.name)}</h1></div>`
+ +(d.sales==null?'':`<div class="card hsale"><small>Sales this month</small><div class="hsr"><b>${d.sales}</b>${d.target?`<small>Target ${d.target}</small>`:''}</div>${d.target?`<div class="htr"><i style="width:${d.pct}%"></i></div><small>${d.left?`${d.left} to go`:'Target reached 🎉'}</small>`:''}</div>`)
+ +(d.quote?'<a class="hnew" href="#new">＋ New quotation</a>':'')
+ +(list?`<h3>To do today</h3><div class="card tds">${list}</div>`:'')}
+window.UX={init:c=>{C=c;build()},step,picker,shape,today};
+})();

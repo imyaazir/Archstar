@@ -24,6 +24,7 @@ const catImg = {}, catTint = {}, catReady = Promise.all(Object.entries(typeof CA
 function catKey(l) {
   const has = re => (l.ad || []).some(a => re.test(a.n)), d = l.d || '';
   if (d) return d;
+  if (l.k === 'm' && !/arch|sliding/i.test(l.n)) return (l.c || 1) > 1 ? 'ARC603' : 'ARC600';
   if (l.k !== 'w' || /sliding/i.test(l.n)) return '';
   const chk = has(/check/i), shu = has(/louver|shutter/i), par = has(/partition/i), c = l.c || 1, r = l.rw || 1;
   if (/corner|bay/i.test(l.n)) return c === 3 && r === 1 && !has(/check|louver|shutter|partition|patta|tube|h[- ]?type|square rod|manjari|mesh|glass|slid/i) ? (/bay/i.test(l.n) ? 'BAY' : 'CORNER') : '';
@@ -119,15 +120,58 @@ function catPic(X, l, W, H) {
       if (has(/latch/i) && (o.f > .3 || O.length < 2)) { const s = Math.max(5, h * .03), a = o.x + o.w + s * .15, b = o.y + o.h * .5; bar(a, b - s, s * .9, s * 2, '#a98436', '#4c390f'); bar(a - s * .9, b - s * .28, s * 1.7, s * .56, '#d2ad58', '#4c390f'); pts.latch = [a, b]; }
     });
   }
+  winDims(X, l, x0, y0, w0, h0);
+  return pts;
+}
+function winDims(X, l, x0, y0, w0, h0) {
   X.strokeStyle = '#c4201a'; X.lineWidth = 1.5; X.beginPath();
   for (const [a, b, c, d] of [[x0, y0 + h0 + 11, x0 + w0, y0 + h0 + 11], [x0, y0 + h0 + 7, x0, y0 + h0 + 15], [x0 + w0, y0 + h0 + 7, x0 + w0, y0 + h0 + 15], [x0 - 11, y0, x0 - 11, y0 + h0], [x0 - 15, y0, x0 - 7, y0], [x0 - 15, y0 + h0, x0 - 7, y0 + h0]]) { X.moveTo(a, b); X.lineTo(c, d); } X.stroke();
   X.fillStyle = '#10292b'; X.font = '600 13px Inter,sans-serif'; X.textAlign = 'center'; X.fillText(l.w + ' ' + l.u, x0 + w0 / 2, y0 + h0 + 28);
   X.save(); X.translate(x0 - 19, y0 + h0 / 2); X.rotate(-Math.PI / 2); X.fillText(l.h + ' ' + l.u, 0, 0); X.restore();
-  return pts;
+}
+// Flat catalogue-style drawing for doors, ventilators and anything without a catalogue picture.
+function winFlat(X, l, W, H) {
+  const has = re => (l.ad || []).some(a => re.test(a.n)), BR = winCols.wood[l.col] || winCols.pf[l.col] || ['#9a4a22', '#5a2c10', '#bf7a46'], line = 'rgba(0,0,0,.75)';
+  const MM = { mm: 1, cm: 10, inch: 25.4, feet: 304.8 }, vent = l.k === 'v', door = 'dgsf'.includes(l.k), arch = l.k === 'a';
+  const ar = Math.max(.3, Math.min(3, (l.w || 1) / (l.h || 1))), q = Math.min((W - 70) / ar, H - 52);
+  const w0 = ar * q, h0 = q, x0 = (W - w0) / 2 + 14, y0 = (H - h0) / 2 - 12, f = Math.max(5, Math.min(w0, h0) * .055);
+  const box = (x, y, w, h, c) => { X.fillStyle = c; X.fillRect(x, y, w, h); X.strokeStyle = line; X.lineWidth = .8; X.strokeRect(x, y, w, h); };
+  const seg = (a, b, c, d) => { X.beginPath(); X.moveTo(a, b); X.lineTo(c, d); X.strokeStyle = line; X.lineWidth = .8; X.stroke(); };
+  const frame = (x, y, w, h, t) => { box(x, y, w, h, BR[0]); seg(x, y, x + t, y + t); seg(x + w, y, x + w - t, y + t); seg(x, y + h, x + t, y + h - t); seg(x + w, y + h, x + w - t, y + h - t); };
+  const bars = (x, y, w, h) => { const mm = h / h0 * (l.h || 1) * MM[l.u], n = Math.max(2, Math.min(18, Math.round(mm / 125))), thick = has(/tube|patta/i) ? .03 : .013; for (let i = 1; i < n; i++) { const t = Math.max(2, h0 * thick); box(x, y + h * i / n - t / 2, w, t, '#cfd3d5'); } };
+  const louvre = (x, y, w, h) => { X.fillStyle = BR[1]; X.fillRect(x, y, w, h); const n = Math.max(3, Math.round(h / Math.max(7, h0 * .045))), e = h / n; for (let i = 0; i < n; i++) { box(x, y + i * e, w, e * .65, BR[0]); X.fillStyle = BR[2]; X.fillRect(x, y + i * e, w, e * .18); } };
+  const pane = (x, y, w, h) => {
+    X.fillStyle = '#fff'; X.fillRect(x, y, w, h);
+    if (has(/^glass/i) || l.fr || /sliding/i.test(l.n)) { const g = X.createLinearGradient(x, y, x + w, y + h); g.addColorStop(0, '#e2f1f6'); g.addColorStop(1, '#a9cfdc'); X.fillStyle = g; X.fillRect(x, y, w, h); }
+    if (has(/mesh/i)) { X.strokeStyle = 'rgba(35,42,44,.45)'; X.lineWidth = .45; X.beginPath(); for (let a = 3; a < w; a += 3) { X.moveTo(x + a, y); X.lineTo(x + a, y + h); } for (let a = 3; a < h; a += 3) { X.moveTo(x, y + a); X.lineTo(x + w, y + a); } X.stroke(); }
+    const shut = has(/louver|shutter/i) ? h * .36 : 0;
+    if (l.ck || has(/check/i)) { const p = Math.max(2.4, h0 * .013); for (const [a, b, c, d] of winCheck[l.ck] || winCheck.C5) c ? box(x, y + (h - shut) * b - p / 2, w, p, BR[0]) : box(x + w * a - p / 2, y + (h - shut) * b, p, (h - shut) * d, BR[0]); }
+    else if (!l.fr || has(/rod|tube|patta/i)) bars(x, y, w, h - shut);
+    if (shut) louvre(x, y + h - shut, w, shut);
+    X.strokeStyle = line; X.lineWidth = .8; X.strokeRect(x, y, w, h);
+  };
+  X.save();
+  if (arch) { const r = Math.min(h0 * .3, w0 / 2); X.beginPath(); X.moveTo(x0, y0 + h0); X.lineTo(x0, y0 + r); X.ellipse(x0 + w0 / 2, y0 + r, w0 / 2, r, 0, Math.PI, 2 * Math.PI); X.lineTo(x0 + w0, y0 + h0); X.closePath(); X.clip(); }
+  frame(x0, y0, w0, h0, f);
+  const ix = x0 + f, iy = y0 + f, iw = w0 - 2 * f, ih = h0 - 2 * f;
+  if (vent) { louvre(ix, iy, iw, ih); X.strokeStyle = line; X.strokeRect(ix, iy, iw, ih); }
+  else {
+    const n = Math.max(1, Math.min(6, l.c || 1)), lw = iw / n, rows = Math.max(1, Math.min(3, l.rw || 1)), s = f * (door ? 1.15 : .8);
+    for (let i = 0; i < n; i++) {
+      const x = ix + i * lw; frame(x, iy, lw, ih, s);
+      const gx = x + s, gw = lw - 2 * s, gy = iy + s, gh = ih - 2 * s - (door ? s * .6 : 0);
+      if (l.k === 's') { box(gx, gy, gw, gh, BR[0]); for (const [a, b] of [[.06, .38], [.5, .44]]) { box(gx + gw * .14, gy + gh * a, gw * .72, gh * b, BR[2]); box(gx + gw * .14 + 4, gy + gh * a + 4, gw * .72 - 8, gh * b - 8, BR[0]); } }
+      else if (has(/partition/i) || rows > 1) { const m = rows > 1 ? rows : 2, each = (gh - (m - 1) * s) / m; let y = gy; for (let j = 0; j < m; j++) { const e = m === 2 && rows < 2 ? (gh - s) * (j ? .7 : .3) : each; pane(gx, y, gw, e); y += e + s; } }
+      else pane(gx, gy, gw, gh);
+      if (door && (n === 1 || i < 2)) { const right = n === 1 || i === 0, hx = right ? x + lw - s * .55 : x + s * .55, hy = iy + ih * .52, d = right ? -1 : 1; box(hx - 2.5, hy - s * .9, 5, s * 1.8, '#c9d1d4'); box(Math.min(hx, hx + d * s * 1.4), hy - 2, s * 1.4, 4, '#eef2f3'); }
+    }
+  }
+  X.restore();
+  winDims(X, l, x0, y0, w0, h0);
 }
 // photos of the chosen fittings beside the drawing, with a line to their place
 function winPic(X, l, W, H) {
-  const P = winParts(l).filter(p => catImg[p[1]]), S = P.length ? 82 : 0, pts = catPic(X, l, W - S, H) || (winDraw(X, l, W - S, H), {});
+  const P = winParts(l).filter(p => catImg[p[1]]), S = P.length ? 82 : 0, pts = catPic(X, l, W - S, H) || (winFlat(X, l, W - S, H), {});
   P.forEach((p, i) => {
     const im = catImg[p[1]], z = 58, cx = W - 44, cy = Math.min(H * .28, 70) + i * 100, q = Math.min(z / im.width, z / im.height) * .86, t = pts[p[1]];
     if (t) { X.strokeStyle = '#c4201a'; X.lineWidth = 1.2; X.beginPath(); X.moveTo(t[0], t[1]); X.lineTo(cx - z / 2, cy); X.stroke(); X.fillStyle = '#c4201a'; X.beginPath(); X.arc(t[0], t[1], 2.6, 0, 7); X.fill(); }

@@ -978,7 +978,7 @@ const T=
 "Could not publish. Check the internet and try again.":["","പ്രസിദ്ധീകരിക്കാനായില്ല. ഇന്റർനെറ്റ് നോക്കി വീണ്ടും ശ്രമിക്കുക.","प्रकाशित नहीं हुआ। इंटरनेट जाँचकर फिर कोशिश करें।"],
 "Delete this banner?":["","ഈ ബാനർ ഡിലീറ്റ് ചെയ്യണോ?","यह बैनर हटाएँ?"],
 "Tomorrow":["","നാളെ","कल"],
-"Open":["","ബാക്കി","बाकी"],
+"Open":["Open","തുറക്കുക","खोलें"],
 "Calendar":["","കലണ്ടർ","कैलेंडर"],
 "No reminders.":["","റിമൈൻഡറുകളില്ല.","कोई रिमाइंडर नहीं।"],
 "Set reminder":["","റിമൈൻഡർ സെറ്റ് ചെയ്യുക","रिमाइंडर सेट करें"],
@@ -1413,7 +1413,23 @@ const T=
 "Could not log in. Try again.":["","ലോഗിൻ ആയില്ല. വീണ്ടും ശ്രമിക്കുക.","लॉग इन नहीं हुआ। फिर कोशिश करें।"],
 "On the login screen they tap “Log in with Staff ID and PIN”. They see messages, news, and their own attendance, leave and OT. Give each a PIN and a selfie point in Employees.":["","ലോഗിൻ സ്ക്രീനിൽ “Log in with Staff ID and PIN” അമർത്തുക. അവർക്ക് messages, news, സ്വന്തം attendance, leave, OT എന്നിവ കാണാം. Employees-ൽ ഓരോരുത്തർക്കും PIN-ഉം selfie point-ഉം നൽകുക.","लॉगिन स्क्रीन पर वे “Log in with Staff ID and PIN” दबाएँ। वे messages, news और अपनी attendance, leave और OT देख सकते हैं। Employees में हर एक को PIN और selfie point दें।"],
 "Quotation value":["","ക്വട്ടേഷൻ തുക","कोटेशन राशि"],
-"Sales closed":["","സെയിൽസ് ക്ലോസ് ആയത്","बिक्री पक्की"]
+"Sales closed":["","സെയിൽസ് ക്ലോസ് ആയത്","बिक्री पक्की"],
+"Good morning":["Good morning","സുപ്രഭാതം","सुप्रभात"],
+"Good afternoon":["Good afternoon","ശുഭ ഉച്ചനേരം","नमस्ते"],
+"Good evening":["Good evening","ശുഭ സായാഹ്നം","शुभ संध्या"],
+"Sales this month":["Sales this month","ഈ മാസത്തെ വിൽപ്പന","इस महीने की बिक्री"],
+"Target reached 🎉":["Target reached 🎉","ടാർഗറ്റ് എത്തി 🎉","लक्ष्य पूरा हुआ 🎉"],
+"＋ New quotation":["＋ New quotation","＋ പുതിയ Quotation","＋ नया कोटेशन"],
+"To do today":["To do today","ഇന്ന് ചെയ്യാനുള്ളത്","आज के काम"],
+"Customer details":["Customer details","Customer വിവരങ്ങൾ","ग्राहक विवरण"],
+"Add windows and doors":["Add windows and doors","ജനലുകളും വാതിലുകളും ചേർക്കുക","खिड़की और दरवाज़े जोड़ें"],
+"Check and share":["Check and share","പരിശോധിച്ച് അയയ്ക്കുക","जाँचें और भेजें"],
+"Next: add items":["Next: add items","അടുത്തത്: items ചേർക്കുക","आगे: आइटम जोड़ें"],
+"Check and share →":["Check and share →","പരിശോധിച്ച് അയയ്ക്കുക →","जाँचें और भेजें →"],
+"Grill and features":["Grill and features","Grill, features","ग्रिल और फ़ीचर"],
+"＋ Add another item":["＋ Add another item","＋ ഒരു item കൂടി ചേർക്കുക","＋ एक और आइटम जोड़ें"],
+"Price, discount and follow-up":["Price, discount and follow-up","വില, discount, follow-up","कीमत, छूट और फ़ॉलो-अप"],
+"Windows and doors":["Windows and doors","ജനലുകളും വാതിലുകളും","खिड़की और दरवाज़े"]
 };
 const N={en:0,ml:1,hi:2}[lang],ml=/[\u0d00-\u0d7f]/,norm=s=>s.replace(/\s+/g,' ').trim(),re=s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&');
 const exact=new Map(Object.entries(T).map(([k,v])=>[k,v[N]||k]));
