@@ -415,7 +415,7 @@ const T=
 "HR: attendance, leave, employees":["","HR: അറ്റൻഡൻസ്, ലീവ്, ജീവനക്കാർ","HR: हाज़िरी, छुट्टी, कर्मचारी"],
 "Attendance tab (punch screen only)":["","അറ്റൻഡൻസ് ടാബ് (പഞ്ച് സ്ക്രീൻ മാത്രം)","हाज़िरी टैब (सिर्फ़ पंच स्क्रीन)"],
 "Make news banners":["","ന്യൂസ് ബാനർ ഉണ്ടാക്കാം","न्यूज़ बैनर बना सकता है"],
-"Production":["","പ്രൊഡക്ഷൻ","प्रोडक्शन"],
+"Production":["Production","Production","प्रोडक्शन"],
 "HR Admin":["","HR അഡ്മിൻ","HR एडमिन"],
 "Receive jobs":["","ജോബ് റിസീവ് ചെയ്യുക","जॉब रिसीव करें"],
 "Mark stage Completed":["","ഘട്ടം പൂർത്തിയായി മാർക്ക് ചെയ്യുക","चरण पूरा चिह्नित करें"],
@@ -812,8 +812,8 @@ const T=
 "Could not load.":["","ലോഡ് ചെയ്യാനായില്ല.","लोड नहीं हो पाया।"],
 "Not punched in yet":["","ഇതുവരെ പഞ്ച് ഇൻ ചെയ്തിട്ടില്ല","अभी पंच इन नहीं हुआ"],
 "Enter your Staff ID and PIN.":["","സ്റ്റാഫ് ID-യും PIN-ഉം നൽകുക.","स्टाफ़ ID और PIN डालें।"],
-"Punched in":["","പഞ്ച് ഇൻ ചെയ്തു","पंच इन हुआ"],
-"Punched out":["","പഞ്ച് ഔട്ട് ചെയ്തു","पंच आउट हुआ"],
+"Punched in":["Punched in","Punch In ആയി","पंच इन हो गया"],
+"Punched out":["Punched out","Punch Out ആയി","पंच आउट हो गया"],
 "Choose the leave date.":["","ലീവ് തീയതി തിരഞ്ഞെടുക്കുക.","छुट्टी की तारीख़ चुनें।"],
 "Leave requested":["","ലീവ് അപേക്ഷിച്ചു","छुट्टी माँगी गई"],
 "Enter Staff ID and name.":["","സ്റ്റാഫ് ID-യും പേരും നൽകുക.","स्टाफ़ ID और नाम डालें।"],
@@ -1445,7 +1445,12 @@ const T=
 "Call":["Call","വിളിക്കുക","कॉल करें"],
 "Approval":["Approval","Approval","मंज़ूरी"],
 "🎉 All caught up!":["🎉 All caught up!","🎉 എല്ലാം തീർന്നു!","🎉 सब पूरा!"],
-"No calls due today.":["No calls due today.","ഇന്ന് വിളിക്കാൻ ബാക്കിയില്ല.","आज कोई कॉल बाकी नहीं।"]
+"No calls due today.":["No calls due today.","ഇന്ന് വിളിക്കാൻ ബാക്കിയില്ല.","आज कोई कॉल बाकी नहीं।"],
+"Job progress":["Job progress","Job പുരോഗതി","जॉब की प्रगति"],
+"🎉 Job completed":["🎉 Job completed","🎉 Job പൂർത്തിയായി","🎉 जॉब पूरा"],
+"Second price in the other unit ₹ (optional)":["Second price in the other unit ₹ (optional)","മറ്റേ unit-ൽ രണ്ടാമത്തെ price ₹ (വേണമെങ്കിൽ)","दूसरी इकाई का दाम ₹ (वैकल्पिक)"],
+"Per piece":["Per piece","Per piece","प्रति पीस"],
+"Per sq.ft":["Per sq.ft","Per sq.ft","प्रति sq.ft"]
 };
 const N={en:0,ml:1,hi:2}[lang],ml=/[\u0d00-\u0d7f]/,norm=s=>s.replace(/\s+/g,' ').trim(),re=s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&');
 const exact=new Map(Object.entries(T).map(([k,v])=>[k,v[N]||k]));
