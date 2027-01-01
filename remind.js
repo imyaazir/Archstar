@@ -40,7 +40,7 @@ async function save(b){const title=$('rm-t').value.trim(),v=$('rm-at').value,er=
 async function act(a,id,extra){try{await C.rpc(a,{id,...extra})}catch(x){C.say('Could not save.')}load(true)}
 document.addEventListener('click',ev=>{const b=ev.target.closest?.('button');if(!b||!C)return;const d=b.dataset;if(!Object.keys(d).some(k=>k==='remind'||k.startsWith('rm')&&k!=='rm'))return;ev.preventDefault();ev.stopPropagation();
  const r=D.items.find(x=>x.id==(d.rmdone||d.rmlater||d.rmopen||d.rmcal));
- if(d.remind){if(!uid)return C.say('Login to set reminders.');if(d.remind==='saved'){const q=C.saved();return q?open('quote',q.id,(q.name||'Customer')+' · '+(q.no||'')):C.say('Save the quotation first.')}return d.remind==='own'?open('','',''):open(d.remind,d.ref,d.title)}
+ if(d.remind){if(!uid)return C.say('Login to set reminders.');if(d.remind==='saved'){const q=C.saved();return q?open('quote',q.id,(q.name||'Customer')+' · '+(q.no||'')):C.say('Save the quotation first.')}return d.remind==='own'?open('','',d.title||''):open(d.remind,d.ref,d.title)}
  if(d.rmq)return void($('rm-at').value=local(d.rmq==='h'?new Date(Date.now()+3600000):atTen(+d.rmq)));
  if(d.rmsave)return save(b);if(d.rmclose)return $('rmdlg').close();
  if(d.rmall){all=!all;return draw()}
