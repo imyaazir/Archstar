@@ -75,6 +75,14 @@ function extras(more){
  $('v-new').addEventListener('input',()=>recent());$('kb').addEventListener('click',()=>setTimeout(recent));
  $('wzk').onclick=()=>{const n=+$('v-new').dataset.step;if(n>1)step(n-1);else location.hash='home'}}
 let recent=()=>{};
+const HUE=['#17706b','#c07b2a','#5b46b5','#2f6fd0','#b33463','#2a7a3b'];
+const av=n=>{const s=String(n||'?').trim()||'?';return`<span class="pav" translate="no" style="background:${HUE[[...s].reduce((a,c)=>a+c.charCodeAt(0),0)%HUE.length]}">${esc([...s][0].toUpperCase())}</span>`};
+// one tap to call or message the number on a card
+function reach(ph){let n=String(ph||'').replace(/\D/g,'').replace(/^0+/,'');if(n.length<10)return'';if(n.length===10)n='91'+n;
+ return`<a class="rch" href="tel:+${n}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-3 2a13 13 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Call</a><a class="rch wa" href="https://wa.me/${n}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"/></svg>WhatsApp</a>`}
+function chips(){let box=$('qch');if(!box){box=document.createElement('div');box.id='qch';$('find').after(box);box.onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;$('ff').value=b.dataset.q;for(const t of['input','change'])$('ff').dispatchEvent(new Event(t,{bubbles:true}))}}
+ const now=$('ff').value;box.innerHTML=[['','All'],['today','Today'],['over','Overdue'],['won','Sales closed'],['due','Balance pending'],['appr','Approval']].map(([k,t])=>`<button type="button" data-q="${k}" class="${k===now?'on':''}">${t}</button>`).join('')}
+function caught(yes){let c=$('caught');if(!c){c=document.createElement('div');c.id='caught';c.innerHTML='<b>🎉 All caught up!</b><small>No calls due today.</small>';$('fus').before(c)}c.hidden=!yes}
 function hello(){const h=new Date().getHours();return h<12?'Good morning':h<17?'Good afternoon':'Good evening'}
 function today(d){const box=$('hero');if(!box)return;if(!d){box.innerHTML='';return}
  const row=(go,cls,icon,t,s)=>`<button type="button" class="td" data-card="${go}"><span class="tdi ${cls}">${icon}</span><span class="tdt"><b>${t}</b>${s?`<small>${s}</small>`:''}</span><span class="tdg">Open</span></button>`;
@@ -87,5 +95,5 @@ function today(d){const box=$('hero');if(!box)return;if(!d){box.innerHTML='';ret
  +(d.quote?'<a class="hnew" href="#new">＋ New quotation</a>':'')
  +(list?`<h3>To do today</h3><div class="card tds">${list}</div>`:'')+'';
  $('hav').onclick=()=>$('meb').scrollIntoView({behavior:still()?'auto':'smooth',block:'center'})}
-window.UX={init:c=>{C=c;build()},step,picker,shape,today,saved,won,recent:()=>{}};
+window.UX={av,reach,chips,caught,init:c=>{C=c;build()},step,picker,shape,today,saved,won,recent:()=>{}};
 })();

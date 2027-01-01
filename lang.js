@@ -168,12 +168,12 @@ const T=
 "Quotations":["","ക്വട്ടേഷനുകൾ","कोटेशन"],
 "Filters":["","ഫിൽട്ടറുകൾ","फ़िल्टर"],
 "Category":["","വിഭാഗം","श्रेणी"],
-"All":["","എല്ലാം","सभी"],
+"All":["All","എല്ലാം","सभी"],
 "Dealer / profile / customer":["","ഡീലർ / പ്രൊഫൈൽ / കസ്റ്റമർ","डीलर / प्रोफ़ाइल / ग्राहक"],
 "Status":["","സ്റ്റാറ്റസ്","स्थिति"],
 "Follow-up":["","ഫോളോ-അപ്പ്","फ़ॉलो-अप"],
-"Today":["","ഇന്ന്","आज"],
-"Overdue":["","സമയം കഴിഞ്ഞവ","समय निकल चुका"],
+"Today":["Today","ഇന്ന്","आज"],
+"Overdue":["Overdue","സമയം കഴിഞ്ഞവ","बकाया"],
 "Upcoming":["","വരാനുള്ളവ","आने वाले"],
 "Pending for update":["","അപ്ഡേറ്റ് ബാക്കി","अपडेट बाकी"],
 "Long pending":["","ഏറെ നാളായി ബാക്കി","लंबे समय से बाकी"],
@@ -494,7 +494,7 @@ const T=
 "Active jobs":["","സജീവ ജോബുകൾ","चालू जॉब"],
 "Production value":["","പ്രൊഡക്ഷൻ മൂല്യം","प्रोडक्शन मूल्य"],
 "Payments received":["","ലഭിച്ച പേയ്‌മെന്റുകൾ","प्राप्त भुगतान"],
-"Balance pending":["","കിട്ടാനുള്ള ബാക്കി","बकाया राशि"],
+"Balance pending":["Balance pending","Balance ബാക്കി","बकाया राशि"],
 "GST number":["","GST നമ്പർ","GST नंबर"],
 "Delete customer":["","കസ്റ്റമറെ ഡിലീറ്റ് ചെയ്യുക","ग्राहक हटाएँ"],
 "Order value":["","ഓർഡർ മൂല്യം","ऑर्डर मूल्य"],
@@ -1441,7 +1441,11 @@ const T=
 "Order won! 🎉":["Order won! 🎉","Order കിട്ടി! 🎉","ऑर्डर मिल गया! 🎉"],
 "Panels":["Panels","കള്ളികൾ","पल्ले"],
 "Panels: ":["Panels: ","കള്ളികൾ: ","पल्ले: "],
-"Ready designs (ARC pictures)":["Ready designs (ARC pictures)","Ready designs (ARC ചിത്രങ്ങൾ)","तैयार डिज़ाइन (ARC चित्र)"]
+"Ready designs (ARC pictures)":["Ready designs (ARC pictures)","Ready designs (ARC ചിത്രങ്ങൾ)","तैयार डिज़ाइन (ARC चित्र)"],
+"Call":["Call","വിളിക്കുക","कॉल करें"],
+"Approval":["Approval","Approval","मंज़ूरी"],
+"🎉 All caught up!":["🎉 All caught up!","🎉 എല്ലാം തീർന്നു!","🎉 सब पूरा!"],
+"No calls due today.":["No calls due today.","ഇന്ന് വിളിക്കാൻ ബാക്കിയില്ല.","आज कोई कॉल बाकी नहीं।"]
 };
 const N={en:0,ml:1,hi:2}[lang],ml=/[\u0d00-\u0d7f]/,norm=s=>s.replace(/\s+/g,' ').trim(),re=s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&');
 const exact=new Map(Object.entries(T).map(([k,v])=>[k,v[N]||k]));

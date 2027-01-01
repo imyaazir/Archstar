@@ -30,10 +30,10 @@ function count(list){const m={};for(const k of list)m[k]=(m[k]||0)+1;return Obje
 const table=(title,rows)=>`<h3 style="margin:14px 0 4px">${title}</h3>${rows.length?`<table class="utab">${rows.map(([k,n])=>`<tr><td>${esc(k)}</td><td>${n}</td></tr>`).join('')}</table>`:'<p class="dim">Nothing this month.</p>'}`;
 function draw(){const box=document.getElementById('crmx');if(!box)return;box.hidden=!C.can('crm');if(box.hidden||box.contains(document.activeElement))return;
  const admin=C.admin(),Q=C.quotes().filter(q=>!q.del&&!q.sup&&C.won(q)&&thisMonth(wonAt(q)));
- const names=admin?C.sales():[C.me()];
- const rows=names.map(n=>{const got=Q.filter(q=>q.sm===n).reduce((s,q)=>s+C.total(q),0),t=targets[n]||0,p=t?Math.round(got/t*100):0;
+ const names=admin?C.sales():[C.me()],sold=n=>Q.filter(q=>q.sm===n).reduce((s,q)=>s+C.total(q),0),board=[...names].sort((a,b)=>sold(b)-sold(a));
+ const rows=board.map((n,i)=>{const got=sold(n),medal=admin&&got>0&&i<3?['🥇 ','🥈 ','🥉 '][i]:'',t=targets[n]||0,p=t?Math.round(got/t*100):0;
   if(!admin&&!t&&!got)return'';
-  return`<div class="tgt"><div class="tgh"><b>${esc(n)}</b><span>${rs(got)}${t?' / '+rs(t):''}</span></div>${t?`<div class="tgb"><i class="${p>=100?'ok':''}" style="width:${Math.min(100,p)}%"></i></div><small class="dim">${p}% · <span>${p>=100?'Target reached':'Balance'}</span>${p>=100?'':' '+rs(t-got)}</small>`:'<small class="dim">No target set</small>'}</div>`}).join('');
+  return`<div class="tgt"><div class="tgh"><b>${medal}${esc(n)}</b><span>${rs(got)}${t?' / '+rs(t):''}</span></div>${t?`<div class="tgb"><i class="${p>=100?'ok':''}" style="width:${Math.min(100,p)}%"></i></div><small class="dim">${p}% · <span>${p>=100?'Target reached':'Balance'}</span>${p>=100?'':' '+rs(t-got)}</small>`:'<small class="dim">No target set</small>'}</div>`}).join('');
  let stats='';
  if(admin){const L=C.leads();stats=`<details class="tgs"><summary><b>Lead sources and lost reasons</b></summary>${table('Lead sources (new this month)',count(L.filter(l=>thisMonth(l.t)&&get(l.cf,'_src')).map(l=>get(l.cf,'_src'))))}${table('Lost reasons (this month)',count([...L.filter(l=>l.st===LOST&&!l.q&&thisMonth(l.upd)&&get(l.cf,'_lost')).map(l=>get(l.cf,'_lost')),...C.quotes().filter(q=>!q.del&&!q.sup&&C.crm(q).st===LOST&&thisMonth(C.crm(q).upd)).map(q=>[...C.crm(q).hist].reverse().find(h=>h.lost)?.lost).filter(Boolean)]))}</details>`}
  const was=box.querySelector('.tgs')?.open;
