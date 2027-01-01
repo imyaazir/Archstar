@@ -5,7 +5,7 @@ const e=s=>C.esc(s),SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const reset=()=>{log=[];view=[];ask?.(false);ask=null;busy=false};
 const push=(who,text,extra)=>{view.push({who,text,...extra});paint()};
 function paint(){if(!box)return;const L=box.querySelector('.ailog');
- L.innerHTML=(view.length?'':`<p class="dim">Ask me anything about the app, or tell me what to do. For example:</p>${['ഇന്നത്തെ follow-up ആരൊക്കെ?','9876543210 lead Hot ആക്കൂ','Quotation: Rahim 9876543210, customer, sliding door 1500×1200 mm, 3 എണ്ണം','എനിക്ക് എന്തൊക്കെ access ഉണ്ട്?'].map(t=>`<button class="aiex" data-aiex="${e(t)}">${e(t)}</button>`).join('')}`)
+ L.innerHTML=(view.length?'':`<p class="dim">Ask me anything about the app, or tell me what to do. For example:</p>${['ഇന്നത്തെ follow-up ആരൊക്കെ?','9876543210 lead Hot ആക്കൂ','Quotation: Rahim 9876543210, customer, sliding door 1500×1200 mm, 3 എണ്ണം','Quotation എങ്ങനെ ഉണ്ടാക്കാം? പഠിപ്പിച്ചു തരൂ'].map(t=>`<button class="aiex" data-aiex="${e(t)}">${e(t)}</button>`).join('')}`)
  +view.map((m,i)=>m.who==='ask'?`<div class="aicard"><b>${e(m.title)}</b>${m.lines.map(l=>`<span>${e(l)}</span>`).join('')}${m.done==null?'<div class="row"><button class="p" data-aiok="1">✅ Confirm</button><button data-aino="1">✖ Cancel</button></div>':`<small>${m.done?'Confirmed':'Cancelled'}</small>`}</div>`
    :m.who==='open'?`<button class="p" data-aiopen="1">Open the quotation and check ›</button>`:`<div class="mbub ${m.who==='me'?'mine':''}">${e(m.text)}</div>`).join('')+(busy&&!ask?'<p class="aiwait"><i></i><i></i><i></i></p>':'');
  L.scrollTop=L.scrollHeight}
