@@ -45,7 +45,7 @@ const cloud=window.cloud={me:null,users:[],requests:[],online:true,blocked:false
  job:(id,a,st,o={})=>write(async()=>{await rpc('job_action',{p_id:id,p_act:a,p_st:st,...o});await sync()}),
   mat:(id,i,m)=>write(async()=>{await rpc('item_material',{p_id:id,p_i:i,p_m:m});await sync()}),
   matDel:(id,mid)=>write(async()=>{await rpc('item_material_del',{p_id:id,p_mid:mid});await sync()}),
-  remind:(a,p)=>rpc('remind',{p_act:a,p:p||{}}),hr:(a,p)=>rpc('hr',{p_act:a,p:p||{}}),att:(a,p)=>rpc('att',{p_act:a,p:p||{}}),
+  remind:(a,p)=>rpc('remind',{p_act:a,p:p||{}}),news:(a,p)=>rpc('news',{p_act:a,p:p||{}}),hr:(a,p)=>rpc('hr',{p_act:a,p:p||{}}),att:(a,p)=>rpc('att',{p_act:a,p:p||{}}),
   item:(id,a,items,o={})=>write(async()=>{await rpc('item_action',{p_id:id,p_act:a,p_items:items,...o});await sync()}),
  start(){if(started)return;started=true;addEventListener('storage',e=>{if(e.key!==SK)return;let n=null;try{n=JSON.parse(e.newValue||'null')}catch(x){}if(n?.id!==S?.id)location.reload();else S=n});const go=()=>{if(S&&document.visibilityState==='visible')sync().catch(()=>{})};setInterval(go,15000);document.addEventListener('visibilitychange',go);addEventListener('online',go)}};
 const downloads={save:async({filename,data})=>{if(!window.ArchstarApp)return webSave(filename,data);const b=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(data)});const e=window.ArchstarApp.savePdf(filename,b);if(e)throw new Error(e)}};
