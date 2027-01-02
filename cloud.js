@@ -30,7 +30,7 @@ const cloud=window.cloud={async staffLogin(code,pin){const j=await http('/functi
  needsSetup:()=>http('/rest/v1/rpc/needs_setup',{}),
  async login(u,p){const j=await http('/auth/v1/token?grant_type=password',{email:mail(u),password:p});cloud.blocked=false;clear();sess(j);await sync()},
  async check(p){const em=cloud.me.em&&cloud.me.role==='admin'?cloud.me.em:cloud.me.u;try{const j=await http('/auth/v1/token?grant_type=password',{email:mail(em),password:p}).catch(e=>{if(e.status===400&&em!==cloud.me.u)return http('/auth/v1/token?grant_type=password',{email:mail(cloud.me.u),password:p});throw e});if(j.user.id!==cloud.me.id)return false;sess(j);return true}catch(e){if(e.status===400)return false;throw e}},
- async logout(){const a=S?.a;drop();if(a)http('/auth/v1/logout?scope=local',{},a).catch(()=>{})},
+ async logout(){const a=S?.a;drop();if(a)(async()=>{try{const s=await(await navigator.serviceWorker?.getRegistration())?.pushManager?.getSubscription();if(s){await http('/rest/v1/rpc/ops_push_off',{p_endpoint:s.endpoint},a);await s.unsubscribe()}}catch(e){}http('/auth/v1/logout?scope=local',{},a).catch(()=>{})})()},
  forgot:u=>http('/rest/v1/rpc/request_password',{p_username:u}),
  mailCode:e=>http('/auth/v1/recover',{email:e}),
  async mailReset(e,code,p){const j=await http('/auth/v1/verify',{type:'recovery',email:e,token:code});await http('/auth/v1/user',{password:p},j.access_token,'PUT')},

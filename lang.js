@@ -1593,7 +1593,14 @@ const T=
 "Cancel invoice":["Cancel invoice","ഇൻവോയ്സ് റദ്ദാക്കുക","इनवॉइस रद्द करें"],
 "Buyer name":["Buyer name","വാങ്ങുന്നയാളുടെ പേര്","खरीदार का नाम"],
 "Buyer address":["Buyer address","വാങ്ങുന്നയാളുടെ വിലാസം","खरीदार का पता"],
-"Your company GSTIN":["Your company GSTIN","നിങ്ങളുടെ കമ്പനി GSTIN","आपकी कंपनी का GSTIN"]
+"Your company GSTIN":["Your company GSTIN","നിങ്ങളുടെ കമ്പനി GSTIN","आपकी कंपनी का GSTIN"],
+"Notifications":["Notifications","നോട്ടിഫിക്കേഷനുകൾ","नोटिफिकेशन"],
+"Approvals":["Approvals","അപ്രൂവലുകൾ","अप्रूवल"],
+"Follow-ups due":["Follow-ups due","ഇന്നത്തെ ഫോളോ-അപ്പുകൾ","आज के फ़ॉलो-अप"],
+"New department work":["New department work","ഡിപ്പാർട്ട്മെന്റിലെ പുതിയ ജോലി","विभाग का नया काम"],
+"Late orders":["Late orders","വൈകിയ ഓർഡറുകൾ","देर से चल रहे ऑर्डर"],
+"Turn on for this phone":["Turn on for this phone","ഈ ഫോണിൽ ഓൺ ചെയ്യുക","इस फ़ोन पर चालू करें"],
+"Turn off on this phone":["Turn off on this phone","ഈ ഫോണിൽ ഓഫ് ചെയ്യുക","इस फ़ोन पर बंद करें"]
 };
 const N={en:0,ml:1,hi:2}[lang],ml=/[\u0d00-\u0d7f]/,norm=s=>s.replace(/\s+/g,' ').trim(),re=s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&');
 const exact=new Map(Object.entries(T).map(([k,v])=>[k,v[N]||k]));
