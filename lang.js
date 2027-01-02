@@ -1533,7 +1533,10 @@ const T=
 "Remind them button":["Remind them button","Remind them ബട്ടൺ","याद दिलाएँ बटन"],
 "New quotation button":["New quotation button","പുതിയ കൊട്ടേഷൻ ബട്ടൺ","नया कोटेशन बटन"],
 "Search box":["Search box","സെർച്ച് ബോക്സ്","खोज बॉक्स"],
-"Staff can choose their theme":["Staff can choose their theme","Staff-ന് theme തിരഞ്ഞെടുക്കാം","स्टाफ़ अपनी थीम चुन सके"]
+"Staff can choose their theme":["Staff can choose their theme","Staff-ന് theme തിരഞ്ഞെടുക്കാം","स्टाफ़ अपनी थीम चुन सके"],
+"Request for discount":["Request for discount","Discount request","डिस्काउंट के लिए अनुरोध"],
+"Open discounted quotation":["Open discounted quotation","Discount ഉള്ള കൊട്ടേഷൻ തുറക്കുക","डिस्काउंट वाला कोटेशन खोलें"],
+"Markup change by salesperson":["Markup change by salesperson","Salesperson-ന് markup മാറ്റാം","सेल्सपर्सन मार्कअप बदल सकता है"]
 };
 const N={en:0,ml:1,hi:2}[lang],ml=/[\u0d00-\u0d7f]/,norm=s=>s.replace(/\s+/g,' ').trim(),re=s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&');
 const exact=new Map(Object.entries(T).map(([k,v])=>[k,v[N]||k]));
