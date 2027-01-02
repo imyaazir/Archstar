@@ -1536,7 +1536,11 @@ const T=
 "Staff can choose their theme":["Staff can choose their theme","Staff-ന് theme തിരഞ്ഞെടുക്കാം","स्टाफ़ अपनी थीम चुन सके"],
 "Request for discount":["Request for discount","Discount request","डिस्काउंट के लिए अनुरोध"],
 "Open discounted quotation":["Open discounted quotation","Discount ഉള്ള കൊട്ടേഷൻ തുറക്കുക","डिस्काउंट वाला कोटेशन खोलें"],
-"Markup change by salesperson":["Markup change by salesperson","Salesperson-ന് markup മാറ്റാം","सेल्सपर्सन मार्कअप बदल सकता है"]
+"Markup change by salesperson":["Markup change by salesperson","Salesperson-ന് markup മാറ്റാം","सेल्सपर्सन मार्कअप बदल सकता है"],
+"Confirm to save":["Confirm to save","Save ചെയ്യാൻ confirm ചെയ്യുക","सेव करने के लिए पुष्टि करें"],
+"Enter your password.":["Enter your password.","Password നൽകുക.","अपना पासवर्ड डालें।"],
+"Wrong password.":["Wrong password.","Password തെറ്റാണ്.","पासवर्ड गलत है।"],
+"Could not check the password. Try again.":["Could not check the password. Try again.","Password പരിശോധിക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.","पासवर्ड जाँच नहीं हो सका। फिर कोशिश करें।"]
 };
 const N={en:0,ml:1,hi:2}[lang],ml=/[\u0d00-\u0d7f]/,norm=s=>s.replace(/\s+/g,' ').trim(),re=s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&');
 const exact=new Map(Object.entries(T).map(([k,v])=>[k,v[N]||k]));
