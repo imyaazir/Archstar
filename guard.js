@@ -21,6 +21,6 @@ window.addEventListener('click',e=>{if(pass)return;const b=e.target.closest?.('b
 // Options: one folder for each part of the app
 (()=>{const box=document.getElementById('v-setup');if(!box)return;
 const G=[['General',['o-theme']],['Quotation',['o-ff','o-qf','o-kn','o-cat','o-pf']],['CRM',['o-src','o-st','o-lff']],['Production',['o-sg','o-rf','o-mt']]];
-const cards=G.map(([,ids])=>ids.map(id=>document.getElementById(id)?.closest('.card'))),bar=document.getElementById('osave').closest('.card'),old=[...box.children].filter(x=>x!==bar&&x.tagName!=='H2'&&x.id!=='ctlc');
+const cards=G.map(([,ids])=>ids.map(id=>document.getElementById(id)?.closest('.card'))),bar=document.getElementById('osave').closest('.card'),old=[...box.children].filter(x=>x!==bar&&x.tagName!=='H2'&&x.id!=='ctlc'&&x.id!=='mkr');
 G.forEach(([name],i)=>{const d=document.createElement('details');d.className='card fold';d.dataset.fold=name;const s=document.createElement('summary');s.textContent=name;d.append(s,...cards[i].filter(Boolean));box.insertBefore(d,bar)});
 old.forEach(x=>{if(!x.querySelector('[id^="o-"]'))x.remove()})})();
