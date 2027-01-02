@@ -566,7 +566,7 @@ window.fetch=(u,o)=>{const p=orig(u,o);if(!writes(String(u),o||{}))return p;if(!
  const end=ok=>{if(!ok)failed=true;if(--n)return;show(failed?'bad':'ok',failed?'Not saved':'Saved');t=setTimeout(()=>document.getElementById('busy').classList.remove('show'),failed?2600:1500)};
  p.then(r=>end(r.ok),()=>end(false));return p}}
 </script>
-<script src="cloud.js"></script>
+<script src="cloud.js?v=in"></script>
 <script src="fun.js"></script><script src="ops.js"></script><script src="dept.js"></script><script src="ux.js"></script>
 <script src="images.js"></script>
 <script src="lang.js"></script>
