@@ -1649,7 +1649,25 @@ const T=
 "Your heading":["Your heading","നിങ്ങളുടെ തലക്കെട്ട്","आपका शीर्षक"],
 "Tap again to delete":["Tap again to delete","ഡിലീറ്റ് ചെയ്യാൻ വീണ്ടും തൊടുക","हटाने के लिए फिर छुएँ"],
 "✏️ Edit":["✏️ Edit","✏️ തിരുത്തുക","✏️ बदलें"],
-"🗑️ Delete":["🗑️ Delete","🗑️ ഡിലീറ്റ്","🗑️ हटाएँ"]
+"🗑️ Delete":["🗑️ Delete","🗑️ ഡിലീറ്റ്","🗑️ हटाएँ"],
+"Product gallery":["Product gallery","ഉൽപ്പന്ന ഗാലറി","उत्पाद गैलरी"],
+"🖼️ Product gallery":["🖼️ Product gallery","🖼️ ഉൽപ്പന്ന ഗാലറി","🖼️ उत्पाद गैलरी"],
+"Catalogue designs and their codes. Tap one to show or share it.":["Catalogue designs and their codes. Tap one to show or share it.","കാറ്റലോഗ് ഡിസൈനുകളും കോഡുകളും. കാണിക്കാനോ ഷെയർ ചെയ്യാനോ ഒന്നിൽ തൊടുക.","कैटलॉग के डिज़ाइन और कोड। दिखाने या भेजने के लिए छुएँ।"],
+"Search code, e.g. ARC500":["Search code, e.g. ARC500","കോഡ് തിരയുക, ഉദാ. ARC500","कोड खोजें, जैसे ARC500"],
+"Single window":["Single window","ഒറ്റ ജനൽ","एक पल्ला खिड़की"],
+"2 shutter":["2 shutter","2 ഷട്ടർ","2 शटर"],
+"3 shutter":["3 shutter","3 ഷട്ടർ","3 शटर"],
+"4 shutter":["4 shutter","4 ഷട്ടർ","4 शटर"],
+"Special windows":["Special windows","സ്പെഷ്യൽ ജനലുകൾ","विशेष खिड़कियाँ"],
+"Door cum window":["Door cum window","ഡോർ കം വിൻഡോ","दरवाज़ा-सह-खिड़की"],
+"Corner window":["Corner window","കോർണർ ജനൽ","कोने की खिड़की"],
+"Bay window":["Bay window","ബേ വിൻഡോ","बे विंडो"],
+"Sliding window":["Sliding window","സ്ലൈഡിങ് ജനൽ","स्लाइडिंग खिड़की"],
+"Checks & features":["Checks & features","ചെക്ക് ഡിസൈനുകളും ഫീച്ചറുകളും","चेक डिज़ाइन और विशेषताएँ"],
+"‹ Previous":["‹ Previous","‹ മുമ്പത്തേത്","‹ पिछला"],
+"Share":["Share","ഷെയർ","भेजें"],
+"No design with that code.":["No design with that code.","ആ കോഡിൽ ഡിസൈൻ ഇല്ല.","इस कोड का कोई डिज़ाइन नहीं।"],
+"Loading designs…":["Loading designs…","ഡിസൈനുകൾ വരുന്നു…","डिज़ाइन आ रहे हैं…"]
 };
 const N={en:0,ml:1,hi:2}[lang],ml=/[\u0d00-\u0d7f]/,norm=s=>s.replace(/\s+/g,' ').trim(),re=s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&');
 const exact=new Map(Object.entries(T).map(([k,v])=>[k,v[N]||k]));
