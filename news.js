@@ -11,9 +11,20 @@ const e=s=>C.esc(s),num=v=>Number(v).toLocaleString('en-IN'),
 async function load(force){const id=C.me();if(id!==uid){uid=id;D={items:[]};at=0}
  if(!id||busy||(!force&&Date.now()-at<6e4))return draw();busy=true;
  try{const d=await C.rpc('list');if(id===uid&&d?.items){D=d;at=Date.now()}}catch(x){}busy=false;draw();if(dlg&&!ed)panel()}
-function banner(n){const c=COL[n.color]||COL.teal,p=n.target>0?Math.min(100,Math.round((n.done||0)/n.target*100)):null,left=n.target-(n.done||0);
- return`<article class="nbn" style="--a:${c[1]};--b:${c[2]}"><span class="nic">${e(n.icon||'📢')}</span><div><h3>${e(n.title)}</h3>${n.body?`<p>${e(n.body)}</p>`:''}${p==null?'':`<div class="nbar"><i style="width:${p}%"></i></div><small>${num(n.done||0)} of ${num(n.target)} · ${p}%${left>0?` · <b>${num(left)} to go</b>`:' · Target achieved 🎉'}</small>`}</div></article>`}
-function draw(){const box=$('news');if(box){const L=uid?D.items:[];box.hidden=!L.length;box.innerHTML=L.map(banner).join('')}
+const FLAG=['#ffd23f','#ff5c8a','#46d6c5','#ff8a3d','#b18cff'],
+ bunting=(x0,x1,y0,y1)=>{let o=`<path d="M${x0} ${y0}Q${(x0+x1)/2} ${Math.max(y0,y1)+14} ${x1} ${y1}" fill="none" stroke="#ffffff80" stroke-width="1.5"/>`;for(let i=0;i<6;i++){const t=(i+.5)/6,x=x0+(x1-x0)*t,y=(1-t)*(1-t)*y0+2*(1-t)*t*(Math.max(y0,y1)+14)+t*t*y1;o+=`<path d="M${x-7} ${y}h14l-7 15z" fill="${FLAG[i%5]}"/>`}return o},
+ spark=(x,y,r,c='#fff')=>`<path d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}Z" fill="${c}"/>`,
+ TOP=`<svg class="pt" viewBox="0 0 360 66" aria-hidden="true">${bunting(-6,132,4,20)}${bunting(228,366,20,4)}<circle cx="180" cy="34" r="27" fill="#ffffff14"/>${spark(180,34,29,'#ffd23f')}${spark(180,34,13)}${spark(146,48,7)}${spark(219,19,9,'#ffd23f')}${spark(236,52,5)}</svg>`,
+ DOOR=`<svg class="pl" viewBox="0 0 70 118" aria-hidden="true"><rect x="3" y="3" width="64" height="112" rx="3" fill="#7a3f1d" stroke="#ffd98a" stroke-width="4"/><g fill="#ffffff12" stroke="#e9b46a" stroke-width="2"><rect x="12" y="12" width="46" height="38" rx="2"/><rect x="12" y="58" width="46" height="48" rx="2"/></g><path d="M23 14v34M35 14v34M47 14v34" stroke="#ffd98a" stroke-width="1.6"/><circle cx="54" cy="66" r="4" fill="#ffd23f"/></svg>`,
+ WIN=`<svg class="pr" viewBox="0 0 78 92" aria-hidden="true"><rect x="3" y="3" width="72" height="82" rx="3" fill="#bfe9ff" stroke="#ffd98a" stroke-width="5"/><path d="M39 4v80" stroke="#ffd98a" stroke-width="4"/><path d="M8 24h62M8 45h62M8 66h62" stroke="#7a3f1d" stroke-width="2"/><path d="M12 62 30 14M48 78 66 30" stroke="#fff" stroke-width="3" opacity=".7"/><path d="M0 88h78" stroke="#ffd98a" stroke-width="6"/></svg>`;
+const css=document.createElement('style');css.textContent=`#news .nbn.nposter,.nbn.nposter{display:block;position:relative;grid-column:1/-1;padding:0 0 18px;text-align:center;border-radius:26px;background:radial-gradient(120% 90% at 50% 0,var(--b),var(--a) 70%)}
+.nposter .pt{display:block;width:100%;height:auto}.nposter .pl,.nposter .pr{position:absolute;bottom:-10px;width:17%;max-width:90px;height:auto;filter:drop-shadow(0 6px 10px #0006)}.nposter .pl{left:8px;transform:rotate(-7deg)}.nposter .pr{right:8px;bottom:-4px;transform:rotate(7deg)}
+.nbn.nposter>div{position:relative;padding:2px 20% 0}
+.nbn.nposter h3{font:italic 900 clamp(22px,7.6vw,38px)/1.08 var(--head);text-transform:uppercase;color:#ffd23f;text-shadow:0 2px 0 #b9570a,0 4px 0 #7c3200,0 9px 14px #0007;overflow-wrap:break-word}
+.nbn.nposter p{display:inline-block;margin:12px 0 0;background:#fff;color:#17292a;font-weight:700;font-size:13px;border-radius:14px;padding:6px 12px}.nposter .nbar{margin-top:12px}.nposter .nic{position:absolute;top:12px;left:0;right:0;font-size:22px;line-height:44px;display:none}`;document.head.append(css);
+function banner(n,big){const c=COL[n.color]||COL.teal,p=n.target>0?Math.min(100,Math.round((n.done||0)/n.target*100)):null,left=n.target-(n.done||0);
+ return`<article class="nbn${big?' nposter':''}" style="--a:${c[1]};--b:${c[2]}">${big?TOP+DOOR+WIN:`<span class="nic">${e(n.icon||'📢')}</span>`}<div><h3>${e(n.title)}</h3>${n.body?`<p>${e(n.body)}</p>`:''}${p==null?'':`<div class="nbar"><i style="width:${p}%"></i></div><small>${num(n.done||0)} of ${num(n.target)} · ${p}%${left>0?` · <b>${num(left)} to go</b>`:' · Target achieved 🎉'}</small>`}</div></article>`}
+function draw(){const box=$('news');if(box){const L=uid?D.items:[];box.hidden=!L.length;box.innerHTML=L.map((n,i)=>banner(n,!i)).join('')}
  const t=$('tiles');if(!t)return;t.querySelector('[data-news]')?.remove();
  if(uid&&D.manage)t.insertAdjacentHTML('beforeend',`<a href="#home" data-news="1"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l8 4V6l-8 4H4Z"/><path d="M18 9.5a3.5 3.5 0 0 1 0 5M7 14l1.5 5h2.5"/></svg>News banners</a>`)}
 const audText=a=>a.all?'Everyone':[...(a.roles||[]).map(r=>ROLES.find(x=>x[0]===r)?.[1]||r),...(a.deps||[]).map(C.dep),...(a.users||[]).map(i=>D.people?.find(p=>p.id===i)?.n||'1 person')].join(', ');
@@ -36,7 +47,7 @@ function panel(){const box=dlg.firstChild;
  preview()}
 const val=i=>$(i).value.trim(),nv=i=>{const v=val(i).replace(/,/g,'');return v===''||isNaN(+v)?null:+v},picked=k=>[...dlg.querySelectorAll(`[data-${k}]:checked`)].map(x=>x.getAttribute('data-'+k));
 function read(){Object.assign(ed,{title:val('n-t'),body:val('n-b'),from:val('n-f'),to:val('n-u'),target:nv('n-g'),done:nv('n-d'),aud:dlg.querySelector('[data-nall]').checked?{all:true}:{roles:picked('nr'),deps:picked('nd2'),users:picked('nu')}})}
-function preview(){$('npv').innerHTML=banner({...ed,title:ed.title||'Heading',target:ed.target})}
+function preview(){$('npv').innerHTML=banner({...ed,title:ed.title||'Heading',target:ed.target},true)}
 const err=t=>{$('n-err').textContent=t;$('n-err').hidden=!t};
 async function save(b){read();const a=ed.aud;
  if(!ed.title)return err('Type a heading.');if(!ed.from||!ed.to||ed.to<ed.from)return err('Check the dates.');
