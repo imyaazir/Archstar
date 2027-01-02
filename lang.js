@@ -1540,7 +1540,11 @@ const T=
 "Confirm to save":["Confirm to save","Save ചെയ്യാൻ confirm ചെയ്യുക","सेव करने के लिए पुष्टि करें"],
 "Enter your password.":["Enter your password.","Password നൽകുക.","अपना पासवर्ड डालें।"],
 "Wrong password.":["Wrong password.","Password തെറ്റാണ്.","पासवर्ड गलत है।"],
-"Could not check the password. Try again.":["Could not check the password. Try again.","Password പരിശോധിക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.","पासवर्ड जाँच नहीं हो सका। फिर कोशिश करें।"]
+"Could not check the password. Try again.":["Could not check the password. Try again.","Password പരിശോധിക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.","पासवर्ड जाँच नहीं हो सका। फिर कोशिश करें।"],
+"Follow-up and orders (no new quotations)":["Follow-up and orders (no new quotations)","Follow-up, order (പുതിയ quotation ഇല്ല)","फॉलो-अप और ऑर्डर (नया कोटेशन नहीं)"],
+"Full: quotations and orders":["Full: quotations and orders","മുഴുവൻ: quotations, orders","पूरा: कोटेशन और ऑर्डर"],
+"CRM (leads and follow-up)":["CRM (leads and follow-up)","CRM (leads, follow-up)","CRM (लीड और फॉलो-अप)"],
+"ഒരു category തിരഞ്ഞെടുക്കുക.":["Choose a category.","ഒരു category തിരഞ്ഞെടുക്കുക.","एक कैटेगरी चुनें।"]
 };
 const N={en:0,ml:1,hi:2}[lang],ml=/[\u0d00-\u0d7f]/,norm=s=>s.replace(/\s+/g,' ').trim(),re=s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&');
 const exact=new Map(Object.entries(T).map(([k,v])=>[k,v[N]||k]));
