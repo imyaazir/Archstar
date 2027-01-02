@@ -1698,7 +1698,23 @@ const T=
 "Designs":["Designs","ഡിസൈനുകൾ","डिज़ाइन"],
 "Nothing found.":["Nothing found.","ഒന്നും കണ്ടെത്തിയില്ല.","कुछ नहीं मिला।"],
 "Remove this design?":["Remove this design?","ഈ ഡിസൈൻ നീക്കണോ?","यह डिज़ाइन हटाएँ?"],
-"Change date of this update":["Change date of this update","ഈ അപ്ഡേറ്റിന്റെ തീയതി മാറ്റുക","इस अपडेट की तारीख बदलें"]
+"Change date of this update":["Change date of this update","ഈ അപ്ഡേറ്റിന്റെ തീയതി മാറ്റുക","इस अपडेट की तारीख बदलें"],
+"My jobs":["My jobs","എന്റെ ജോലികൾ","मेरे काम"],
+"Work done":["Work done","ജോലി കഴിഞ്ഞു","काम पूरा"],
+"✓ Done. Waiting for the manager.":["✓ Done. Waiting for the manager.","✓ കഴിഞ്ഞു. മാനേജറുടെ പരിശോധന ബാക്കി.","✓ पूरा। मैनेजर की जाँच बाकी।"],
+"No jobs assigned to you now.":["No jobs assigned to you now.","ഇപ്പോൾ നിങ്ങൾക്ക് ജോലികളില്ല.","अभी आपको कोई काम नहीं दिया गया।"],
+"Not assigned yet":["Not assigned yet","ആരെയും ഏൽപ്പിച്ചിട്ടില്ല","अभी किसी को नहीं दिया"],
+"Assign":["Assign","ഏൽപ്പിക്കുക","सौंपें"],
+"Who will do this job?":["Who will do this job?","ഈ ജോലി ആര് ചെയ്യും?","यह काम कौन करेगा?"],
+"Tap again to confirm":["Tap again to confirm","ഉറപ്പിക്കാൻ വീണ്ടും അമർത്തുക","पक्का करने के लिए फिर दबाएँ"],
+"Marked as done.":["Marked as done.","കഴിഞ്ഞതായി രേഖപ്പെടുത്തി.","पूरा दर्ज हो गया।"],
+"Team member: only their own jobs":["Team member: only their own jobs","ടീം അംഗം: സ്വന്തം ജോലികൾ മാത്രം","टीम सदस्य: सिर्फ़ अपने काम"],
+"Manager: sees all and assigns":["Manager: sees all and assigns","മാനേജർ: എല്ലാം കാണാം, ഏൽപ്പിക്കാം","मैनेजर: सब देखें और काम सौंपें"],
+"Installation & Service":["Installation & Service","ഇൻസ്റ്റലേഷനും സർവീസും","इंस्टॉलेशन और सर्विस"],
+"With installation":["With installation","ഇൻസ്റ്റലേഷൻ ഉൾപ്പെടെ","इंस्टॉलेशन के साथ"],
+"Without installation":["Without installation","ഇൻസ്റ്റലേഷൻ ഇല്ലാതെ","बिना इंस्टॉलेशन"],
+"Included":["Included","ഉൾപ്പെടുത്തി","शामिल"],
+"Not included":["Not included","ഉൾപ്പെടുത്തിയിട്ടില്ല","शामिल नहीं"]
 };
 const N={en:0,ml:1,hi:2}[lang],ml=/[\u0d00-\u0d7f]/,norm=s=>s.replace(/\s+/g,' ').trim(),re=s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&');
 const exact=new Map(Object.entries(T).map(([k,v])=>[k,v[N]||k]));
