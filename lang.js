@@ -1625,7 +1625,31 @@ const T=
 "Choose a picture (wide pictures look best)":["Choose a picture (wide pictures look best)","ഒരു ചിത്രം തിരഞ്ഞെടുക്കുക (വീതിയുള്ളവ നന്നായി കാണും)","तस्वीर चुनें (चौड़ी तस्वीर अच्छी दिखती है)"],
 "Remove picture":["Remove picture","ചിത്രം നീക്കുക","तस्वीर हटाएँ"],
 "Choose a picture.":["Choose a picture.","ഒരു ചിത്രം തിരഞ്ഞെടുക്കുക.","एक तस्वीर चुनें।"],
-"Could not use that picture. Try another one.":["Could not use that picture. Try another one.","ആ ചിത്രം ഉപയോഗിക്കാൻ കഴിഞ്ഞില്ല. മറ്റൊന്ന് നോക്കൂ.","वह तस्वीर इस्तेमाल नहीं हो सकी। दूसरी चुनें।"]
+"Could not use that picture. Try another one.":["Could not use that picture. Try another one.","ആ ചിത്രം ഉപയോഗിക്കാൻ കഴിഞ്ഞില്ല. മറ്റൊന്ന് നോക്കൂ.","वह तस्वीर इस्तेमाल नहीं हो सकी। दूसरी चुनें।"],
+"Make a banner":["Make a banner","ബാനർ ഉണ്ടാക്കുക","बैनर बनाएँ"],
+"＋ Make a banner":["＋ Make a banner","＋ ബാനർ ഉണ്ടാക്കുക","＋ बैनर बनाएँ"],
+"No banners yet. Make your first one.":["No banners yet. Make your first one.","ഇതുവരെ ബാനർ ഇല്ല. ആദ്യത്തേത് ഉണ്ടാക്കൂ.","अभी कोई बैनर नहीं। पहला बनाएँ।"],
+"🎲 Surprise me":["🎲 Surprise me","🎲 സർപ്രൈസ്","🎲 कुछ नया दिखाएँ"],
+"Words":["Words","വാക്കുകൾ","शब्द"],
+"Style":["Style","സ്റ്റൈൽ","स्टाइल"],
+"Tap a design. You can change everything after.":["Tap a design. You can change everything after.","ഒരു ഡിസൈൻ തൊടുക. പിന്നീട് എല്ലാം മാറ്റാം.","एक डिज़ाइन छुएँ। बाद में सब बदल सकते हैं।"],
+"For any message":["For any message","ഏത് സന്ദേശത്തിനും","किसी भी संदेश के लिए"],
+"Occasions and festivals":["Occasions and festivals","വിശേഷങ്ങളും ഉത്സവങ്ങളും","अवसर और त्योहार"],
+"Icon":["Icon","ഐക്കൺ","आइकन"],
+"Add a target bar":["Add a target bar","ടാർഗറ്റ് ബാർ ചേർക്കുക","लक्ष्य पट्टी जोड़ें"],
+"Design artwork":["Design artwork","ഡിസൈൻ ചിത്രങ്ങൾ","डिज़ाइन के चित्र"],
+"How long?":["How long?","എത്ര ദിവസം?","कब तक?"],
+"Today only":["Today only","ഇന്ന് മാത്രം","सिर्फ़ आज"],
+"Till tomorrow":["Till tomorrow","നാളെ വരെ","कल तक"],
+"One week":["One week","ഒരാഴ്ച","एक हफ़्ता"],
+"One month":["One month","ഒരു മാസം","एक महीना"],
+"Next ›":["Next ›","അടുത്തത് ›","आगे ›"],
+"🚀 Publish":["🚀 Publish","🚀 പ്രസിദ്ധീകരിക്കുക","🚀 प्रकाशित करें"],
+"Upload":["Upload","അപ്‌ലോഡ്","अपलोड"],
+"Your heading":["Your heading","നിങ്ങളുടെ തലക്കെട്ട്","आपका शीर्षक"],
+"Tap again to delete":["Tap again to delete","ഡിലീറ്റ് ചെയ്യാൻ വീണ്ടും തൊടുക","हटाने के लिए फिर छुएँ"],
+"✏️ Edit":["✏️ Edit","✏️ തിരുത്തുക","✏️ बदलें"],
+"🗑️ Delete":["🗑️ Delete","🗑️ ഡിലീറ്റ്","🗑️ हटाएँ"]
 };
 const N={en:0,ml:1,hi:2}[lang],ml=/[\u0d00-\u0d7f]/,norm=s=>s.replace(/\s+/g,' ').trim(),re=s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&');
 const exact=new Map(Object.entries(T).map(([k,v])=>[k,v[N]||k]));
