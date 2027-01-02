@@ -1679,7 +1679,8 @@ const T=
 "Stop":["Stop","നിർത്തുക","रोकें"],
 "✓ Selected":["✓ Selected","✓ തിരഞ്ഞെടുത്തു","✓ चुना गया"],
 "Follow up now":["Follow up now","ഇപ്പോൾ follow up ചെയ്യുക","अभी फ़ॉलो-अप करें"],
-"Sales orders":["Sales orders","സെയിൽസ് ഓർഡറുകൾ","सेल्स ऑर्डर"]
+"Sales orders":["Sales orders","സെയിൽസ് ഓർഡറുകൾ","सेल्स ऑर्डर"],
+"✎ Change status":["✎ Change status","✎ സ്റ്റാറ്റസ് മാറ്റുക","✎ स्थिति बदलें"]
 };
 const N={en:0,ml:1,hi:2}[lang],ml=/[\u0d00-\u0d7f]/,norm=s=>s.replace(/\s+/g,' ').trim(),re=s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&');
 const exact=new Map(Object.entries(T).map(([k,v])=>[k,v[N]||k]));
