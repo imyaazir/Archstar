@@ -570,8 +570,8 @@ window.fetch=(u,o)=>{const p=orig(u,o);if(!writes(String(u),o||{}))return p;if(!
 <script src="fun.js"></script><script src="ops.js"></script><script src="dept.js"></script><script src="ux.js"></script>
 <script src="images.js"></script>
 <script src="lang.js"></script>
-<script src="cat.js"></script>
-<script src="tex.js"></script><script src="pic.js"></script>
+<script src="cat.js?v=g"></script>
+<script src="tex.js"></script><script src="pic.js?v=g"></script>
 <script src="real.js"></script>
 <script src="qr.js"></script>
 <script src="att.js"></script>
@@ -747,7 +747,7 @@ function form(){const p=S.products[$('prod').value]||S.products[0],old=ed>=0?Q.l
  const fn=p.fd?finOf(p):'';if(fn){const o=keep&&old.ad.find(a=>a.fin===fn);if(o)ad.push({...o});else if(chg(p,fn))ad.push({id:'fin:'+fn,fin:fn,n:fn==='w'?'Wooden finish':'Powder finish',r:chg(p,fn),per:'sqft',own:{},ex:exSnap({})})}
  return{...(fn?{fn}:{}),...((keep?old.per:p.per)==='pc'?{per:'pc'}:{}),n:p.n,b:p.b,pid:p.id,k:UX.shape(p).k,c:num($('pnc').value)||1,rw:num($('pnr').value)||1,d:$('dsg').value,ck:chk()?$('ck').value:'',col:$('col').value,r:keep?old.r:p.r,inc:keep?old.inc||0:p.inc||0,inct:keep?old.inct||'rs':p.inct||'rs',mar:keep?old.mar||0:p.mar||0,mart:keep?old.mart||'rs':p.mart||'rs',own:keep&&old.own||ownOf(p),ex:keep?old.ex:exSnap(p),min:keep?old.min:S.min,rnd:keep?old.rnd||0:S.rnd,w:num($('wid').value),h:num($('hei').value),u:$('unit').value,q:Math.floor(num($('qty').value)),ad}}
 const tick=re=>[...document.querySelectorAll('#adds input:checked')].some(e=>re.test(bn(S.adds[e.dataset.i]))),chk=()=>tick(/check/i)||winHas($('dsg').value,'c');
-const DG={1:'1 കള്ളി',2:'2 കള്ളി',3:'3 കള്ളി',4:'4 കള്ളി',5:'Special Windows',6:'Door cum Windows'};
+const DG={1:'1 കള്ളി',2:'2 കള്ളി',3:'3 കള്ളി',4:'4 കള്ളി',5:'Special Windows',6:'Door cum Windows',7:'Corner Window',8:'Bay Window',9:'Sliding Window'};
 // design and colour choices follow the product and the wood finish
 // the finish of a product with a set default: the fixed one, what was picked for it, or the default
 const finOf=p=>p.fin||(opts.pid===p.id&&opts.fin)||p.fd;

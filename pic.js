@@ -8,7 +8,9 @@ const winDesigns = (() => {
     ARC300: c('', '', ''), ARC301: c('', T(), ''), ARC302: c(T(), '', T()), ARC303: c(T(), T(), T()), ARC304: c('c', 'c', 'c'), ARC305: c('s', 's', 's'), ARC306: c('s', T('', 's'), 's'),
     ARC400: c('', '', '', ''), ARC401: c('', [2, T('', two)], ''), ARC402: c(T(), '', '', T()), ARC403: c(T(), T(), T(), T()), ARC404: c('s', T(), T(), 's'), ARC405: c('cs', 'cs', 'cs', 'cs'),
     ARC500: c([1.7, T()], ''), ARC501: c('', [2, T('', two)]), ARC502: c('', [2, T(two, '')], ''), ARC503: c('s', [2, ''], 's'), ARC504: c('s', [2, T()], 's'),
-    ARC600: c([.34, B], [.66, 'd']), ARC601: c([.25, B], [.5, 'd'], [.25, B]), ARC602: c([.34, ''], [.66, 'd']), ARC603: c([.27, ''], [.23, 'd'], [.23, 'd'], [.27, ''])
+    ARC600: c([.34, B], [.66, 'd']), ARC601: c([.25, B], [.5, 'd'], [.25, B]), ARC602: c([.34, ''], [.66, 'd']), ARC603: c([.27, ''], [.23, 'd'], [.23, 'd'], [.27, '']),
+    ARC505: c('', [2.6, ''], ''), ARC506: c(r('', '', ''), [2.8, r('', '', '')]), ARC604: c([.27, B], [.27, B], [.23, 'd'], [.23, 'd']),
+    ARC700: c('', '', ''), ARC800: c('', '', ''), ARC801: c('s', 's', 's', 's', 's', 's'), ARC900: c('', '', ''), ARC901: r([.65, c('', '')], [.35, ''])
   };
 })();
 // does a design contain check bars (c), shutters (s) or a partition (r)
@@ -93,7 +95,7 @@ function catPic(X, l, W, H) {
     }
     im = catTint[id];
   }
-  const flat = k !== 'BAY' && k !== 'CORNER', st = flat ? Math.max(k[0] === 'J' ? .5 : .75, Math.min(1.35, (l.w || 1) / (l.h || 1) / (iw / ih))) : 1;
+  const flat = !/^(BAY|CORNER|ARC505|ARC700|ARC800|ARC801|ARC900)$/.test(k), st = flat ? Math.max(k[0] === 'J' ? .5 : .75, Math.min(1.35, (l.w || 1) / (l.h || 1) / (iw / ih))) : 1;
   const step = /ARC60[01]/.test(k), man = has(/manjari/i) && flat, q = Math.min((W - 70) / (iw * st), (H - 52) / ih);
   const w0 = iw * st * q, h0 = ih * q, x0 = (W - w0) / 2 + 14, y0 = (H - h0) / 2 - 12, rg = man && !step ? Math.max(7, Math.min(w0, h0) * .06) : 0;
   const x = x0 + rg, y = y0 + rg, w = w0 - 2 * rg, h = h0 - 2 * rg, line = 'rgba(0,0,0,.75)';
