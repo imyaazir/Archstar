@@ -51,7 +51,7 @@ async function click(e){if(e.target===e.currentTarget&&e.target.id==='opsm')retu
 // the cards on Home
 function home(){if(!C||!C.me())return $('opsh')?.remove();const L=pending(),tot=L.reduce((s,x)=>s+x.p.due,0),J=jobs(),late=J.filter(x=>x.d&&x.d<day()).length,tk=open_().length,bk=localStorage.getItem('archstar-backup'),old=!bk||Date.parse(day())-Date.parse(bk)>6*864e5;
  const items=[[C.can('amt'),'pay','💰','Pending payments',L.length?C.rs(tot):'All collected',L.length>0],[C.admin(),'bk','🗂️','Backup',old?'Due now':'Done '+dmy(bk),old]].filter(x=>x[0]);
- let box=$('opsh');const html=items.length?'<h3 id="opst">Office tools</h3><div class="og">'+items.map(([,k,i,t,s,hot])=>`<button type="button" class="${hot?'hot':''}" data-ops="${k}"><i>${i}</i><b>${t}</b><small>${s}</small></button>`).join('')+'</div>':'';
+ let box=$('opsh');const html=items.length?'<h3 id="opst">Office tools</h3><div class="og">'+items.map(([,k,i,t,s,hot])=>`<button type="button" class="${hot?'hot':''}" data-ops="${k}"><i>${window.IC?.[k]||i}</i><b>${t}</b><small>${s}</small></button>`).join('')+'</div>':'';
  if(!box){box=document.createElement('div');box.id='opsh';($('moreh')||$('tiles')).before(box);box.onclick=e=>{const b=e.target.closest('[data-ops]');if(b)({pay:payments,dl:delivery,sv:service,bk:backup})[b.dataset.ops]()}}
  if(box.dataset.h!==html){box.dataset.h=html;box.innerHTML=html}}
 async function getPhotos(id,into){if(C.me()?.id!==owner)await load();try{photos[id]=await C.rpc('photos',{p_qid:id})}catch(e){return}const d=into||$('qdet').querySelector('#sitep');if(d&&(into||C.openId()===id))drawPhotos(d,id)}
