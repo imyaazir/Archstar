@@ -1667,7 +1667,8 @@ const T=
 "‹ Previous":["‹ Previous","‹ മുമ്പത്തേത്","‹ पिछला"],
 "Share":["Share","ഷെയർ","भेजें"],
 "No design with that code.":["No design with that code.","ആ കോഡിൽ ഡിസൈൻ ഇല്ല.","इस कोड का कोई डिज़ाइन नहीं।"],
-"Loading designs…":["Loading designs…","ഡിസൈനുകൾ വരുന്നു…","डिज़ाइन आ रहे हैं…"]
+"Loading designs…":["Loading designs…","ഡിസൈനുകൾ വരുന്നു…","डिज़ाइन आ रहे हैं…"],
+"✕ Back to quotation":["✕ Back to quotation","✕ ക്വട്ടേഷനിലേക്ക്","✕ कोटेशन पर वापस"]
 };
 const N={en:0,ml:1,hi:2}[lang],ml=/[\u0d00-\u0d7f]/,norm=s=>s.replace(/\s+/g,' ').trim(),re=s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&');
 const exact=new Map(Object.entries(T).map(([k,v])=>[k,v[N]||k]));
