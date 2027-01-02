@@ -1692,7 +1692,12 @@ const T=
 "Remove this line":["Remove this line","ഈ വരി നീക്കുക","यह पंक्ति हटाएँ"],
 "Passport":["Passport","പാസ്‌പോർട്ട്","पासपोर्ट"],
 "Certificate":["Certificate","സർട്ടിഫിക്കറ്റ്","प्रमाणपत्र"],
-"Documents not saved. Open the employee and add them again.":["Documents not saved. Open the employee and add them again.","രേഖകൾ സേവ് ആയില്ല. ജീവനക്കാരനെ തുറന്ന് വീണ്ടും ചേർക്കുക.","दस्तावेज़ सेव नहीं हुए। कर्मचारी खोलकर फिर जोड़ें।"]
+"Documents not saved. Open the employee and add them again.":["Documents not saved. Open the employee and add them again.","രേഖകൾ സേവ് ആയില്ല. ജീവനക്കാരനെ തുറന്ന് വീണ്ടും ചേർക്കുക.","दस्तावेज़ सेव नहीं हुए। कर्मचारी खोलकर फिर जोड़ें।"],
+"Search the whole app":["Search the whole app","ആപ്പ് മുഴുവൻ തിരയുക","पूरे ऐप में खोजें"],
+"Screens":["Screens","സ്ക്രീനുകൾ","स्क्रीन"],
+"Designs":["Designs","ഡിസൈനുകൾ","डिज़ाइन"],
+"Nothing found.":["Nothing found.","ഒന്നും കണ്ടെത്തിയില്ല.","कुछ नहीं मिला।"],
+"Remove this design?":["Remove this design?","ഈ ഡിസൈൻ നീക്കണോ?","यह डिज़ाइन हटाएँ?"]
 };
 const N={en:0,ml:1,hi:2}[lang],ml=/[\u0d00-\u0d7f]/,norm=s=>s.replace(/\s+/g,' ').trim(),re=s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&');
 const exact=new Map(Object.entries(T).map(([k,v])=>[k,v[N]||k]));
