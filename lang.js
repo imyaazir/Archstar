@@ -493,7 +493,7 @@ const T=
 "Conversion":["","കൺവേർഷൻ","कन्वर्शन"],
 "Active jobs":["","സജീവ ജോബുകൾ","चालू जॉब"],
 "Production value":["","പ്രൊഡക്ഷൻ മൂല്യം","प्रोडक्शन मूल्य"],
-"Payments received":["","ലഭിച്ച പേയ്‌മെന്റുകൾ","प्राप्त भुगतान"],
+"Payments received":["Payments received","കിട്ടിയ പണം","प्राप्त भुगतान"],
 "Balance pending":["Balance pending","Balance ബാക്കി","बकाया राशि"],
 "GST number":["","GST നമ്പർ","GST नंबर"],
 "Delete customer":["","കസ്റ്റമറെ ഡിലീറ്റ് ചെയ്യുക","ग्राहक हटाएँ"],
@@ -567,7 +567,7 @@ const T=
 "Hold":["","ഹോൾഡ്","रोकें"],
 "In production":["","പ്രൊഡക്ഷനിൽ","प्रोडक्शन में"],
 "Resume":["","പുനരാരംഭിക്കുക","फिर शुरू करें"],
-"Give NOC":["","NOC നൽകുക","NOC दें"],
+"Give NOC":["Give NOC","NOC നൽകുക","NOC दें"],
 "Receive":["","റിസീവ്","रिसीव करें"],
 "Assigned to":["","ഏൽപ്പിക്കുക","किसे सौंपा"],
 "Skip stage":["","ഘട്ടം ഒഴിവാക്കുക","चरण छोड़ें"],
@@ -1600,7 +1600,13 @@ const T=
 "New department work":["New department work","ഡിപ്പാർട്ട്മെന്റിലെ പുതിയ ജോലി","विभाग का नया काम"],
 "Late orders":["Late orders","വൈകിയ ഓർഡറുകൾ","देर से चल रहे ऑर्डर"],
 "Turn on for this phone":["Turn on for this phone","ഈ ഫോണിൽ ഓൺ ചെയ്യുക","इस फ़ोन पर चालू करें"],
-"Turn off on this phone":["Turn off on this phone","ഈ ഫോണിൽ ഓഫ് ചെയ്യുക","इस फ़ोन पर बंद करें"]
+"Turn off on this phone":["Turn off on this phone","ഈ ഫോണിൽ ഓഫ് ചെയ്യുക","इस फ़ोन पर बंद करें"],
+"Waiting for Accounts NOC":["Waiting for Accounts NOC","അക്കൗണ്ട്സ് NOC കാത്തിരിക്കുന്നു","अकाउंट्स NOC का इंतज़ार"],
+"Record payment":["Record payment","പേയ്‌മെന്റ് ചേർക്കുക","भुगतान दर्ज करें"],
+"To invoice":["To invoice","ഇൻവോയ്സ് ചെയ്യാനുള്ളവ","इनवॉइस बाकी"],
+"Invoice register":["Invoice register","ഇൻവോയ്സ് രജിസ്റ്റർ","इनवॉइस रजिस्टर"],
+"Received this month":["Received this month","ഈ മാസം കിട്ടിയത്","इस महीने मिला"],
+"Save payment":["Save payment","പേയ്‌മെന്റ് സേവ് ചെയ്യുക","भुगतान सेव करें"]
 };
 const N={en:0,ml:1,hi:2}[lang],ml=/[\u0d00-\u0d7f]/,norm=s=>s.replace(/\s+/g,' ').trim(),re=s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&');
 const exact=new Map(Object.entries(T).map(([k,v])=>[k,v[N]||k]));
