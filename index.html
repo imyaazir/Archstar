@@ -35,6 +35,7 @@ section{padding:16px 0 32px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .ub{flex-wrap:wrap}.ub>span:first-child{flex:1 1 100%}.ub .ua{display:flex;flex-wrap:wrap;gap:8px;margin-left:0}
 #s-ip{justify-content:flex-start;align-items:center;gap:8px;display:flex;font-size:14px;color:var(--dim);cursor:pointer}#s-ip input{width:20px;height:20px;margin:0;flex:none}
+#gq{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:13px 16px;border-radius:20px;color:#fff;background:linear-gradient(140deg,#176d6c,#072b2d)}#gq div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}#gq b{font:800 17px var(--head)}#gq span{font-size:13px}#gq small{color:#f2d597!important;font-size:12px}#v-new #gq button{min-height:0;padding:9px 14px;border:0;border-radius:99px;background:#ffffff26;color:#fff;font-weight:700}#v-new[data-step="3"] #gq{display:none}
 </style>
 <style>/* dark theme: boxes that other files paint white */
 :root[data-theme=dark] #flow a,:root[data-theme=dark] #flow .sale,:root[data-theme=dark] #opsh button,:root[data-theme=dark] #pushc,:root[data-theme=dark] #pushd,:root[data-theme=dark] #invd,:root[data-theme=dark] #payd,:root[data-theme=dark] .dc{background:var(--tile);color:var(--ink);box-shadow:none;border:1px solid var(--line)}
@@ -797,14 +798,24 @@ function designTicks(){const d=$('dsg').value,n=partCount();for(const i of autoF
  // set the number of partitions; the −/＋ buttons can still change it
  S.adds.forEach((a,k)=>{const e=$('fq'+k);if(e&&n&&/partition/i.test(bn(a))&&$('ad'+k)?.checked){e.value=n;if($('more'))$('more').open=true}})}
 // "Add to quotation" in the product gallery: pick a product that takes the design and select it; the design then ticks its features
-window.galQ={ok:c=>canPage('new')&&!viewOnly('sales')&&(c in winDesigns||/^C[1-6]$/.test(c)),add(code){location.hash='new';setTimeout(()=>{
- const fire=(id,ev='input')=>$(id).dispatchEvent(new Event(ev,{bubbles:true})),takes=p=>!!p&&!/french|fench/i.test(p.n)&&UX.shape(p).k===(code[3]==='6'?'m':'w');
+// several designs can be picked at once: each is loaded into the form in turn, and "Add item" brings the next
+let gq=[],gqn=0,gqc='';
+function gqShow(){let b=$('gq');if(!gqc||gqn<2)return b?.remove();if(!b){b=document.createElement('div');b.id='gq';$('v-new').querySelector('.two').before(b);b.onclick=e=>{if(e.target.closest('button'))gqEnd()}}
+ b.innerHTML=`<div><b data-noi18n>${gqn-gq.length} / ${gqn} · ${gqc}</b><span>Enter the size, then press Add item.</span>${gq.length?`<small data-noi18n>→ ${gq.join(', ')}</small>`:''}</div><button type="button">Stop</button>`}
+function gqEnd(){gq=[];gqn=0;gqc='';gqShow()}
+function gqLoad(){const code=gq.shift();if(!code)return gqEnd();gqc=code;
+ const fire=(id,ev='input')=>$(id).dispatchEvent(new Event(ev,{bubbles:true})),takes=p=>!!p&&!/french|fench/i.test(p.n)&&UX.shape(p).k===(code[3]==='6'?'m':'w'),skip=()=>{say('No product in this category takes this design.');gqn--;gqLoad()};
  if(ed>=0)$('cancel').click();
- if(!takes(S.products[$('prod').value])){const o=[...$('prod').options].find(o=>takes(S.products[o.value]));if(!o)return say('No product in this category takes this design.');$('prod').value=o.value;fire('prod')}
- if(code in winDesigns){$('dsg').value=code;fire('dsg');if($('dsg').value!==code)return say('No product in this category takes this design.')}
+ if(!takes(S.products[$('prod').value])){const o=[...$('prod').options].find(o=>takes(S.products[o.value]));if(!o)return skip();$('prod').value=o.value;fire('prod')}
+ if(code in winDesigns){$('dsg').value=code;fire('dsg');if($('dsg').value!==code)return skip()}
  else{const i=S.adds.findIndex((a,j)=>/check/i.test(bn(a))&&$('ad'+j));if(i>=0&&!$('ad'+i).checked){$('ad'+i).checked=true;fire('ad'+i,'change');autoF.add(i)}$('ck').value=code;fire('ck')}
+ // the size of the last item is never carried over to the next design
+ $('wid').value=$('hei').value='';fire('wid');fire('hei');
  if($('more')&&$('adds').querySelector('#fts input:checked'))$('more').open=true;
- const who=$('kind').value;UX.step(who?2:1);UX.picker();setTimeout(()=>{const box=$('dpk'),on=box?.querySelector('.on');if(on)box.scrollLeft=on.offsetLeft-box.clientWidth/2+on.offsetWidth/2},450);say(who?'Design selected. Enter the size and colour.':'Design selected. Choose who the quotation is for, then press Next.')},150)}};
+ const who=$('kind').value;UX.step(who?2:1);UX.picker();gqShow();setTimeout(()=>{const box=$('dpk'),on=box?.querySelector('.on');if(on)box.scrollLeft=on.offsetLeft-box.clientWidth/2+on.offsetWidth/2},450);
+ say(who?'Design selected. Enter the size and colour.':'Design selected. Choose who the quotation is for, then press Next.')}
+$('add').addEventListener('click',()=>{if(!gqc)return;const n=Q.lines.length;setTimeout(()=>{if(gqc&&Q.lines.length>n)gqLoad()},250)},true);
+window.galQ={ok:c=>canPage('new')&&!viewOnly('sales')&&(c in winDesigns||/^C[1-6]$/.test(c)),add(codes){location.hash='new';setTimeout(()=>{gq=[...codes];gqn=gq.length;gqLoad()},150)}};
 function partBad(){const n=$('dsg').value?partCount():0,i=S.adds.findIndex((a,j)=>/partition/i.test(bn(a))&&$('ad'+j));if(!n||i<0)return false;const e=$('fq'+i),has=$('ad'+i).checked,q=e?Math.round(num(e.value))||1:n;if(has&&q===n)return false;
  if($('more'))$('more').open=true;$('ad'+i).closest('label').scrollIntoView({block:'center'});say(`This design has ${n} partition${n>1?'s':''}. Tick ${S.adds[i].n}${e?' and set the quantity to '+n:''}.`);return true}
 const snap=()=>({Q,ed,x:['dsg','ck','col','gty','gmm','sm','dl','prf','cem'].map(i=>$(i)?.value||'').concat(curC),f:F.map(i=>$(i).value),ad:[...document.querySelectorAll('#adds input:checked')].map(e=>S.adds[e.dataset.i]?.n),fq:S.adds.map((a,i)=>$('fq'+i)?.value),au:S.adds.map((a,i)=>$('au'+i)?.value)});
@@ -1231,7 +1242,7 @@ async function saveOP(){const n=cp(OD);for(const k of['src','lost'])if(n[k])n[k]
  if(!await askPw())return;$('osave').disabled=true;try{if(db)await db.doc('settings/options').set(n);const th=window.thPicked||(OP.theme||'classic')!==(n.theme||'classic');OP=n;odt=false;OD=null;if(th){window.thDefault(n.theme,true);window.thPicked=0}applyOP();setup();sortQ();say('Options saved.')}catch(e){say('Save ആയില്ല. Admin permission വേണം.')}$('osave').disabled=false}
 async function put(q){try{q=await db.doc('quotes/'+q.id).set(q)}catch(e){setTimeout(()=>say(why(e)));throw e}quotes=[q,...quotes.filter(x=>x.id!==q.id)];sortQ();return q}
 let SQ=null;function dirtyQ(){SQ=null;$('pdf').disabled=$('wpdf').disabled=true;$('sfirst').hidden=false}
-function reset(){dirtyQ();Q=blank();ed=-1;['cn','cph','cpl','nfu','nrm','agn'].forEach(i=>$(i).value='');$('kind').value='';curC='';$('cem').value='';$('ndf').hidden=true;$('ndo').hidden=false;party2('','','');$('disc').value=0;$('qinc').value='';$('qit').value='pct';$('cat').value='customer';$('mk').value=S.cmax;render();UX.step(1,true)}
+function reset(){window.galQ&&gqEnd();dirtyQ();Q=blank();ed=-1;['cn','cph','cpl','nfu','nrm','agn'].forEach(i=>$(i).value='');$('kind').value='';curC='';$('cem').value='';$('ndf').hidden=true;$('ndo').hidden=false;party2('','','');$('disc').value=0;$('qinc').value='';$('qit').value='pct';$('cat').value='customer';$('mk').value=S.cmax;render();UX.step(1,true)}
 const V=['gallery','accounts','design','delivery','install','service','hr','home','new','saved','production','prices','people','crm','users','setup'];
 let lastH='',TG={};function route(){for(const k of['sales','prod','price','team'])document.body.classList.toggle('ro-'+k,viewOnly(k));let h=location.hash.slice(1);if(![...V,'dealers','agents'].includes(h)||!canPage(h))h=kiosk()?'hr':'home';const sec=h==='dealers'||h==='agents'?'people':h;if(sec==='people'){$('v-people').dataset.pg=h;people()}if(h==='setup'){odt=false;OD=null;setup()}if(h==='users'){eu=null;shown=false;$('pwf').hidden=true;$('pwi').value='';uform();ulist()}if(h!=='saved'){qid='';udirty=false}else detail();for(const v of V)$('v-'+v).hidden=v!==sec;if(h!=='production')jsec='';$('nav').innerHTML=[['home','Home'],['crm','CRM'],['new','New'],['saved','Quotations'],['production','Production'],['design','Design'],['delivery','Delivery'],['install','Install'],['service','Service'],['hr','HR']].filter(([k])=>canPage(k)).filter(([k],i,a)=>a.length<=6||!['design','delivery','install','service'].includes(k)).map(([k,t])=>`<a href="#${k}" class="${k===h?'on':''}">${ic(k)}${t}</a>`).join('');if(h==='new'){if(lastH!=='new')UX.step(Q.lines.length?3:1,true);dkey='';render()}else Real.stop();lastH=h;if(h==='hr'&&window.HR)HR.show({esc,say,kiosk,admin,users:()=>cloud.users,sections:()=>uniq([...sgOn().filter((k,i)=>i&&k!==SV).map(gn),...others()]),rpc:cloud.hr,att:cloud.att,leads:()=>cloud.leads||[],leadNote:(l,t)=>{if(can('crm')&&!viewOnly('sales'))cloud.saveLead(l,{st:'',fu:l.fu||'',rm:t}).catch(()=>{})},csv:shareCsv});scrollTo(0,0)}
 
@@ -1625,6 +1636,6 @@ addEventListener('hashchange',()=>{if(location.hash==='#crm')window.onLeads()});
 }
 </script>
 <script src="crmtabs.js"></script>
-<script src="gallery.js?v=7"></script>
+<script src="gallery.js?v=8"></script>
 </body>
 </html>
