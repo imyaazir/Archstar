@@ -588,7 +588,7 @@ let S={products:[P('PF Window',550,'w',2),P('PF Wood Window',700,'w',2),P('Venti
 adds:[...[['K-P Grill',50],['H-Type Grill',50],['Square Rod Grill',50],['SS Tube Grill',250],['Square + Patta Grill',100],['Welded Customized Grill',200],['Checked Design',30],['Manjari',50],['Louvers',50],['Partition',50],['Friction Stay / I Max',100],['Mesh',300],['Single Side Sliding',100],['Double Side Sliding',200],['Glass',100],['16 Gauge',30],['PU Foam',75],['Installation (up to 100 km)',75],['Installation (above 100 km)',100],['Wood Finish',100]].map(([n,r])=>({n,r,per:'sqft'})),{n:'Auto Latch',r:450,per:'pc'}],
 gm:'4, 5, 6',gt:[{n:'Standard Glass',r:{}},{n:'Tempered Glass',r:{}},{n:'Laminated Glass',r:{}}],
 stale:7,long:30,cmin:15,cmax:20,dmk:0,amk:10,imk:0,gst:18,min:0,rnd:0,adv:50,days:'25–35',valid:30,company:'Archstar Infra Solutions Pvt. Ltd.',tag:'Premium Steel Windows & Doors',phone:'+91 8075984321 | +91 9072334204',email:'info@archstar.in',web:'www.archstar.in',addr:'Kalamassery, Kochi – 683104, Kerala',bank:'',sign:'',
-about:'Archstar Infra Solutions Pvt. Ltd. is a leading provider of premium steel windows, designer doors, and innovative home improvement solutions. We specialize in delivering durable, termite-proof, and aesthetically refined products that combine modern design with long-lasting performance.',
+about:'Archstar redefines modern architecture with premium, highly durable steel windows and doors. Fusing the timeless look of wood with the strength of steel through advanced heat-transfer technology, we deliver top-tier aesthetics, superior durability, and uncompromised quality—all engineered through smart R&D to remain cost-effective.',
 spec:`Material: Galvanized / CR Steel
 Coating: Powder Coating (PP Pure Polyester)
 Sheet Thickness: 18 Gauge (≈ 1.2 mm)
@@ -1216,7 +1216,7 @@ async function pages(q,wk){
  const out=[],k=calc(q),K=2.25;let X;
  const pg=()=>{const c=document.createElement('canvas');c.width=1055*K;c.height=746*K;X=c.getContext('2d');X.scale(K,K);X.fillStyle='#fff';X.fillRect(0,0,1055,746);out.push(c)};
  const T=(s,x,y,z=13,b=0,col='#15202b',al='left',mw)=>{X.font=(b?600:400)+' '+z+'px '+FF;if(mw)while(z>8&&X.measureText(s).width>mw)X.font=(b?600:400)+' '+(z-=.5)+'px '+FF;X.fillStyle=col;X.textAlign=al;X.fillText(s,x,y)};
- const W=(s,w,z=13,b=0)=>{X.font=(b?600:400)+' '+z+'px '+FF;const r=[];for(const p of String(s).split(/\s+/)){const n=r.length?r[r.length-1]+' '+p:p;if(r.length&&X.measureText(n).width<=w)r[r.length-1]=n;else r.push(p)}return r};
+ const W=(s,w,z=13,b=0)=>{X.font=(b?600:400)+' '+big(z)+'px '+FF;const r=[];for(const p of String(s).split(/\s+/)){const n=r.length?r[r.length-1]+' '+p:p;if(r.length&&X.measureText(n).width<=w)r[r.length-1]=n;else r.push(p)}return r};
  const PL=(p,f)=>{X.beginPath();p.forEach(([x,y],i)=>i?X.lineTo(x,y):X.moveTo(x,y));X.closePath();X.fillStyle=f;X.fill()},GR=(w)=>{const g=X.createLinearGradient(0,0,w,0);g.addColorStop(0,DK);g.addColorStop(1,'#144e50');return g},BX=(x,y,w,h,r=6)=>{X.beginPath();X.roundRect(x,y,w,h,r);X.strokeStyle='#9db3b3';X.lineWidth=1;X.stroke()},LN=(x,y,x2,y2)=>{X.beginPath();X.moveTo(x,y);X.lineTo(x2,y2);X.strokeStyle='#b9c7c7';X.lineWidth=1;X.stroke()};
  const HD=(s,x,y,z=18)=>{PL([[x+7,y-z],[x+19,y-z],[x+12,y+4],[x,y+4]],TE);T(s,x+27,y,z,1)},TB=(s,x,y,w)=>{PL([[x+8,y],[x+w,y],[x+w-12,y+28],[x,y+28]],TE);T(s,x+24,y+19.5,14.5,1,'#fff')};
  const LG=()=>{PL([[290,0],[355,0],[290,116],[225,116]],'#3aa39a');PL([[0,0],[310,0],[240,116],[0,116]],GR(310));X.drawImage(im.logo,60,10,144,96)};
@@ -1230,7 +1230,7 @@ async function pages(q,wk){
  try{await Promise.all(['italic 300','italic 800','400','600','800'].map(w=>document.fonts.load(w+' 20px Montserrat','Ab')).concat(document.fonts.load('400 20px Cardo','Ab')))}catch(e){}
  const page=()=>{const c=document.createElement('canvas');c.width=746*K;c.height=1055*K;X=c.getContext('2d');X.scale(K,K);X.fillStyle='#f2f6f6';X.fillRect(0,0,746,1055);out.push(c)};
  const AG=(x,y,w,h)=>{const g=X.createRadialGradient(x+w*.9,y,0,x+w*.9,y,Math.max(w,h*1.6));g.addColorStop(0,'#1f8079');g.addColorStop(.45,'#0f4d4c');g.addColorStop(1,'#072f31');return g},CARD=(x,y,w,h,r=18,f='#fff')=>{X.save();X.shadowColor='#0f4d4c22';X.shadowBlur=18*K;X.shadowOffsetY=6*K;X.beginPath();X.roundRect(x,y,w,h,r);X.fillStyle=f;X.fill();X.restore()};
- const F=(s,x,y,z,col=INK,w='400',al='left',mw,fam=HF)=>{const set=()=>X.font=w+' '+z+'px '+fam;set();if(mw)while(z>7&&X.measureText(s).width>mw){z-=.5;set()}X.fillStyle=col;X.textAlign=al;X.fillText(s,x,y);return X.measureText(s).width};
+ const big=z=>z<=8?z*1.2:z<=10?z*1.18:z<=12.5?z*1.13:z,F=(s,x,y,z,col=INK,w='400',al='left',mw,fam=HF)=>{z=big(z);const set=()=>X.font=w+' '+z+'px '+fam;set();if(mw)while(z>7&&X.measureText(s).width>mw){z-=.5;set()}X.fillStyle=col;X.textAlign=al;X.fillText(s,x,y);return X.measureText(s).width};
  const MIX=(a,b,x,y,z,col,al='left')=>{X.font='800 '+z+'px '+HF;const wa=X.measureText(a+' ').width;X.font='italic 300 '+z+'px '+HF;const wb=X.measureText(b).width,x0=al==='right'?x-wa-wb:al==='center'?x-(wa+wb)/2:x;F(a,x0,y,z,col,'800');F(b,x0+wa,y,z,col,'italic 300')};
  const RR=(x,y,w,h,r,f,line)=>{X.beginPath();X.roundRect(x,y,w,h,r);if(f){X.fillStyle=f;X.fill()}if(line){X.strokeStyle=line;X.lineWidth=1.2;X.stroke()}};
  const NUM=(n,x,y,r=13,f=TEAL,col='#fff')=>{X.beginPath();X.arc(x,y,r,0,7);X.fillStyle=f;X.fill();F(String(n),x,y+r*.34,r*.92,col,'800','center')};
@@ -1252,7 +1252,7 @@ async function pages(q,wk){
  RR(R-142,998,120,5,3,'#e4ecec');RR(R-142,998,84,5,3,'#c99a45');
  // about, why us, parameters
  head('About','Archstar');
- const ps=S.about.split('\n').filter(s=>s.trim());let az=12,A,ah;for(;;az-=.5){X.font=az+'px '+HF;A=ps.map(s=>{const r=[];for(const p of s.split(/\s+/)){const n=r.length?r[r.length-1]+' '+p:p;if(r.length&&X.measureText(n).width<=430)r[r.length-1]=n;else r.push(p)}return r});ah=A.reduce((n,b)=>n+b.length*az*1.55+8,0);if(az<=8.5||ah<280)break}
+ const ps=S.about.split('\n').filter(s=>s.trim());let az=16,A,ah;for(;;az-=.5){X.font=az+'px '+HF;A=ps.map(s=>{const r=[];for(const p of s.split(/\s+/)){const n=r.length?r[r.length-1]+' '+p:p;if(r.length&&X.measureText(n).width<=430)r[r.length-1]=n;else r.push(p)}return r});ah=A.reduce((n,b)=>n+b.length*az*1.55+8,0);if(az<=8.5||ah<280)break}
  const bh=Math.max(236,ah+46);RR(M,118,CW,bh,16,TEAL);F('About',M+26,182,56,'#fff','400','left',160,SER);F('Us',M+26,232,56,'#fff','400','left',160,SER);
  let y=150;A.forEach(b=>{b.forEach(l=>{F(l,M+214,y,az,'#eaf5f3');y+=az*1.55});y+=8});
  y=118+bh+42;sub('Why','Choose Us?',y);CARD(M,y+12,CW,116);y+=42;['Durable & Strong','Rust & Termite Proof','Premium Powder Coating','Modern Designs','Custom Solutions','Low Maintenance'].forEach((s,i)=>{const x=M+16+(i%2)*334,yy=y+Math.floor(i/2)*36;NUM(i+1,x+13,yy-4);F(s,x+36,yy,12.5,INK,'600','left',290)});
@@ -1264,7 +1264,7 @@ async function pages(q,wk){
  [['Quotation',q.no],['Date',dt],['Salesperson',q.sm]].forEach(([a,b],r)=>{F(a,R-214,y+31+r*24,9.5,MUTE,'600');F(b||'-',R-20,y+31+r*24,11.5,INK,'800','right',120)});y+=112;
  const ch=204;
  for(let i=0;i<q.lines.length;i++){const l=q.lines[i],m=k.rows[i],draw=!fixed(l)||sized(l);
-  X.font='600 9px '+HF;const feats=[];{let fx=0,fy=0;for(const a of l.ad){const t=an(a),w=Math.min(408,X.measureText(t).width+18);if(fx+w>414){fx=0;fy+=22}feats.push([t,fx,fy,w]);fx+=w+5}}
+  X.font='600 '+big(9)+'px '+HF;const feats=[];{let fx=0,fy=0;for(const a of l.ad){const t=an(a),w=Math.min(408,X.measureText(t).width+18);if(fx+w>414){fx=0;fy+=22}feats.push([t,fx,fy,w]);fx+=w+5}}
   const extra=Math.max(0,(feats.length?feats[feats.length-1][2]+22:0)-50),h=ch+extra;
   if(y+h>1012){qhead();y=118}
   CARD(M,y,CW,h-14);RR(M+10,y+10,222,h-34,14,'#f2f6f6');
@@ -1281,8 +1281,8 @@ async function pages(q,wk){
  F(words(k.t),R,y+84,10,MUTE,'italic 300','right',CW);F('Drawings are indicative only.',M,y+100,9,MUTE);
  // terms, bank, contact
  head('Terms &','Conditions');const tt=(q.terms.tc||S.tc).replace(/{valid}/g,q.terms.valid).replace(/{days}/g,q.terms.days).replace(/{advance}/g,q.terms.adv).replace(/{balance}/g,100-q.terms.adv).split('\n').filter(s=>s.trim());
- let z=11.5,B;for(;z>7.5;z-=.5){X.font=z+'px '+HF;B=tt.map(s=>W(s,590,z));X.font=z+'px '+HF;if(B.reduce((s,b)=>s+b.length*z*1.5+12,0)<430)break}
- CARD(M,118,CW,452);y=150;B.forEach((b,i)=>{NUM(i+1,M+30,y-4,11,MINT,TEAL);b.forEach(s=>{F(s,M+52,y,z,'#283235','400','left',640);y+=z*1.5});y+=12});
+ let z=11.5,B;for(;z>7.5;z-=.5){X.font=z+'px '+HF;B=tt.map(s=>W(s,590,z));X.font=z+'px '+HF;if(B.reduce((s,b)=>s+b.length*big(z)*1.45+11,0)<430)break}
+ CARD(M,118,CW,452);y=150;B.forEach((b,i)=>{NUM(i+1,M+30,y-4,11,MINT,TEAL);b.forEach(s=>{F(s,M+52,y,z,'#283235','400','left',640);y+=big(z)*1.45});y+=11});
  y=Math.max(y+8,590);const rows=s=>s.split('\n').filter(s=>s.trim()).map(s=>{const j=s.indexOf(':');return j<0?[s]:[s.slice(0,j),s.slice(j+1).trim()]});
  if(S.bank.trim()){CARD(M,y,362,196,20,AG(M,y,362,196));MIX('Bank','Details',M+20,y+34,16,'#fff');let yy=y+62;rows(S.bank).forEach(([a,b])=>{if(b==null){F(a,M+20,yy,10.5,'#fff','400','left',322);yy+=22;return}F(a,M+20,yy,9,'#a9dcd6','600','left',90);F(b,M+114,yy,10.5,'#fff','600','left',232);yy+=25})}
  MARK(428,y+6,66,TEAL);F('Archstar',502,y+30,21,TEAL,'800');F('WINDOWS AND DOORS',502,y+46,8.5,TEAL,'600');X.fillStyle=TEAL;X.fillRect(420,y+62,1.5,134);let cy=y+74;[['Address',S.addr],['Contact',S.phone],['Email',S.email],['Web',S.web]].filter(r=>r[1]).forEach(([a,b])=>{F(a+' :',434,cy,9,INK,'800');cy+=13;W(b,270,10).slice(0,3).forEach(s=>{F(s,434,cy,10,INK,'400','left',276);cy+=13});cy+=5});
