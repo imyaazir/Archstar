@@ -35,7 +35,7 @@ section{padding:16px 0 32px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .ub{flex-wrap:wrap}.ub>span:first-child{flex:1 1 100%}.ub .ua{display:flex;flex-wrap:wrap;gap:8px;margin-left:0}
 #s-ip{justify-content:flex-start;align-items:center;gap:8px;display:flex;font-size:14px;color:var(--dim);cursor:pointer}#s-ip input{width:20px;height:20px;margin:0;flex:none}
-#gq{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:13px 16px;border-radius:20px;color:#fff;background:linear-gradient(140deg,#176d6c,#072b2d)}#gq div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}#gq b{font:800 17px var(--head)}#gq span{font-size:13px}#gq small{color:#f2d597!important;font-size:12px}#v-new #gq button{min-height:0;padding:9px 14px;border:0;border-radius:99px;background:#ffffff26;color:#fff;font-weight:700}#v-new[data-step="3"] #gq{display:none}
+#gq{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:13px 16px;border-radius:20px;color:#fff;background:linear-gradient(140deg,#176d6c,#072b2d)}#gq div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}#gq b{font:800 17px var(--head)}#gq p{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}html body #gq p button{width:auto;min-height:0;margin:0;padding:6px 11px;border:1px solid #f2d59766;border-radius:99px;background:none;color:#f2d597;font-size:12.5px;font-weight:700;box-shadow:none}#gq span{font-size:13px}#gq small{color:#f2d597!important;font-size:12px}#v-new #gq button{min-height:0;padding:9px 14px;border:0;border-radius:99px;background:#ffffff26;color:#fff;font-weight:700}#v-new[data-step="3"] #gq{display:none}
 </style>
 <style>/* dark theme: boxes that other files paint white */
 :root[data-theme=dark] #flow a,:root[data-theme=dark] #flow .sale,:root[data-theme=dark] #opsh button,:root[data-theme=dark] #pushc,:root[data-theme=dark] #pushd,:root[data-theme=dark] #invd,:root[data-theme=dark] #payd,:root[data-theme=dark] .dc{background:var(--tile);color:var(--ink);box-shadow:none;border:1px solid var(--line)}
@@ -801,8 +801,14 @@ function designTicks(){const d=$('dsg').value,n=partCount();for(const i of autoF
 // "Add to quotation" in the product gallery: pick a product that takes the design and select it; the design then ticks its features
 // several designs can be picked at once: each is loaded into the form in turn, and "Add item" brings the next
 let gq=[],gqn=0,gqc='';
-function gqShow(){let b=$('gq');if(!gqc||gqn<2)return b?.remove();if(!b){b=document.createElement('div');b.id='gq';$('v-new').querySelector('.two').before(b);b.onclick=e=>{if(e.target.closest('button'))gqEnd()}}
- b.innerHTML=`<div><b data-noi18n>${gqn-gq.length} / ${gqn} · ${gqc}</b><span>Enter the size, then press Add item.</span>${gq.length?`<small data-noi18n>→ ${gq.join(', ')}</small>`:''}</div><button type="button">Stop</button>`}
+function gqShow(){let b=$('gq');if(!gqc||gqn<1)return b?.remove();if(!b){b=document.createElement('div');b.id='gq';$('v-new').querySelector('.two').before(b);b.onclick=e=>{const c=e.target.closest('button[data-rm]')?.dataset.rm;if(c)gqAsk(c)}}
+ b.innerHTML=`<div><b data-noi18n>${gqn-gq.length} / ${gqn} · ${gqc}</b><span>Enter the size, then press Add item.</span>${gq.length?`<p>${gq.map(c=>`<button type="button" data-rm="${c}" data-noi18n>${c} ✕</button>`).join('')}</p>`:''}</div><button type="button" data-rm="${gqc}">Remove</button>`}
+// one design at a time, and only after the person says yes
+function gqAsk(code){const d=document.createElement('dialog');d.id='uxs';d.innerHTML=`<h2>Remove this design?</h2><p data-noi18n>${code}</p><button type="button" data-a="y" class="p">Remove</button><button type="button" data-a="n" class="lnk">Keep</button>`;document.body.append(d);d.showModal();d.addEventListener('close',()=>d.remove());
+ d.onclick=e=>{const a=e.target.dataset.a;if(!a)return;d.close();d.remove();if(a==='y')gqDrop(code)}}
+function gqDrop(code){const i=gq.indexOf(code);if(code!==gqc){if(i<0)return;gq.splice(i,1);gqn--;return gqShow()}
+ gqn--;if(gq.length)return gqLoad();
+ for(const id of['dsg','ck'])if($(id)&&$(id).value){$(id).value='';$(id).dispatchEvent(new Event(id==='dsg'?'input':'input',{bubbles:true}))}gqc='';gqShow()}
 function gqEnd(){gq=[];gqn=0;gqc='';gqShow()}
 function gqLoad(){const code=gq.shift();if(!code)return gqEnd();gqc=code;
  const fire=(id,ev='input')=>$(id).dispatchEvent(new Event(ev,{bubbles:true})),takes=p=>!!p&&!/french|fench/i.test(p.n)&&UX.shape(p).k===(code[3]==='6'?'m':'w'),skip=()=>{say('No product in this category takes this design.');gqn--;gqLoad()};
