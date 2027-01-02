@@ -1583,7 +1583,8 @@ const T=
 "Fitting date":["Fitting date","Fitting date","फिटिंग की तारीख"],
 "Schedule":["Schedule","Date ഇടുക","तय करें"],
 "Installed, customer signed":["Installed, customer signed","Fit ചെയ്തു, customer ഒപ്പിട്ടു","लग गया, ग्राहक ने साइन किया"],
-"Change date":["Change date","Date മാറ്റുക","तारीख बदलें"]
+"Change date":["Change date","Date മാറ്റുക","तारीख बदलें"],
+"Show Incentive in customer PDF":["Show Incentive in customer PDF","കസ്റ്റമർ PDF-ൽ ഇൻസെന്റീവ് കാണിക്കുക","ग्राहक PDF में इंसेंटिव दिखाएँ"]
 };
 const N={en:0,ml:1,hi:2}[lang],ml=/[\u0d00-\u0d7f]/,norm=s=>s.replace(/\s+/g,' ').trim(),re=s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&');
 const exact=new Map(Object.entries(T).map(([k,v])=>[k,v[N]||k]));
