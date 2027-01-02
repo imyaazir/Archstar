@@ -22,8 +22,9 @@ html[data-theme=dark] #v-gallery{--wall:linear-gradient(180deg,#20383a,#172a2c);
 @keyframes gup{from{transform:translateY(40px);opacity:0}}
 .gbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;margin:0 -14px 16px;padding:calc(16px + env(safe-area-inset-top)) 18px 16px;border-radius:0 0 28px 28px;color:#fff;background:linear-gradient(150deg,#176d6c,#072b2d);box-shadow:0 10px 24px #072b2d33}.gbar b{flex:1;font:800 22px var(--head)}
 .gbar .gclose{flex:none;width:auto;margin:0;padding:10px 15px;border:0;border-radius:99px;background:#ffffff24;color:#fff;font-weight:700;font-size:14px}.gwin #v-gallery .dh{display:none}
-#gopen{display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;margin:16px 0 0;padding:16px;border:0;border-radius:24px;text-align:left;color:#fff;background:linear-gradient(140deg,#176d6c,#072b2d);box-shadow:0 14px 28px #072b2d38}
-#gopen svg{flex:none;width:52px;height:52px}#gopen span{flex:1;display:flex;flex-direction:column;gap:3px}#gopen b{font:800 18px var(--head)}#gopen small{font-size:13px;color:#cfe3e2}#gopen i{font-style:normal;font-size:26px;color:#d9b26a}
+#gopen{position:relative;display:block;width:100%;height:104px;margin:16px 0 0;padding:0;border:0;border-radius:20px;overflow:hidden;background:#0d5a5b url(gallery-btn.webp) center/cover no-repeat;box-shadow:0 12px 24px #072b2d33}
+#gopen span{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;padding:22px 16px 9px;background:linear-gradient(transparent,#041f21e6 70%);color:#fff;text-align:left}#gopen b{font:800 18px var(--head)}#gopen i{font-style:normal;font-size:24px;line-height:1;color:#f2d597}
+#gopen:active{transform:scale(.98)}
 #v-new[data-step="3"] #gopen{display:none}
 .gview{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));box-sizing:border-box;color:#fff;background:linear-gradient(180deg,#0d4a4b,#041b1d)}
 .gview button{border:0;color:#fff;background:#ffffff1f;font-weight:700;border-radius:99px}
@@ -59,7 +60,7 @@ const box=$('v-gallery');
 let mark=null;
 function shut(){const w=document.querySelector('.gwin');if(!w)return;open=-1;show();box.hidden=true;mark.replaceWith(box);w.remove()}
 function popup(){if(document.querySelector('.gwin'))return;const w=document.createElement('div');w.className='gwin';w.innerHTML='<div class="gbar"><b>Product gallery</b><button type="button" class="gclose">✕ Back to quotation</button></div>';w.querySelector('.gclose').onclick=shut;mark=document.createComment('gallery');box.replaceWith(mark);w.append(box);box.hidden=false;document.body.append(w);page()}
-function button(){const v=$('v-new');if(!v||$('gopen'))return;const b=document.createElement('button');b.type='button';b.id='gopen';b.innerHTML='<svg viewBox="0 0 52 52" fill="none" stroke="#d9b26a" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="42" height="34" rx="2"/><path d="M19 8v34M33 8v34M5 19h42M2 45h48"/></svg><span><b>Product gallery</b><small>Show the customer every design</small></span><i>›</i>';b.onclick=popup;v.append(b)}
+function button(){const v=$('v-new');if(!v||$('gopen'))return;const b=document.createElement('button');b.type='button';b.id='gopen';b.innerHTML='<span><b>Product gallery</b><i>›</i></span>';b.onclick=popup;v.append(b)}
 setTimeout(button,600);
 addEventListener('hashchange',shut,true);
 box.addEventListener('input',e=>{if(e.target.id==='gfind'){find=e.target.value.toLowerCase().replace(/\s/g,'');grid()}});
