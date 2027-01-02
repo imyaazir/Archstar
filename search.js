@@ -6,6 +6,7 @@ const css=document.createElement('style');css.textContent=`
 #srch .sh{display:flex;gap:10px;align-items:center;padding:calc(env(safe-area-inset-top) + 14px) 14px 14px;background:var(--teal-hero);border-radius:0 0 24px 24px}
 html body #srch input{flex:1;min-width:0;margin:0;padding:13px 18px;border:0;border-radius:99px;background:#fff;color:#15292a;font-size:16px}
 html body #srch .sh button{width:auto;min-height:0;margin:0;padding:11px 15px;border:0;border-radius:99px;background:#ffffff26;color:#fff;font-weight:700;box-shadow:none}
+html body #srch input:focus,html body #srch input:focus-visible{outline:2px solid #d4aa5c;outline-offset:0}
 #srch .sr{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:6px 14px calc(env(safe-area-inset-bottom) + 30px)}
 #srch h3{margin:16px 4px 8px;font:800 14px/1.3 var(--head)}
 html body #srch .sr button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:0;margin:0 0 8px;padding:12px 15px;border:0;border-radius:18px;background:#fff;color:inherit;text-align:left;box-shadow:0 5px 14px #0d4a4b12}
