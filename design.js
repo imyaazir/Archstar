@@ -20,7 +20,7 @@ const row=()=>['','',''];
 const blank=()=>({make:{},cnc:[row()],fab:[row()],asm:[row()]});
 const size=l=>l?[l.w&&l.h?`${l.w} × ${l.h} ${l.u||''}`:'',l.q?'× '+l.q:''].filter(Boolean).join(' '):'';
 async function load(force){const me=C?.me();if(!me){D=null;who='';$('mydesigns')?.remove();return}if(me.id!==who){who=me.id;D=null;at=0}
- if(busy||(!force&&Date.now()-at<20000))return;busy=true;at=Date.now();try{const r=await C.rpc('design',{p_act:'list'});if(me.id===C.me()?.id){D=r?.rows?r:null;paint()}}catch(x){}busy=false}
+ if(busy||(!force&&Date.now()-at<20000))return;busy=true;at=Date.now();try{const r=await C.rpc('design',{p_act:'list',p:{}});if(me.id===C.me()?.id){D=r?.rows?r:null;paint()}}catch(x){}busy=false}
 const get=qid=>C.rpc('design',{p_act:'get',p:{qid}});
 const fail=x=>C.say(x.code==='offline'?'No internet. Try again.':'Not saved. Try again.');
 function dialog(){$('dsgd')?.remove();const d=document.createElement('dialog');d.id='dsgd';document.body.append(d);d.showModal();d.addEventListener('close',()=>d.remove());return d}
@@ -76,8 +76,7 @@ function home(){const h=$('v-home');if(!h||!D)return $('mydesigns')?.remove();
  const html=`<h3>Designs to approve</h3>${mine.map(r=>`<button type="button" class="dsc" data-dsv="${e(r.qid)}"><b data-noi18n>${e(r.name)} · ${e(r.job)}</b><small>Version ${+r.ver} · ${r.can?'Waiting for you':'View only'}</small></button>`).join('')}`;if(box.dataset.h!==html){box.dataset.h=html;box.innerHTML=html}}
 // the Designing page: "Design done" becomes the details form, with what was already sent below
 function desk(){const v=$('v-design');if(!v||v.hidden||!D?.designer)return;
- for(const b of v.querySelectorAll('[data-sent]:not([hidden])')){b.hidden=true;const n=document.createElement('button');n.type='button';n.className='p';n.dataset.dse=b.dataset.sent;n.textContent='Design details ➜';b.after(n);
-  const r=D.rows.find(x=>x.qid===b.dataset.sent&&x.st==='back');if(r)b.closest('.dc').insertAdjacentHTML('beforeend',`<div class="dsw"><b>Changes asked:</b> <span data-noi18n>${e(r.reason)}</span></div>`)}
+ for(const b of v.querySelectorAll('[data-dse]')){const r=D.rows.find(x=>x.qid===b.dataset.dse&&x.st==='back'),c=b.closest('.dc');if(r&&!c.querySelector('.dsw'))c.insertAdjacentHTML('beforeend',`<div class="dsw"><b>Changes asked:</b> <span data-noi18n>${e(r.reason)}</span></div>`)}
  const L=D.rows.filter(r=>r.st!=='back');let box=v.querySelector('#dsent');if(!L.length)return box?.remove();
  if(!box){box=document.createElement('div');box.id='dsent';v.append(box)}
  const html=`<h3>Sent for approval</h3>${L.slice(0,20).map(r=>`<button type="button" class="dsc" data-dsv="${e(r.qid)}"><b data-noi18n>${e(r.name)} · ${e(r.job)}</b><small>${r.st==='ok'?'✓ Approved':'Waiting for approval'} · <span data-noi18n>${e(r.sm)}</span></small></button>`).join('')}`;if(box.dataset.h!==html){box.dataset.h=html;box.innerHTML=html}}
