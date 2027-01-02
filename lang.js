@@ -1569,7 +1569,21 @@ const T=
 "Team saved.":["Team saved.","Team save ആയി.","टीम सेव हो गई।"],
 "Photo added.":["Photo added.","Photo ചേർത്തു.","फोटो जुड़ गया।"],
 "No orders waiting for delivery.":["No orders waiting for delivery.","Delivery-ക്ക് order ഇല്ല.","डिलीवरी के लिए कोई ऑर्डर नहीं।"],
-"Who is taking it":["Who is taking it","ആര് കൊണ്ടുപോകുന്നു","कौन ले जा रहा है"]
+"Who is taking it":["Who is taking it","ആര് കൊണ്ടുപോകുന്നു","कौन ले जा रहा है"],
+"Designing":["Designing","Designing","डिज़ाइनिंग"],
+"Delivery":["Delivery","Delivery","डिलीवरी"],
+"Installation":["Installation","Installation","इंस्टॉलेशन"],
+"Install":["Install","Install","इंस्टॉल"],
+"To design now":["To design now","ഇപ്പോൾ design ചെയ്യാനുള്ളത്","अभी डिज़ाइन करें"],
+"Waiting for sales verification":["Waiting for sales verification","Sales verification കാത്തിരിക്കുന്നു","सेल्स वेरिफिकेशन बाकी"],
+"Drawing PDF":["Drawing PDF","Drawing PDF","ड्रॉइंग PDF"],
+"Design done ➜":["Design done ➜","Design കഴിഞ്ഞു ➜","डिज़ाइन पूरा ➜"],
+"To schedule":["To schedule","Date ഇടാനുള്ളത്","तारीख तय करें"],
+"Scheduled":["Scheduled","Date ഇട്ടത്","तय"],
+"Fitting date":["Fitting date","Fitting date","फिटिंग की तारीख"],
+"Schedule":["Schedule","Date ഇടുക","तय करें"],
+"Installed, customer signed":["Installed, customer signed","Fit ചെയ്തു, customer ഒപ്പിട്ടു","लग गया, ग्राहक ने साइन किया"],
+"Change date":["Change date","Date മാറ്റുക","तारीख बदलें"]
 };
 const N={en:0,ml:1,hi:2}[lang],ml=/[\u0d00-\u0d7f]/,norm=s=>s.replace(/\s+/g,' ').trim(),re=s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&');
 const exact=new Map(Object.entries(T).map(([k,v])=>[k,v[N]||k]));
