@@ -566,7 +566,7 @@ window.fetch=(u,o)=>{const p=orig(u,o);if(!writes(String(u),o||{}))return p;if(!
  const end=ok=>{if(!ok)failed=true;if(--n)return;show(failed?'bad':'ok',failed?'Not saved':'Saved');t=setTimeout(()=>document.getElementById('busy').classList.remove('show'),failed?2600:1500)};
  p.then(r=>end(r.ok),()=>end(false));return p}}
 </script>
-<script src="cloud.js?v=in"></script>
+<script src="cloud.js?v=sum"></script>
 <script src="fun.js"></script><script src="ops.js"></script><script src="dept.js"></script><script src="ux.js"></script>
 <script src="images.js"></script>
 <script src="lang.js"></script>
@@ -904,15 +904,17 @@ const goOk=g=>canPage(g==='hr'?'hr':g[0]==='j'?'production':g[0]==='f'?'saved':'
 // a summary card opens the page that holds what it counts
 function goCard(g){const[t,k]=g.split(/:(.*)/s);if(t==='f'){clr();$('ff').value=k;$('fdt').open=!!k;listQ();location.hash='saved'}else if(t==='j'){jid='';jd=false;jsec=k===sgOn()[0]?'all':k==='Delivered'?'ready':k;location.hash='production';jobs()}else{location.hash=g==='hr'?'hr':'crm';if(g==='rep')return setTimeout(()=>{$('repd').open=true;$('repbox').scrollIntoView()},100)}scrollTo(0,0)}
 // Home summary: the Admin chooses which tiles everyone sees
-const SUMDEF=['quotes','value','sval','conv','conf','active','prodv','delm','got','due'],sumOn=k=>OP.sum?.[k]??(SUMDEF.includes(k)||k.startsWith('sg:')||k.startsWith('hr:'));
+let MS={id:'',v:{}};const SUMDEF=['quotes','value','sval','conv','conf','active','prodv','delm','got','due'],sumOn=k=>MS.v[k]??OP.sum?.[k]??(SUMDEF.includes(k)||k.startsWith('sg:')||k.startsWith('hr:'));
 let hrH={id:'',at:0,L:[]};
 function hrTiles(){const id=ME?.id||'';if(!ME||kiosk()||!window.HR?.home)return[];if(hrH.id!==id)hrH={id,at:0,L:[]};
  if(Date.now()-hrH.at>60000){hrH.at=Date.now();HR.home({rpc:cloud.hr}).then(L=>{if(hrH.id!==id)return;hrH.L=L;home()}).catch(()=>{hrH.at=0})}
  return hrH.L.map(([k,t,v])=>({key:'hr:'+k,name:'HR · '+t,html:`<button class="card" data-card="hr">HR · ${esc(t)}<div class="big">${esc(v)}</div></button>`}))}
-function summary(items){if(!can('crm'))items=items.filter(x=>x.key.startsWith('hr:'));if(!hasCrm())items=items.filter(x=>x.key!=='enq');$('smy').hidden=!can('crm')&&!items.length;const grp=k=>k.startsWith('hr:')?'People':/^(sg:|delm|hold|active|prodv)/.test(k)?'Production':/^(got|due|adv)/.test(k)?'Money':'Sales';$('stats').innerHTML=['Sales','Money','Production','People'].map(g=>{const h=items.filter(x=>sumOn(x.key)&&grp(x.key)===g).map(x=>x.html).join('');return h?`<h3 class="sgh">${g}</h3>${h}`:''}).join('')||'<p class="dim">Nothing selected.</p>';
- const box=$('sume');box.hidden=!admin();if(box.hidden||box.contains(document.activeElement))return;
+function mySum(){const id=ME&&!kiosk()?ME.id:'';if(id===MS.id)return;MS={id,v:{}};if(!id)return;try{MS.v=JSON.parse(localStorage.getItem('archstar-sum-'+id))||{}}catch(e){}
+ const was=MS;window.cloud?.sum?.().then(v=>{if(MS!==was||was.touched||!v||typeof v!=='object'||Array.isArray(v))return;was.v=v;try{localStorage.setItem('archstar-sum-'+id,JSON.stringify(v))}catch(e){}home()}).catch(()=>{if(MS===was)was.id=null})}
+function summary(items){mySum();if(!can('crm'))items=items.filter(x=>x.key.startsWith('hr:'));if(!hasCrm())items=items.filter(x=>x.key!=='enq');$('smy').hidden=!can('crm')&&!items.length;const grp=k=>k.startsWith('hr:')?'People':/^(sg:|delm|hold|active|prodv)/.test(k)?'Production':/^(got|due|adv)/.test(k)?'Money':'Sales';$('stats').innerHTML=['Sales','Money','Production','People'].map(g=>{const h=items.filter(x=>sumOn(x.key)&&grp(x.key)===g).map(x=>x.html).join('');return h?`<h3 class="sgh">${g}</h3>${h}`:''}).join('')||'<p class="dim">Nothing selected.</p>';
+ const box=$('sume');box.hidden=!items.length||(ME?kiosk():!admin());if(box.hidden||box.contains(document.activeElement))return;
  $('suml').innerHTML=items.map(x=>`<label class="ck"><input type="checkbox" data-sum="${esc(x.key)}" ${sumOn(x.key)?'checked':''}>${x.name}</label>`).join('')}
-$('sume').addEventListener('change',async e=>{const k=e.target.dataset.sum;if(!k)return;const n={...OP,sum:{...OP.sum,[k]:e.target.checked}};try{if(db)await db.doc('settings/options').set(n);OP=n;OD=null;e.target.blur();home()}catch(x){e.target.checked=!e.target.checked;say('Save ആയില്ല. Admin permission വേണം.')}});
+$('sume').addEventListener('change',async e=>{const k=e.target.dataset.sum;if(!k)return;const id=MS.id,was={...MS.v};MS.v={...MS.v,[k]:e.target.checked};MS.touched=true;e.target.blur();home();try{if(id){await window.cloud.sum(MS.v);try{localStorage.setItem('archstar-sum-'+id,JSON.stringify(MS.v))}catch(x){}}}catch(x){if(MS.id===id){MS.v=was;home()}say('Could not save. Check the internet and try again.')}});
 // incentives by category and salesperson (Admin)
 let incP='tm';
 function incPage(){document.querySelector('.amod.inc')?.remove();if(!admin())return;const now=new Date(),ym=d=>d.getFullYear()*12+d.getMonth(),
