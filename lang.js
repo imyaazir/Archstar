@@ -1677,7 +1677,9 @@ const T=
 "No product in this category takes this design.":["No product in this category takes this design.","ഈ category-യിലെ ഒരു product-ലും ഈ ഡിസൈൻ ഇല്ല.","इस श्रेणी के किसी उत्पाद में यह डिज़ाइन नहीं है।"],
 "Enter the size, then press Add item.":["Enter the size, then press Add item.","അളവ് നൽകി Add item അമർത്തുക.","साइज़ भरें, फिर Add item दबाएँ।"],
 "Stop":["Stop","നിർത്തുക","रोकें"],
-"✓ Selected":["✓ Selected","✓ തിരഞ്ഞെടുത്തു","✓ चुना गया"]
+"✓ Selected":["✓ Selected","✓ തിരഞ്ഞെടുത്തു","✓ चुना गया"],
+"Follow up now":["Follow up now","ഇപ്പോൾ follow up ചെയ്യുക","अभी फ़ॉलो-अप करें"],
+"Sales orders":["Sales orders","സെയിൽസ് ഓർഡറുകൾ","सेल्स ऑर्डर"]
 };
 const N={en:0,ml:1,hi:2}[lang],ml=/[\u0d00-\u0d7f]/,norm=s=>s.replace(/\s+/g,' ').trim(),re=s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&');
 const exact=new Map(Object.entries(T).map(([k,v])=>[k,v[N]||k]));
