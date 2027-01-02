@@ -91,7 +91,8 @@ function today(d){const box=$('hero');if(!box)return;const acct=$('meb');box.bef
  const row=(go,cls,icon,t,s)=>`<button type="button" class="td" data-card="${go}"><span class="tdi ${cls}">${icon}</span><span class="tdt"><b>${t}</b>${s?`<small>${s}</small>`:''}</span><span class="tdg">Open</span></button>`;
  const list=[d.calls&&row(d.over?'f:over':'f:today','a',d.icon('phone'),d.calls===1?'Call 1 customer':`Call ${d.calls} customers`,d.over?`${d.over} overdue`:''),
   d.approve&&row('f:appr','b',d.icon('check'),d.approve===1?'1 quotation to approve':`${d.approve} quotations to approve`,''),
-  d.jobs&&row('j:','c',d.icon('fac'),d.jobs===1?'1 piece not received':`${d.jobs} pieces not received`,'')].filter(Boolean).join('');
+  d.jobs&&row('j:','c',d.icon('fac'),d.jobs===1?'1 piece not received':`${d.jobs} pieces not received`,''),
+  d.late&&row('j:','a',d.icon('fac'),d.late===1?'1 order is late':`${d.late} orders are late`,'')].filter(Boolean).join('');
  const grew=!box.dataset.shown;box.dataset.shown=1;box.className=grew&&!still()?'in':'';
  box.innerHTML=`<div class="hi"><div><small>${hello()}</small><h1 translate="no"${String(d.name||'').length>9?' class="lg"':''}>${esc(d.name)}</h1></div></div>`
  +(d.sales==null?'':`<div class="card hsale"><small>Sales this month</small><div class="hsr"><b>${d.sales}</b>${d.target?`<small>Target ${d.target}</small>`:''}</div>${d.target?`<div class="htr"><i style="width:${d.pct}%"></i></div><small>${d.left?`${d.left} to go`:'Target reached 🎉'}</small>`:''}</div>`)

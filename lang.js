@@ -1483,7 +1483,14 @@ const T=
 "open":["open","ഓപ്പൺ","खुले"],
 "overdue":["overdue","വൈകി","बकाया"],
 "today":["today","ഇന്ന്","आज"],
-"won":["won","ലഭിച്ചു","जीते"]
+"won":["won","ലഭിച്ചു","जीते"],
+"Show all in one list":["Show all in one list","എല്ലാം ഒരുമിച്ച് കാണിക്കുക","सब एक सूची में दिखाएँ"],
+"quotations":["quotations","കൊട്ടേഷൻ","कोटेशन"],
+"approval":["approval","അനുമതി വേണം","अनुमोदन"],
+"Not yet punched":["Not yet punched","ഇതുവരെ punch ചെയ്തിട്ടില്ല","अभी पंच नहीं किया"],
+"1 order is late":["1 order is late","1 ഓർഡർ വൈകി","1 ऑर्डर लेट है"],
+"orders are late":["orders are late","ഓർഡറുകൾ വൈകി","ऑर्डर लेट हैं"],
+"quotation":["quotation","കൊട്ടേഷൻ","कोटेशन"]
 };
 const N={en:0,ml:1,hi:2}[lang],ml=/[\u0d00-\u0d7f]/,norm=s=>s.replace(/\s+/g,' ').trim(),re=s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&');
 const exact=new Map(Object.entries(T).map(([k,v])=>[k,v[N]||k]));
