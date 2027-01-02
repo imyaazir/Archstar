@@ -5,7 +5,7 @@ let C,uid='',D=null,at=0,busy=false,box=null,view={p:'list'},T=null,known=null,t
 const e=s=>C.esc(s),when=t=>new Date(t).toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'numeric',minute:'2-digit'});
 const unread=()=>(D?.items||[]).reduce((s,x)=>s+(x.unread?1:0),0);
 async function load(force){const id=C.me();if(id!==uid){uid=id;D=null;at=0;known=null;close()}
- if(!id||busy||(!force&&Date.now()-at<3e4))return badge();busy=true;
+ if(!id||busy||window.CTL?.('m_msg','on')==='off'||(!force&&Date.now()-at<3e4))return badge();busy=true;
  try{const d=await C.rpc('list');if(id===uid&&d?.items){D=d;at=Date.now();const n=unread();if(known!=null&&n>known)C.say('New message');known=n}}catch(x){}busy=false;badge()}
 function badge(){const n=uid?unread():0,b=$('msgbox');if(b){b.hidden=!n;b.innerHTML=n?`<button class="card" data-msg="1">✉️ <b>${n} new ${n===1?'message':'messages'}</b><span>Open ›</span></button>`:''}
  const t=$('tiles');if(!t)return;t.querySelector('[data-msg]')?.remove();

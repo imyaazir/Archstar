@@ -1525,7 +1525,15 @@ const T=
 "HR can mark attendance":["HR can mark attendance","HR-ന് attendance mark ചെയ്യാം","HR हाज़िरी लगा सकता है"],
 "Leave reason":["Leave reason","ലീവ് കാരണം","छुट्टी का कारण"],
 "Document expiry":["Document expiry","Document കാലാവധി","दस्तावेज़ समाप्ति"],
-"Enter the reason.":["Enter the reason.","കാരണം നൽകുക.","कारण लिखें।"]
+"Enter the reason.":["Enter the reason.","കാരണം നൽകുക.","कारण लिखें।"],
+"Messages, news and reminders":["Messages, news and reminders","മെസ്സേജ്, ന്യൂസ്, റിമൈൻഡർ","मैसेज, न्यूज़ और रिमाइंडर"],
+"Home screen":["Home screen","ഹോം സ്ക്രീൻ","होम स्क्रीन"],
+"Themes":["Themes","തീമുകൾ","थीम"],
+"Requests inside messages":["Requests inside messages","മെസ്സേജിലെ request","मैसेज में अनुरोध"],
+"Remind them button":["Remind them button","Remind them ബട്ടൺ","याद दिलाएँ बटन"],
+"New quotation button":["New quotation button","പുതിയ കൊട്ടേഷൻ ബട്ടൺ","नया कोटेशन बटन"],
+"Search box":["Search box","സെർച്ച് ബോക്സ്","खोज बॉक्स"],
+"Staff can choose their theme":["Staff can choose their theme","Staff-ന് theme തിരഞ്ഞെടുക്കാം","स्टाफ़ अपनी थीम चुन सके"]
 };
 const N={en:0,ml:1,hi:2}[lang],ml=/[\u0d00-\u0d7f]/,norm=s=>s.replace(/\s+/g,' ').trim(),re=s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&');
 const exact=new Map(Object.entries(T).map(([k,v])=>[k,v[N]||k]));
