@@ -796,6 +796,15 @@ function designTicks(){const d=$('dsg').value,n=partCount();for(const i of autoF
  for(const[f,re]of DF){if(!(f==='r'?n:winHas(d,f))||tick(re))continue;const i=S.adds.findIndex((a,j)=>re.test(bn(a))&&$('ad'+j));if(i>=0){$('ad'+i).checked=true;autoF.add(i)}}
  // set the number of partitions; the −/＋ buttons can still change it
  S.adds.forEach((a,k)=>{const e=$('fq'+k);if(e&&n&&/partition/i.test(bn(a))&&$('ad'+k)?.checked){e.value=n;if($('more'))$('more').open=true}})}
+// "Add to quotation" in the product gallery: pick a product that takes the design and select it; the design then ticks its features
+window.galQ={ok:c=>canPage('new')&&!viewOnly('sales')&&(c in winDesigns||/^C[1-6]$/.test(c)),add(code){location.hash='new';setTimeout(()=>{
+ const fire=(id,ev='input')=>$(id).dispatchEvent(new Event(ev,{bubbles:true})),takes=p=>!!p&&!/french|fench/i.test(p.n)&&UX.shape(p).k===(code[3]==='6'?'m':'w');
+ if(ed>=0)$('cancel').click();
+ if(!takes(S.products[$('prod').value])){const o=[...$('prod').options].find(o=>takes(S.products[o.value]));if(!o)return say('No product in this category takes this design.');$('prod').value=o.value;fire('prod')}
+ if(code in winDesigns){$('dsg').value=code;fire('dsg');if($('dsg').value!==code)return say('No product in this category takes this design.')}
+ else{const i=S.adds.findIndex((a,j)=>/check/i.test(bn(a))&&$('ad'+j));if(i>=0&&!$('ad'+i).checked){$('ad'+i).checked=true;fire('ad'+i,'change');autoF.add(i)}$('ck').value=code;fire('ck')}
+ if($('more')&&$('adds').querySelector('#fts input:checked'))$('more').open=true;
+ const who=$('kind').value;UX.step(who?2:1);UX.picker();setTimeout(()=>{const box=$('dpk'),on=box?.querySelector('.on');if(on)box.scrollLeft=on.offsetLeft-box.clientWidth/2+on.offsetWidth/2},450);say(who?'Design selected. Enter the size and colour.':'Design selected. Choose who the quotation is for, then press Next.')},150)}};
 function partBad(){const n=$('dsg').value?partCount():0,i=S.adds.findIndex((a,j)=>/partition/i.test(bn(a))&&$('ad'+j));if(!n||i<0)return false;const e=$('fq'+i),has=$('ad'+i).checked,q=e?Math.round(num(e.value))||1:n;if(has&&q===n)return false;
  if($('more'))$('more').open=true;$('ad'+i).closest('label').scrollIntoView({block:'center'});say(`This design has ${n} partition${n>1?'s':''}. Tick ${S.adds[i].n}${e?' and set the quantity to '+n:''}.`);return true}
 const snap=()=>({Q,ed,x:['dsg','ck','col','gty','gmm','sm','dl','prf','cem'].map(i=>$(i)?.value||'').concat(curC),f:F.map(i=>$(i).value),ad:[...document.querySelectorAll('#adds input:checked')].map(e=>S.adds[e.dataset.i]?.n),fq:S.adds.map((a,i)=>$('fq'+i)?.value),au:S.adds.map((a,i)=>$('au'+i)?.value)});
@@ -1616,6 +1625,6 @@ addEventListener('hashchange',()=>{if(location.hash==='#crm')window.onLeads()});
 }
 </script>
 <script src="crmtabs.js"></script>
-<script src="gallery.js?v=6"></script>
+<script src="gallery.js?v=7"></script>
 </body>
 </html>

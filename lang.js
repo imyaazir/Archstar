@@ -1670,7 +1670,11 @@ const T=
 "Loading designs…":["Loading designs…","ഡിസൈനുകൾ വരുന്നു…","डिज़ाइन आ रहे हैं…"],
 "✕ Back to quotation":["✕ Back to quotation","✕ ക്വട്ടേഷനിലേക്ക്","✕ कोटेशन पर वापस"],
 "Show the customer every design":["Show the customer every design","എല്ലാ ഡിസൈനും കസ്റ്റമറെ കാണിക്കാം","ग्राहक को हर डिज़ाइन दिखाएँ"],
-"Open view":["Open view","തുറന്ന കാഴ്ച","खुला दृश्य"]
+"Open view":["Open view","തുറന്ന കാഴ്ച","खुला दृश्य"],
+"＋ Add to quotation":["＋ Add to quotation","＋ ക്വട്ടേഷനിൽ ചേർക്കുക","＋ कोटेशन में जोड़ें"],
+"Design selected. Enter the size and colour.":["Design selected. Enter the size and colour.","ഡിസൈൻ തിരഞ്ഞെടുത്തു. അളവും നിറവും നൽകുക.","डिज़ाइन चुन लिया। साइज़ और रंग भरें।"],
+"Design selected. Choose who the quotation is for, then press Next.":["Design selected. Choose who the quotation is for, then press Next.","ഡിസൈൻ തിരഞ്ഞെടുത്തു. ക്വട്ടേഷൻ ആർക്കാണെന്ന് തിരഞ്ഞെടുത്ത് Next അമർത്തുക.","डिज़ाइन चुन लिया। कोटेशन किसके लिए है चुनें, फिर Next दबाएँ।"],
+"No product in this category takes this design.":["No product in this category takes this design.","ഈ category-യിലെ ഒരു product-ലും ഈ ഡിസൈൻ ഇല്ല.","इस श्रेणी के किसी उत्पाद में यह डिज़ाइन नहीं है।"]
 };
 const N={en:0,ml:1,hi:2}[lang],ml=/[\u0d00-\u0d7f]/,norm=s=>s.replace(/\s+/g,' ').trim(),re=s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&');
 const exact=new Map(Object.entries(T).map(([k,v])=>[k,v[N]||k]));
