@@ -1544,7 +1544,32 @@ const T=
 "Follow-up and orders (no new quotations)":["Follow-up and orders (no new quotations)","Follow-up, order (പുതിയ quotation ഇല്ല)","फॉलो-अप और ऑर्डर (नया कोटेशन नहीं)"],
 "Full: quotations and orders":["Full: quotations and orders","മുഴുവൻ: quotations, orders","पूरा: कोटेशन और ऑर्डर"],
 "CRM (leads and follow-up)":["CRM (leads and follow-up)","CRM (leads, follow-up)","CRM (लीड और फॉलो-अप)"],
-"ഒരു category തിരഞ്ഞെടുക്കുക.":["Choose a category.","ഒരു category തിരഞ്ഞെടുക്കുക.","एक कैटेगरी चुनें।"]
+"ഒരു category തിരഞ്ഞെടുക്കുക.":["Choose a category.","ഒരു category തിരഞ്ഞെടുക്കുക.","एक कैटेगरी चुनें।"],
+"Office tools":["Office tools","Office tools","ऑफिस टूल्स"],
+"Pending payments":["Pending payments","കിട്ടാനുള്ള പണം","बकाया भुगतान"],
+"Delivery plan":["Delivery plan","Delivery plan","डिलीवरी प्लान"],
+"Service":["Service","Service","सर्विस"],
+"Backup":["Backup","Backup","बैकअप"],
+"All collected":["All collected","എല്ലാം കിട്ടി","सब मिल गया"],
+"No complaints":["No complaints","Complaint ഇല്ല","कोई शिकायत नहीं"],
+"Due now":["Due now","ഇപ്പോൾ എടുക്കണം","अभी लेना है"],
+"Service complaints":["Service complaints","Service complaint-കൾ","सर्विस शिकायतें"],
+"Save complaint":["Save complaint","Complaint save ചെയ്യുക","शिकायत सेव करें"],
+"Mark closed":["Mark closed","Closed ആക്കുക","बंद करें"],
+"Site photos":["Site photos","Site photo-കൾ","साइट फोटो"],
+"Openings and measurements, for production.":["Openings and measurements, for production.","Production-ന് വേണ്ടി opening, അളവുകൾ.","प्रोडक्शन के लिए ओपनिंग और माप।"],
+"Share receipt":["Share receipt","Receipt share ചെയ്യുക","रसीद शेयर करें"],
+"🧾 Share receipt":["🧾 Share receipt","🧾 Receipt share ചെയ്യുക","🧾 रसीद शेयर करें"],
+"WhatsApp reminder":["WhatsApp reminder","WhatsApp reminder","WhatsApp रिमाइंडर"],
+"Nothing pending.":["Nothing pending.","ഒന്നും ബാക്കിയില്ല.","कुछ बकाया नहीं।"],
+"Download full backup":["Download full backup","മുഴുവൻ backup download ചെയ്യുക","पूरा बैकअप डाउनलोड करें"],
+"Save a copy of your data to this phone or Google Drive. Do this every week.":["Save a copy of your data to this phone or Google Drive. Do this every week.","Data-യുടെ ഒരു copy ഈ phone-ലോ Google Drive-ലോ save ചെയ്യുക. ആഴ്ചതോറും ചെയ്യണം.","अपने डेटा की कॉपी इस फोन या Google Drive में सेव करें। हर हफ्ते करें।"],
+"Backup downloaded.":["Backup downloaded.","Backup download ആയി.","बैकअप डाउनलोड हो गया।"],
+"Complaint saved.":["Complaint saved.","Complaint save ആയി.","शिकायत सेव हो गई।"],
+"Team saved.":["Team saved.","Team save ആയി.","टीम सेव हो गई।"],
+"Photo added.":["Photo added.","Photo ചേർത്തു.","फोटो जुड़ गया।"],
+"No orders waiting for delivery.":["No orders waiting for delivery.","Delivery-ക്ക് order ഇല്ല.","डिलीवरी के लिए कोई ऑर्डर नहीं।"],
+"Who is taking it":["Who is taking it","ആര് കൊണ്ടുപോകുന്നു","कौन ले जा रहा है"]
 };
 const N={en:0,ml:1,hi:2}[lang],ml=/[\u0d00-\u0d7f]/,norm=s=>s.replace(/\s+/g,' ').trim(),re=s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&');
 const exact=new Map(Object.entries(T).map(([k,v])=>[k,v[N]||k]));

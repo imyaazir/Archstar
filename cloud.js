@@ -40,6 +40,7 @@ const cloud=window.cloud={async staffLogin(code,pin){const j=await http('/functi
   if(a&&e.status===403)try{await http('/auth/v1/user',undefined,a,'GET')}catch(x){if(x.status===401||x.status===403){drop();throw E('signedout')}}throw e}if(a)await sync();return r},
  clearRequest:async u=>{await rpc('clear_request',{p_username:u});await sync()},
  vault:async(s,v)=>{await rpc('set_vault',{p_salt:s,p_vk:v});await sync()},
+ ops:(n,a)=>rpc('ops_'+n,a),
  saveLead:(p,ev)=>write(async()=>{const r=await rpc('save_lead',{p,p_event:ev});cloud.leads=[r,...(cloud.leads||[]).filter(x=>x.id!==r.id)];return r}),
  delLead:id=>write(async()=>{await rpc('delete_lead',{p_id:id});cloud.leads=cloud.leads.filter(x=>x.id!==id)}),
  order:(id,rm)=>write(async()=>took(await rpc('make_order',{p_id:id,p_rm:rm||''}))),
