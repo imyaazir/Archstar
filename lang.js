@@ -1516,7 +1516,16 @@ const T=
 "Nobody can go below the lowest or above the highest.":["Nobody can go below the lowest or above the highest.","ഈ പരിധിക്ക് താഴെയോ മുകളിലോ ആർക്കും കൊടുക്കാനാവില്ല.","कोई इस सीमा से बाहर नहीं जा सकता।"],
 "Lowest %":["Lowest %","കുറഞ്ഞത് %","न्यूनतम %"],
 "Highest %":["Highest %","കൂടിയത് %","अधिकतम %"],
-"Save range":["Save range","പരിധി save ചെയ്യുക","सीमा सेव करें"]
+"Save range":["Save range","പരിധി save ചെയ്യുക","सीमा सेव करें"],
+"HR screens":["HR screens","HR സ്ക്രീനുകൾ","HR स्क्रीन"],
+"Employee and leave details":["Employee and leave details","ജീവനക്കാരുടെ, ലീവ് വിവരങ്ങൾ","कर्मचारी और छुट्टी विवरण"],
+"Salary extras":["Salary extras","ശമ്പളം, മറ്റുള്ളവ","सैलरी और अन्य"],
+"Site updates":["Site updates","Site updates","साइट अपडेट"],
+"Employee phone":["Employee phone","ജീവനക്കാരുടെ ഫോൺ","कर्मचारी फ़ोन"],
+"HR can mark attendance":["HR can mark attendance","HR-ന് attendance mark ചെയ്യാം","HR हाज़िरी लगा सकता है"],
+"Leave reason":["Leave reason","ലീവ് കാരണം","छुट्टी का कारण"],
+"Document expiry":["Document expiry","Document കാലാവധി","दस्तावेज़ समाप्ति"],
+"Enter the reason.":["Enter the reason.","കാരണം നൽകുക.","कारण लिखें।"]
 };
 const N={en:0,ml:1,hi:2}[lang],ml=/[\u0d00-\u0d7f]/,norm=s=>s.replace(/\s+/g,' ').trim(),re=s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&');
 const exact=new Map(Object.entries(T).map(([k,v])=>[k,v[N]||k]));
