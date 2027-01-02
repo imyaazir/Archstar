@@ -1680,7 +1680,19 @@ const T=
 "✓ Selected":["✓ Selected","✓ തിരഞ്ഞെടുത്തു","✓ चुना गया"],
 "Follow up now":["Follow up now","ഇപ്പോൾ follow up ചെയ്യുക","अभी फ़ॉलो-अप करें"],
 "Sales orders":["Sales orders","സെയിൽസ് ഓർഡറുകൾ","सेल्स ऑर्डर"],
-"✎ Change status":["✎ Change status","✎ സ്റ്റാറ്റസ് മാറ്റുക","✎ स्थिति बदलें"]
+"✎ Change status":["✎ Change status","✎ സ്റ്റാറ്റസ് മാറ്റുക","✎ स्थिति बदलें"],
+"Basic details":["Basic details","അടിസ്ഥാന വിവരങ്ങൾ","मूल जानकारी"],
+"Work":["Work","ജോലി","काम"],
+"Documents":["Documents","രേഖകൾ","दस्तावेज़"],
+"+ Add document":["+ Add document","+ രേഖ ചേർക്കുക","+ दस्तावेज़ जोड़ें"],
+"Add documents":["Add documents","രേഖകൾ ചേർക്കുക","दस्तावेज़ जोड़ें"],
+"+ Add another":["+ Add another","+ ഒന്നുകൂടി ചേർക്കുക","+ एक और जोड़ें"],
+"Save documents":["Save documents","രേഖകൾ സേവ് ചെയ്യുക","दस्तावेज़ सेव करें"],
+"Document name":["Document name","രേഖയുടെ പേര്","दस्तावेज़ का नाम"],
+"Remove this line":["Remove this line","ഈ വരി നീക്കുക","यह पंक्ति हटाएँ"],
+"Passport":["Passport","പാസ്‌പോർട്ട്","पासपोर्ट"],
+"Certificate":["Certificate","സർട്ടിഫിക്കറ്റ്","प्रमाणपत्र"],
+"Documents not saved. Open the employee and add them again.":["Documents not saved. Open the employee and add them again.","രേഖകൾ സേവ് ആയില്ല. ജീവനക്കാരനെ തുറന്ന് വീണ്ടും ചേർക്കുക.","दस्तावेज़ सेव नहीं हुए। कर्मचारी खोलकर फिर जोड़ें।"]
 };
 const N={en:0,ml:1,hi:2}[lang],ml=/[\u0d00-\u0d7f]/,norm=s=>s.replace(/\s+/g,' ').trim(),re=s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&');
 const exact=new Map(Object.entries(T).map(([k,v])=>[k,v[N]||k]));

@@ -17,6 +17,10 @@ html body #v-hr .hgr>.hl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 
 html body #v-hr .hgr>.hl>span:not(.hrav){flex:1;min-width:0}#v-hr .hrav{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:13px;background:linear-gradient(145deg,#1d8a86,#0d5052);color:#fff;font:800 16px var(--head)}
 #v-hr .hgr.unmarked .hl>.hb{display:none}html body #v-hr .hgr>.hl>select{width:auto;flex:none;margin:0;border:0;border-radius:99px;background-color:#e6f1f0;color:#0d4a4b;font-weight:700;font-size:14px;padding:9px 30px 9px 14px;min-height:0}
 html body #v-hr .card .row{margin-top:12px}
+#v-hr h3{margin:22px 0 10px;padding-left:10px;border-left:4px solid #d4aa5c;font:800 15px/1.3 var(--head)}
+#v-hr .hx-row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:8px;margin:10px 0;padding:12px;border:1px solid #0d4a4b1f;border-radius:18px}#v-hr .hx-row>label{min-width:0;margin:0}#v-hr .hx-other{grid-column:1/-1}#v-hr .hx-other[hidden]{display:none}html body #v-hr .hx-row>button{grid-column:1/-1;justify-self:end;width:auto;min-height:0;margin:0;padding:4px 2px;border:0;background:none;box-shadow:none;color:#b3261e;font-size:13px}
+html body #v-hr [data-hx=rowadd]{border:1.5px dashed #0d5a5b66;background:none;box-shadow:none;color:inherit}
+html body #v-hr .hsave{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-top:20px}html body #v-hr .hsave>button{width:100%;margin:0;min-height:52px}
 html[data-theme=dark] body #v-hr .card,html[data-theme=dark] body #hrnav .cats button:not(.on){background:var(--tile)!important;color:var(--ink);box-shadow:none!important;border:1px solid var(--line)!important}
 html[data-theme=dark] #hrnav .cats i,html[data-theme=dark] #hrnav .subs,html[data-theme=dark] body #v-hr details.hgr>summary{background:#ffffff0f;color:var(--ink)}html[data-theme=dark] body #hrnav .subs button.on{background:#ffffff1f;color:#fff}`;document.head.append(css);
 const S=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
