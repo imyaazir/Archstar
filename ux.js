@@ -98,10 +98,10 @@ function today(d){const box=$('hero');if(!box)return;const acct=$('meb');box.bef
  +(d.sales==null?'':`<div class="card hsale"><small>Sales this month</small><div class="hsr"><b>${d.sales}</b>${d.target?`<small>Target ${d.target}</small>`:''}</div>${d.target?`<div class="htr"><i style="width:${d.pct}%"></i></div><small>${d.left?`${d.left} to go`:'Target reached 🎉'}</small>`:''}</div>`)
  +(d.quote?'<a class="hnew" href="#new">＋ New quotation</a>':'')
  +(list?`<h3>To do today</h3><div class="card tds">${list}</div>`:'')+'';
- // one round button holds Theme and Logout; a search box finds any customer or quotation
+ // one round button holds Theme and Logout; the search box searches the whole app
  const hi=box.querySelector('.hi'),me=document.createElement('button');me.type='button';me.id='uav';me.setAttribute('aria-label','Account');me.setAttribute('translate','no');me.textContent=(d.name||'?')[0].toUpperCase();me.onclick=()=>acct.classList.toggle('open');acct.classList.remove('open');hi.append(me,acct);
- if(d.quote){const f=document.createElement('form');f.id='hf';f.setAttribute('role','search');f.innerHTML='<input type="search" enterkeyhint="search" placeholder="Search name, phone or quotation" aria-label="Search name, phone or quotation"><button type="submit" aria-label="Search">🔍</button>';hi.after(f);
-  f.onsubmit=e=>{e.preventDefault();const v=f.firstElementChild.value.trim();location.hash='saved';setTimeout(()=>{const s=$('find');s.value=v;s.dispatchEvent(new Event('input',{bubbles:true}))},60)}}}
+ const f=document.createElement('form');f.id='hf';f.setAttribute('role','search');f.innerHTML='<input type="search" readonly placeholder="Search the whole app" aria-label="Search the whole app"><button type="submit" aria-label="Search">🔍</button>';hi.after(f);
+ const go=e=>{e.preventDefault();window.SRCH?.open()};f.onclick=go;f.onsubmit=go}
 // the company logo, used in every teal header
 async function brand(){try{if(!window.IMG?.logo)return;const im=new Image();im.src=IMG.logo;await im.decode();try{await document.fonts.load('800 30px Montserrat','E')}catch(e){}
  document.documentElement.style.setProperty('--brand',`url(${IMG.logo})`)}catch(e){}}
