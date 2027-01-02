@@ -5,7 +5,7 @@
 <title>ARCHSTAR</title>
 <meta name="claude:search" content="Factory management app for a steel window and door maker. Staff make quotations from sizes, price category and features, see each window as a realistic 3D picture they can turn, get a PDF with those pictures, track each quotation by lead, status and follow-up date, filter by salesperson or dealer, turn a quotation into an order and move it through production stages shown like a metro line. Deep teal phone-app look with a home grid and bottom navigation.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -513,7 +513,7 @@ body.x-inc #inl,body.x-inc #itl,body.x-share #wpdf,body.x-share [data-pdf],body.
 #v-setup>h2:first-child i{font-weight:300}
 body:has(#v-setup:not([hidden]))>header{display:none}
 /* solid strip behind the clock, so the phone does not blur what scrolls under it */
-body::after{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:#0f4d4c;z-index:60;pointer-events:none}
+body::after{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:#0f4d4c;z-index:60} @supports (-webkit-touch-callout:none){body::after{height:max(env(safe-area-inset-top),12px)}}
 body:not(.lock)>header{padding-top:calc(14px + env(safe-area-inset-top))!important}
 #msg{top:env(safe-area-inset-top)!important}
 #ld-list .tm,#list .tm{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:0 0 8px;padding:12px;border:1px solid var(--line)!important;border-radius:16px;background:transparent;min-height:68px}
