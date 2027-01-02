@@ -1697,7 +1697,8 @@ const T=
 "Screens":["Screens","സ്ക്രീനുകൾ","स्क्रीन"],
 "Designs":["Designs","ഡിസൈനുകൾ","डिज़ाइन"],
 "Nothing found.":["Nothing found.","ഒന്നും കണ്ടെത്തിയില്ല.","कुछ नहीं मिला।"],
-"Remove this design?":["Remove this design?","ഈ ഡിസൈൻ നീക്കണോ?","यह डिज़ाइन हटाएँ?"]
+"Remove this design?":["Remove this design?","ഈ ഡിസൈൻ നീക്കണോ?","यह डिज़ाइन हटाएँ?"],
+"Change date of this update":["Change date of this update","ഈ അപ്ഡേറ്റിന്റെ തീയതി മാറ്റുക","इस अपडेट की तारीख बदलें"]
 };
 const N={en:0,ml:1,hi:2}[lang],ml=/[\u0d00-\u0d7f]/,norm=s=>s.replace(/\s+/g,' ').trim(),re=s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&');
 const exact=new Map(Object.entries(T).map(([k,v])=>[k,v[N]||k]));
