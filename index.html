@@ -559,7 +559,7 @@ window.fetch=(u,o)=>{const p=orig(u,o);if(!writes(String(u),o||{}))return p;if(!
  p.then(r=>end(r.ok),()=>end(false));return p}}
 </script>
 <script src="cloud.js"></script>
-<script src="ux.js"></script>
+<script src="fun.js"></script><script src="ops.js"></script><script src="ux.js"></script>
 <script src="images.js"></script>
 <script src="lang.js"></script>
 <script src="cat.js"></script>
@@ -1401,7 +1401,7 @@ Object.assign(AIT,{
    return{at,user,title:'Save this reminder?',lines:[i.title,at.toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'}),'For: '+whom]}},
   run:async(i,{at,user})=>{await cloud.remind('add',{type:'',ref:'',title:i.title,note:i.note||'',at:at.toISOString(),user});window.RM?.refresh();return{done:'Reminder saved.'}}}});
 window.CRMX.init({op:()=>OP,esc,say,can,admin,me:()=>me,company:()=>S.company,quotes:()=>vis(),leads:()=>cloud.leads||[],sales:()=>spAll(),crm,won:repWon,wonSt:WON,total:q=>calc(q).t,saveTargets:async t=>{await db.doc('settings/targets').set(t)}});
-window.PRODX.init({esc,say,can,admin,canWrite:()=>!ME||ME.role==='admin'||!ME.acc?.ro_prod,materials:()=>OP.mt||[],openJobs:()=>jobsV().filter(x=>x.job&&!x.del&&!over(x.job)),current:()=>(inShop()?quotes.filter(x=>x.job&&!x.del):jobsV()).find(x=>x.id===jid),product:(q,i)=>(i+1)+'. '+(q.lines[i]?.n||''),call:cloud.prod,redraw:()=>{jd=false;jobs()},open:id=>{jid=id;jpan=null;jd=false;jobs();scrollTo(0,0)}});
+window.OPS?.init({me:()=>ME,can,admin,quotes:()=>vis(),leads:()=>cloud.leads||[],customers:()=>CU,payOf,payOrder,payList,over,rs,total:q=>calc(q).t,say,openId:()=>qid,open:id=>openD(id)});window.PRODX.init({esc,say,can,admin,canWrite:()=>!ME||ME.role==='admin'||!ME.acc?.ro_prod,materials:()=>OP.mt||[],openJobs:()=>jobsV().filter(x=>x.job&&!x.del&&!over(x.job)),current:()=>(inShop()?quotes.filter(x=>x.job&&!x.del):jobsV()).find(x=>x.id===jid),product:(q,i)=>(i+1)+'. '+(q.lines[i]?.n||''),call:cloud.prod,redraw:()=>{jd=false;jobs()},open:id=>{jid=id;jpan=null;jd=false;jobs();scrollTo(0,0)}});
 window.HRX.init({esc,say,call:cloud.hrx});
 window.STAFF?.init({esc,say,hr:cloud.hr,users:()=>ulistA(),form:x=>{eu=null;uform('staff');const sel=$('u-link'),o=[...sel.options].find(v=>v.value.toLowerCase()===x.name.toLowerCase());sel.value=o?o.value:'+';$('u-nl').hidden=!!o;if(!o)$('u-n').value=x.name;
  const base=x.name.toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,20),stem=base.length>=3?base:x.code.toLowerCase().replace(/[^a-z0-9]/g,'');let u=stem,i=2;while(ulistA().some(v=>v.u===u))u=stem+i++;$('u-u').value=u;
