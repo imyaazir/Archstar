@@ -161,7 +161,7 @@ const T=
 "Total":["","ആകെ","कुल"],
 "Save quotation":["","ക്വട്ടേഷൻ സേവ് ചെയ്യുക","कोटेशन सेव करें"],
 "Share PDF (WhatsApp)":["","PDF ഷെയർ ചെയ്യുക (WhatsApp)","PDF शेयर करें (WhatsApp)"],
-"Download PDF":["","PDF ഡൗൺലോഡ് ചെയ്യുക","PDF डाउनलोड करें"],
+"Download PDF":["Download PDF","PDF ഡൗൺലോഡ്","PDF डाउनलोड"],
 "⏰ Reminder":["","⏰ റിമൈൻഡർ","⏰ रिमाइंडर"],
 "New":["","പുതിയത്","नया"],
 "Save the quotation first, then share or download.":["","ആദ്യം ക്വട്ടേഷൻ സേവ് ചെയ്യുക, പിന്നെ ഷെയർ അല്ലെങ്കിൽ ഡൗൺലോഡ്.","पहले कोटेशन सेव करें, फिर शेयर या डाउनलोड करें।"],
@@ -1584,7 +1584,16 @@ const T=
 "Schedule":["Schedule","Date ഇടുക","तय करें"],
 "Installed, customer signed":["Installed, customer signed","Fit ചെയ്തു, customer ഒപ്പിട്ടു","लग गया, ग्राहक ने साइन किया"],
 "Change date":["Change date","Date മാറ്റുക","तारीख बदलें"],
-"Show Incentive in customer PDF":["Show Incentive in customer PDF","കസ്റ്റമർ PDF-ൽ ഇൻസെന്റീവ് കാണിക്കുക","ग्राहक PDF में इंसेंटिव दिखाएँ"]
+"Show Incentive in customer PDF":["Show Incentive in customer PDF","കസ്റ്റമർ PDF-ൽ ഇൻസെന്റീവ് കാണിക്കുക","ग्राहक PDF में इंसेंटिव दिखाएँ"],
+"Invoices":["Invoices","ഇൻവോയ്സുകൾ","इनवॉइस"],
+"Proforma invoice":["Proforma invoice","പ്രൊഫോർമ ഇൻവോയ്സ്","प्रोफार्मा इनवॉइस"],
+"Tax invoice":["Tax invoice","ടാക്സ് ഇൻവോയ്സ്","टैक्स इनवॉइस"],
+"Create tax invoice":["Create tax invoice","ടാക്സ് ഇൻവോയ്സ് ഉണ്ടാക്കുക","टैक्स इनवॉइस बनाएँ"],
+"Create proforma":["Create proforma","പ്രൊഫോർമ ഉണ്ടാക്കുക","प्रोफार्मा बनाएँ"],
+"Cancel invoice":["Cancel invoice","ഇൻവോയ്സ് റദ്ദാക്കുക","इनवॉइस रद्द करें"],
+"Buyer name":["Buyer name","വാങ്ങുന്നയാളുടെ പേര്","खरीदार का नाम"],
+"Buyer address":["Buyer address","വാങ്ങുന്നയാളുടെ വിലാസം","खरीदार का पता"],
+"Your company GSTIN":["Your company GSTIN","നിങ്ങളുടെ കമ്പനി GSTIN","आपकी कंपनी का GSTIN"]
 };
 const N={en:0,ml:1,hi:2}[lang],ml=/[\u0d00-\u0d7f]/,norm=s=>s.replace(/\s+/g,' ').trim(),re=s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&');
 const exact=new Map(Object.entries(T).map(([k,v])=>[k,v[N]||k]));
