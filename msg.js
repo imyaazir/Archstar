@@ -7,9 +7,8 @@ const unread=()=>(D?.items||[]).reduce((s,x)=>s+(x.unread?1:0),0);
 async function load(force){const id=C.me();if(id!==uid){uid=id;D=null;at=0;known=null;close()}
  if(!id||busy||window.CTL?.('m_msg','on')==='off'||(!force&&Date.now()-at<3e4))return badge();busy=true;
  try{const d=await C.rpc('list');if(id===uid&&d?.items){D=d;at=Date.now();const n=unread();if(known!=null&&n>known)C.say('New message');known=n}}catch(x){}busy=false;badge()}
-function badge(){const n=uid?unread():0,b=$('msgbox');if(b){b.hidden=!n;b.innerHTML=n?`<button class="card" data-msg="1">✉️ <b>${n} new ${n===1?'message':'messages'}</b><span>Open ›</span></button>`:''}
- const t=$('tiles');if(!t)return;t.querySelector('[data-msg]')?.remove();
- if(uid)t.insertAdjacentHTML('afterbegin',`<a href="#home" data-msg="1"${n?` data-n="${n}"`:''}><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12h5"/></svg>Messages</a>`)}
+function badge(){const n=uid?unread():0,b=$('msgbox');$('tiles')?.querySelector('[data-msg]')?.remove();if(!b)return;const off=!uid||window.CTL?.('m_msg','on')==='off';b.hidden=off;
+ if(!off)b.innerHTML=`<button type="button" class="msgc" data-msg="1"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12h5"/></svg></i><span><b>Messages</b><small>${n?n+' new '+(n===1?'message':'messages'):'Chat and requests with your team'}</small></span>${n?`<em>${n}</em>`:'<em aria-hidden="true">›</em>'}</button>`}
 const st=s=>s?`<span class="tag mst ${s}">${s}</span>`:'';
 const names=L=>L.map(r=>r.n).join(', ');
 function paint(){if(!box)return;const b=box.firstChild;

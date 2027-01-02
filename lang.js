@@ -1714,7 +1714,15 @@ const T=
 "With installation":["With installation","ഇൻസ്റ്റലേഷൻ ഉൾപ്പെടെ","इंस्टॉलेशन के साथ"],
 "Without installation":["Without installation","ഇൻസ്റ്റലേഷൻ ഇല്ലാതെ","बिना इंस्टॉलेशन"],
 "Included":["Included","ഉൾപ്പെടുത്തി","शामिल"],
-"Not included":["Not included","ഉൾപ്പെടുത്തിയിട്ടില്ല","शामिल नहीं"]
+"Not included":["Not included","ഉൾപ്പെടുത്തിയിട്ടില്ല","शामिल नहीं"],
+"Items, rates and options":["Items, rates and options","സാധനങ്ങൾ, നിരക്ക്, ഓപ്ഷനുകൾ","सामान, दरें और विकल्प"],
+"Sales staff":["Sales staff","സെയിൽസ് ജീവനക്കാർ","सेल्स स्टाफ़"],
+"Dealer list and approvals":["Dealer list and approvals","ഡീലർ പട്ടികയും അംഗീകാരവും","डीलर सूची और मंज़ूरी"],
+"Agent list and approvals":["Agent list and approvals","ഏജന്റ് പട്ടികയും അംഗീകാരവും","एजेंट सूची और मंज़ूरी"],
+"Switch features on or off":["Switch features on or off","ഫീച്ചറുകൾ ഓൺ / ഓഫ് ചെയ്യാം","सुविधाएँ चालू या बंद करें"],
+"Logins and permissions":["Logins and permissions","ലോഗിനും അനുമതികളും","लॉगिन और अनुमतियाँ"],
+"What each salesperson earns":["What each salesperson earns","ഓരോ സെയിൽസ്പേഴ്സണും കിട്ടുന്നത്","हर सेल्सपर्सन की कमाई"],
+"Chat and requests with your team":["Chat and requests with your team","ടീമുമായി സന്ദേശങ്ങളും അപേക്ഷകളും","टीम के साथ संदेश और अनुरोध"]
 };
 const N={en:0,ml:1,hi:2}[lang],ml=/[\u0d00-\u0d7f]/,norm=s=>s.replace(/\s+/g,' ').trim(),re=s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&');
 const exact=new Map(Object.entries(T).map(([k,v])=>[k,v[N]||k]));
